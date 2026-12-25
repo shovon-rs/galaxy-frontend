@@ -1,2 +1,2 @@
-export { OpeningStory } from "./opening-story";
-export { ScentLayers } from "./scent-layers";
+export { HomeStory } from "./home-story";
+export { ClosingSection } from "./scenes";

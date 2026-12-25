@@ -60,7 +60,7 @@ test("security headers are sent", async ({ request }) => {
 
 test("the shop is one tap from the first screen", async ({ page }) => {
   await page.goto("/");
-  const shop = page.getByRole("link", { name: "Shop the oils" });
+  const shop = page.getByRole("link", { name: "Shop the oils" }).first();
   await expect(shop).toBeInViewport({ ratio: 1 });
   await shop.click();
   await expect(page).toHaveURL("/shop");

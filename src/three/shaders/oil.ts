@@ -1,4 +1,4 @@
-import { Color, DoubleSide, ShaderMaterial } from "three";
+import { Color, DoubleSide, ShaderMaterial, Vector3 } from "three";
 
 /**
  * Amber oil. Real liquid bends light through itself, which is too slow for phones,
@@ -12,6 +12,7 @@ export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
       uRipple: { value: 0 },
       uPhase: { value: 0 },
       uDepth: { value: depth }, // height of a full bottle, or 0 for the drop
+      uLayers: { value: new Vector3() }, // top, heart and base notes
       uDeep: { value: new Color("#4a2308") },
       uBody: { value: new Color("#9a5216") },
       uWarm: { value: new Color("#cf7a26") },
@@ -34,6 +35,7 @@ export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
       uniform float uRipple;
       uniform float uPhase;
       uniform float uDepth;
+      uniform vec3 uLayers;
       uniform vec3 uDeep;
       uniform vec3 uBody;
       uniform vec3 uWarm;
@@ -88,6 +90,17 @@ export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
           colour = mix(uBody, uWarm, across);
           colour = mix(colour, uGlow, 0.45 * across * (1.0 - edge));
           colour = mix(colour, uDeep, 0.45 * edge * (1.0 - across));
+        }
+
+        if (uDepth > 0.0) {
+          // Keep the light and shade, change the colour of each third.
+          float height = 1.0 - (uLevel - vLocal.y) / uDepth + 0.006 * sin(vLocal.x * 7.0);
+          float light = 0.35 + 2.6 * dot(colour, vec3(0.35, 0.5, 0.15));
+          float isTop = smoothstep(0.655, 0.675, height);
+          float isBase = 1.0 - smoothstep(0.325, 0.345, height);
+          colour = mix(colour, vec3(0.66, 0.35, 0.065) * light, uLayers.x * isTop);
+          colour = mix(colour, vec3(0.36, 0.072, 0.028) * light, uLayers.y * (1.0 - isTop) * (1.0 - isBase));
+          colour = mix(colour, vec3(0.105, 0.028, 0.012) * light, uLayers.z * isBase);
         }
 
         gl_FragColor = vec4(colour, 1.0);

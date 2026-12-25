@@ -1,5 +1,5 @@
 /**
- * Scroll progress from 0 to 1. A plain object, not React state:
+ * Story time, from 0 to STORY_LENGTH. A plain object, not React state:
  * it changes on every frame, and updating React that often would stutter.
  */
 export type Progress = {

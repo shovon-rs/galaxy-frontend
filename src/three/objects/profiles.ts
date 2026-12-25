@@ -52,3 +52,15 @@ export function cavityProfile(): Vector2[] {
   path.lineTo(0.14, BOTTLE_HEIGHT);
   return path.getPoints(24);
 }
+
+/** Polished cap that covers the neck. Its rim rests on the shoulder. */
+export function capProfile(): Vector2[] {
+  const path = new Path();
+  path.moveTo(0.262, 1.86);
+  path.lineTo(0.275, 1.845);
+  path.lineTo(0.288, 1.86);
+  path.lineTo(0.288, 2.4);
+  path.quadraticCurveTo(0.288, 2.44, 0.25, 2.44);
+  path.lineTo(0, 2.44);
+  return path.getPoints(12);
+}

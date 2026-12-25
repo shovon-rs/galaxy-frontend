@@ -4,7 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { useEffect, useState, type RefObject } from "react";
 import { createProgress } from "@/motion/progress";
 import { startStoryScroll } from "@/motion/story-scroll";
-import { OpeningScene } from "../scenes/opening-scene";
+import { StoryScene } from "../scenes/story-scene";
 import type { Quality } from "./quality";
 
 type StoryCanvasProps = {
@@ -34,7 +34,7 @@ export default function StoryCanvas({ story, quality, onReady, onSlow, onLost }:
       }}
     >
       <color attach="background" args={["#f3f4f4"]} />
-      <OpeningScene
+      <StoryScene
         story={story}
         progress={progress}
         quality={quality}

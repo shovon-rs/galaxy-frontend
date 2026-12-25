@@ -1,10 +1,10 @@
-import { OpeningStory, ScentLayers } from "@/features/home";
+import { ClosingSection, HomeStory } from "@/features/home";
 
 export default function HomePage() {
   return (
     <>
-      <OpeningStory />
-      <ScentLayers />
+      <HomeStory />
+      <ClosingSection />
     </>
   );
 }

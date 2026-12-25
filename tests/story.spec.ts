@@ -13,12 +13,13 @@ function watchFor3d(page: Page) {
   return seen;
 }
 
-async function scrollStoryTo(page: Page, share: number) {
+/** Moves to a moment in the story, counted in screens as in choreography.ts. */
+async function scrollStoryTo(page: Page, time: number) {
   await stage(page).evaluate((element, to) => {
     const story = element as HTMLElement;
     const distance = story.offsetTop + story.offsetHeight - innerHeight;
-    scrollTo({ top: distance * to, behavior: "instant" });
-  }, share);
+    scrollTo({ top: (distance * to) / 6, behavior: "instant" });
+  }, time);
   await page.waitForTimeout(1200);
 }
 
@@ -50,9 +51,9 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
     }, image.toString("base64"));
   };
 
-  await scrollStoryTo(page, 0.48);
+  await scrollStoryTo(page, 1.02);
   const landed = await amber();
-  await scrollStoryTo(page, 1);
+  await scrollStoryTo(page, 1.78);
   const full = await amber();
   // The oil covers about 29% of this area; its dark edges and highlights are not counted.
   expect(full).toBeGreaterThan(0.15);
@@ -91,11 +92,50 @@ test("still images return if the graphics chip drops the scene", async ({ page }
 test("leaving the homepage frees the 3D, and coming back restores it", async ({ page }) => {
   await page.goto("/?quality=medium");
   await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
-  await page.getByRole("link", { name: "Shop the oils" }).click();
+  await page.getByRole("link", { name: "Shop the oils" }).first().click();
   await expect(page).toHaveURL("/shop");
   await expect(page.locator("canvas")).toHaveCount(0);
 
   await page.goBack();
   await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
   await expect(page.locator("canvas")).toHaveCount(1);
+});
+
+test("scent layers appear in order and stay clear of the bottle", async ({ page }) => {
+  await page.goto("/?quality=medium");
+  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  const opacity = () =>
+    page
+      .locator('[data-scene="notes"] dl > div')
+      .evaluateAll((rows) => rows.map((row) => Number(getComputedStyle(row).opacity)));
+
+  await scrollStoryTo(page, 2.82);
+  const [top, , base] = await opacity();
+  expect(top).toBeGreaterThan(0.95);
+  expect(base).toBe(0);
+
+  await scrollStoryTo(page, 3.55);
+  expect(Math.min(...(await opacity()))).toBeGreaterThan(0.95);
+});
+
+test("small phones keep pictures and text apart in every scene", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Desktop places them side by side");
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/?quality=medium");
+  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+
+  for (const [scene, time] of [
+    ["quality", 1.78],
+    ["notes", 3.58],
+    ["sizes", 4.78],
+    ["globe", 6],
+  ] as const) {
+    await scrollStoryTo(page, time);
+    const picture = await page.locator(`[data-scene="${scene}"] [data-still]`).boundingBox();
+    const title = await page.locator(`[data-scene="${scene}"] h2`).boundingBox();
+    expect(picture!.y, `${scene} picture is below the header`).toBeGreaterThanOrEqual(60);
+    expect(title!.y, `${scene} text is below its picture`).toBeGreaterThan(
+      picture!.y + picture!.height - 4,
+    );
+  }
 });

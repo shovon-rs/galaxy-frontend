@@ -37,13 +37,19 @@
     "qualityTitle": "Rich, concentrated oil",
     "qualityText": "A small amount is enough. The warmth of your skin does the rest.",
     "unfoldTitle": "A scent unfolds",
-    "unfoldIntro": "Perfume changes as it settles on the skin. You meet it in three parts.",
+    "unfoldIntro": "Perfume changes as it settles on the skin.",
     "topTitle": "Top",
     "topText": "The first impression. Bright and brief.",
     "heartTitle": "Heart",
     "heartText": "The character of the scent, once it settles.",
     "baseTitle": "Base",
-    "baseText": "What stays closest to the skin, and stays longest."
+    "baseText": "What stays closest to the skin, and stays longest.",
+    "sizesTitle": "Choose your size",
+    "sizesText": "Start small and get to know a scent, or keep more of the one you love.",
+    "globeTitle": "From Dubai, to you",
+    "globeText": "Sent by international courier. Delivery is confirmed with your order.",
+    "closingTitle": "Not sure where to begin?",
+    "closingText": "Answer a few questions and meet the oils that suit you."
   },
   "Cart": {
     "title": "Your cart",

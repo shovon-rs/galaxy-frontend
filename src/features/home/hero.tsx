@@ -7,6 +7,7 @@ export function Hero() {
 
   return (
     <section
+      data-scene="hero"
       data-pinned
       className="page-margins grid min-h-[calc(100svh-4rem)] grid-rows-[1fr_auto] gap-8 pt-6 pb-10 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:pb-16"
     >

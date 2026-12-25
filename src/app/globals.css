@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Small phones, where the scent scene needs a tighter layout. */
+@custom-variant short (@media (height < 44rem) and (width < 64rem));
+
 /* Design tokens from design.md. Tailwind's default colours are removed on purpose. */
 @theme {
   --color-*: initial;
