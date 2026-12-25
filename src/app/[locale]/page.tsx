@@ -1,9 +1,9 @@
-import { Hero, ScentLayers } from "@/features/home";
+import { OpeningStory, ScentLayers } from "@/features/home";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <OpeningStory />
       <ScentLayers />
     </>
   );

@@ -25,6 +25,7 @@ export function MobileMenu({ className }: { className?: string }) {
       <dialog
         ref={dialog}
         aria-label={t("menu")}
+        data-lenis-prevent
         className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-canvas text-ink"
       >
         <div className="page-margins pb-12">

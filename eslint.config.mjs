@@ -10,8 +10,16 @@ const eslintConfig = defineConfig([
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/three/**"],
     rules: {
-      "no-restricted-imports": ["error", { patterns: ["three", "three/*", "@react-three/*"] }],
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ regex: "^(three$|three/|@react-three/)" }] },
+      ],
     },
+  },
+  {
+    // Three.js objects are changed directly on every frame, which this React rule forbids.
+    files: ["src/three/**"],
+    rules: { "react-hooks/immutability": "off" },
   },
   // Override default ignores of eslint-config-next.
   globalIgnores([
@@ -19,6 +27,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "test-results/**",
+    "playwright-report/**",
     "next-env.d.ts",
   ]),
 ]);

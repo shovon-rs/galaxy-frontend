@@ -1,0 +1,98 @@
+import { Color, DoubleSide, ShaderMaterial } from "three";
+
+/**
+ * Amber oil. Real liquid bends light through itself, which is too slow for phones,
+ * so this paints the result: dark edges, a warm glow opposite the light, and one soft window.
+ */
+export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: {
+      uLevel: { value: 99 }, // everything above this height is cut away
+      uRipple: { value: 0 },
+      uPhase: { value: 0 },
+      uDepth: { value: depth }, // height of a full bottle, or 0 for the drop
+      uDeep: { value: new Color("#4a2308") },
+      uBody: { value: new Color("#9a5216") },
+      uWarm: { value: new Color("#cf7a26") },
+      uGlow: { value: new Color("#f3b768") },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vNormal;
+      varying vec3 vView;
+      varying vec3 vLocal;
+      void main() {
+        vLocal = position;
+        vNormal = normalize(normalMatrix * normal);
+        vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+        vView = -viewPosition.xyz;
+        gl_Position = projectionMatrix * viewPosition;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uLevel;
+      uniform float uRipple;
+      uniform float uPhase;
+      uniform float uDepth;
+      uniform vec3 uDeep;
+      uniform vec3 uBody;
+      uniform vec3 uWarm;
+      uniform vec3 uGlow;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      varying vec3 vLocal;
+
+      void main() {
+        float wave = uRipple * (sin(vLocal.x * 9.0 + uPhase) + 0.5 * sin(vLocal.z * 13.0 - uPhase * 1.4));
+        if (vLocal.y > uLevel + wave) discard;
+
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vView);
+        vec3 colour;
+
+        if (gl_FrontFacing) {
+          float facing = clamp(dot(n, v), 0.0, 1.0);
+
+          // Light enters upper left and gathers lower right.
+          float gather = dot(n, normalize(vec3(0.34, -0.36, 0.87)));
+          float below = 0.0;
+          if (uDepth > 0.0) {
+            below = clamp((uLevel - vLocal.y) / uDepth, 0.0, 1.0);
+            gather = gather * mix(0.8, 1.06, below) - 0.02;
+          }
+          colour = mix(uDeep, uBody, smoothstep(-0.25, 0.55, gather));
+          colour = mix(colour, uWarm, smoothstep(0.42, 0.9, gather));
+          colour = mix(colour, uGlow, smoothstep(0.78, 1.04, gather));
+          colour = mix(uDeep, colour, smoothstep(0.0, 0.42, facing) * 0.55 + 0.45);
+
+          // Reflection of one tall soft window.
+          vec3 r = reflect(-v, n);
+          float window = smoothstep(0.16, 0.0, abs(r.x + 0.84) - 0.03)
+                       * smoothstep(0.5, 0.0, abs(r.y - 0.2) - 0.12);
+          colour = mix(colour, vec3(1.0, 0.95, 0.88), (uDepth > 0.0 ? 0.22 : 0.62) * window);
+
+          // Light leaving along the lower right edge.
+          float rim = pow(1.0 - facing, 1.6) * smoothstep(0.05, 0.95, dot(n, normalize(vec3(0.6, -0.75, 0.0))));
+          colour = mix(colour, vec3(1.0, 0.66, 0.28), 0.6 * rim);
+
+          if (uDepth > 0.0) {
+            // The oil climbs the glass slightly: a dark line with a bright one under it.
+            float line = uLevel + wave - vLocal.y;
+            colour = mix(colour, uDeep, 0.55 * smoothstep(0.022, 0.004, line));
+            colour = mix(colour, uGlow, 0.5 * smoothstep(0.02, 0.0, abs(line - 0.04)));
+          }
+        } else {
+          // Looking into the cut shows its far wall, coloured here as the liquid's surface.
+          float edge = smoothstep(0.2, 0.47, length(vLocal.xz));
+          float across = smoothstep(-0.5, 0.5, vLocal.x);
+          colour = mix(uBody, uWarm, across);
+          colour = mix(colour, uGlow, 0.45 * across * (1.0 - edge));
+          colour = mix(colour, uDeep, 0.45 * edge * (1.0 - across));
+        }
+
+        gl_FragColor = vec4(colour, 1.0);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
