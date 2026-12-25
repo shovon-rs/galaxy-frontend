@@ -6,14 +6,14 @@ type QuantityControlProps = {
 };
 
 const buttonStyle =
-  "size-11 rounded-full text-title-3 leading-none transition-colors duration-150 hover:bg-line disabled:cursor-not-allowed disabled:bg-transparent disabled:text-control";
+  "size-11 rounded-full text-title-3 leading-none transition-colors duration-300 hover:bg-line hover:text-gold-bright disabled:cursor-not-allowed disabled:bg-transparent disabled:text-control";
 
 export function QuantityControl({ value, max, labels, onChange }: QuantityControlProps) {
   return (
     <div
       role="group"
       aria-label={labels.group}
-      className="inline-flex items-center rounded-full border border-control"
+      className="inline-flex items-center rounded-full border border-control bg-surface p-0.5"
     >
       <button
         type="button"

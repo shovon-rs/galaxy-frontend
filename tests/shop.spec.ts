@@ -90,6 +90,25 @@ test("shop filters are kept in the address", async ({ page }) => {
   await page.goto("/shop?family=oud");
   await expect(page.getByRole("link", { name: /Night Oud/ }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Smoked Rose/ })).toHaveCount(0);
+
+  // The families are buttons, and the arrow keys move between them.
+  await expect(page.getByRole("radio", { name: "Oud" })).toBeChecked();
+  await page.locator("label", { hasText: /^Floral$/ }).click();
+  await expect(page).toHaveURL("/shop?family=floral");
+  await expect(page.getByRole("link", { name: /Smoked Rose/ }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByRole("radio", { name: "All" })).toBeChecked();
+});
+
+test("a field label moves out of the way of typed text", async ({ page }) => {
+  await page.goto("/contact");
+  const field = page.getByLabel("Full name");
+  const label = page.locator("label", { hasText: "Full name" });
+  const before = (await label.boundingBox())!.y - (await field.boundingBox())!.y;
+  await field.fill("Test Shopper");
+  await page.getByLabel("Your message").focus();
+  const after = (await label.boundingBox())!.y - (await field.boundingBox())!.y;
+  expect(after).toBeLessThan(before);
 });
 
 test("the scent finder suggests oils and can start again", async ({ page }) => {

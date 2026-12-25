@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { Button } from "@/components/button";
+import { OptionGroup } from "@/components/option-group";
 import { SelectField } from "@/components/select-field";
 import { TextField } from "@/components/text-field";
 import { audiences, moods, scentFamilies, type ProductSummary } from "@/data/schemas/product";
@@ -44,7 +45,7 @@ export function ShopBrowser({ products }: { products: ProductSummary[] }) {
 
   return (
     <>
-      <search className="mb-10 grid grid-cols-2 gap-x-4 gap-y-5 lg:mb-14 lg:grid-cols-6 lg:items-end lg:gap-x-8">
+      <search className="mb-8 grid grid-cols-2 gap-3 lg:mb-10 lg:grid-cols-6 lg:gap-4">
         <TextField
           type="search"
           label={t("search")}
@@ -52,18 +53,7 @@ export function ShopBrowser({ products }: { products: ProductSummary[] }) {
           onChange={(event) => change({ search: event.target.value })}
           autoComplete="off"
           enterKeyHint="search"
-          className="col-span-2"
-        />
-        <SelectField
-          label={t("family")}
-          value={filters.family ?? ""}
-          onChange={(event) =>
-            change({ family: scentFamilies.find((family) => family === event.target.value) })
-          }
-          options={[
-            all,
-            ...scentFamilies.map((value) => ({ value, label: words(`family.${value}`) })),
-          ]}
+          className="col-span-2 lg:col-span-3"
         />
         <SelectField
           label={t("audience")}
@@ -89,7 +79,23 @@ export function ShopBrowser({ products }: { products: ProductSummary[] }) {
             change({ sort: sortOrders.find((order) => order === event.target.value) })
           }
           options={sortOrders.map((value) => ({ value, label: t(sortLabels[value]) }))}
+          className="max-lg:col-span-2"
         />
+        <div className="col-span-full mt-3">
+          <OptionGroup
+            look="pills"
+            legend={t("family")}
+            name="family"
+            value={filters.family ?? ""}
+            onChange={(value) =>
+              change({ family: scentFamilies.find((family) => family === value) })
+            }
+            options={[
+              all,
+              ...scentFamilies.map((value) => ({ value, label: words(`family.${value}`) })),
+            ]}
+          />
+        </div>
       </search>
 
       <div className="mb-6 flex min-h-12 items-center justify-between gap-4">

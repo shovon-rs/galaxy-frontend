@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/button";
 import poster from "../../../public/images/falling-drop-poster.webp";
-import { BackgroundVideo } from "./background-video";
+import { BackgroundVideo } from "@/components/background-video";
 
 const steps = ["one", "two", "three"] as const;
 // The edges fade into the page. The button of the video stays clear, so only the pictures fade.

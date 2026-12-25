@@ -1,5 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
+import { fieldStyle, labelStyle } from "./field-style";
 
 type SelectFieldProps = Omit<ComponentProps<"select">, "id" | "children"> & {
   label: string;
@@ -9,16 +10,10 @@ type SelectFieldProps = Omit<ComponentProps<"select">, "id" | "children"> & {
 export function SelectField({ label, options, className, ...props }: SelectFieldProps) {
   const id = useId();
   return (
-    <div className={className}>
-      <label htmlFor={id} className="block text-small text-muted">
-        {label}
-      </label>
+    <div className={cn("relative", className)}>
       <select
         id={id}
-        className={cn(
-          "min-h-11 w-full cursor-pointer rounded-none border-b border-control bg-canvas pe-6 transition-colors duration-150 hover:border-ink",
-          Boolean(props.value) && "font-medium",
-        )}
+        className={cn(fieldStyle(), "cursor-pointer appearance-none truncate pe-11")}
         {...props}
       >
         {options.map((option) => (
@@ -27,6 +22,16 @@ export function SelectField({ label, options, className, ...props }: SelectField
           </option>
         ))}
       </select>
+      <label htmlFor={id} className={labelStyle}>
+        {label}
+      </label>
+      <svg
+        viewBox="0 0 12 12"
+        aria-hidden="true"
+        className="pointer-events-none absolute end-5 top-1/2 size-3 -translate-y-1/2 text-gold"
+      >
+        <path d="m1 3.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
     </div>
   );
 }

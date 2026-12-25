@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/button";
@@ -15,10 +16,13 @@ import { useInBrowser } from "@/lib/use-in-browser";
 
 type ReadyOrder = Handoff & { reference: string; itemsKey: string };
 
-const fields = [
+const contactFields = [
   { name: "customer.name", key: "name", autoComplete: "name", wide: true },
   { name: "customer.phone", key: "phone", autoComplete: "tel", type: "tel" },
   { name: "customer.email", key: "email", autoComplete: "email", type: "email", optional: true },
+] as const;
+
+const addressFields = [
   { name: "address.country", key: "country", autoComplete: "country-name" },
   { name: "address.city", key: "city", autoComplete: "address-level2" },
   { name: "address.line1", key: "line1", autoComplete: "address-line1", wide: true },
@@ -82,13 +86,21 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
       <section
         aria-label={t("summary")}
-        className="lg:order-2 lg:col-span-4 lg:col-start-9 lg:sticky lg:top-24 lg:self-start"
+        className="lg:order-2 lg:col-span-4 lg:col-start-9 rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-24 lg:self-start lg:p-8"
       >
-        <h2 className="mb-4 text-title-3">{t("summary")}</h2>
+        <h2 className="mb-4 text-title-2">{t("summary")}</h2>
         <ul className="border-y border-line py-3">
           {available.map(({ variantId, quantity, product, variant }) => (
-            <li key={variantId} className="flex justify-between gap-4 py-1.5">
-              <span>
+            <li key={variantId} className="flex items-center gap-4 py-2">
+              <Image
+                src={product!.images[0].src}
+                alt=""
+                width={1200}
+                height={1500}
+                sizes="4rem"
+                className="h-16 w-13 shrink-0 object-cover"
+              />
+              <span className="flex-1">
                 {product!.name}
                 <span className="block text-small text-muted">
                   {words("sizeMl", { size: variant!.sizeMl })} × {quantity}
@@ -102,9 +114,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
         </ul>
         <p className="mt-4 flex items-baseline justify-between gap-4">
           <span>{cartWords("total")}</span>
-          <span className="text-title-3 font-medium tabular-nums">
-            {formatPrice(totalMinor, locale)}
-          </span>
+          <span className="text-title-2 tabular-nums">{formatPrice(totalMinor, locale)}</span>
         </p>
         <ButtonLink href="/cart" variant="text" className="mt-2 text-small">
           {t("changeCart")}
@@ -138,33 +148,42 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
         )}
         {/* Kept on the page while hidden, so "Change details" brings the typed values back. */}
         <form noValidate onSubmit={submit} hidden={Boolean(current)}>
-          <h2 className="mb-6 text-title-3">{t("details")}</h2>
-          <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-            {fields.map((field) => (
-              <TextField
-                key={field.name}
-                name={field.name}
-                type={"type" in field ? field.type : "text"}
-                autoComplete={field.autoComplete}
-                required={!("optional" in field)}
-                label={"optional" in field ? t("optional", { label: t(field.key) }) : t(field.key)}
-                error={problems.includes(field.name) ? t(`errors.${field.key}`) : undefined}
-                className={"wide" in field ? "sm:col-span-2" : undefined}
-              />
-            ))}
-            <TextAreaField
-              name="note"
-              maxLength={500}
-              label={t("optional", { label: t("note") })}
-              className="sm:col-span-2"
-            />
-          </div>
+          {[
+            { title: t("details"), fields: contactFields },
+            { title: t("addressTitle"), fields: addressFields },
+          ].map(({ title, fields }) => (
+            <section key={title} className="mb-12">
+              <h2 className="mb-5 text-title-2">{title}</h2>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {fields.map((field) => (
+                  <TextField
+                    key={field.name}
+                    name={field.name}
+                    type={"type" in field ? field.type : "text"}
+                    autoComplete={field.autoComplete}
+                    required={!("optional" in field)}
+                    label={
+                      "optional" in field ? t("optional", { label: t(field.key) }) : t(field.key)
+                    }
+                    error={problems.includes(field.name) ? t(`errors.${field.key}`) : undefined}
+                    className={"wide" in field ? "sm:col-span-2" : undefined}
+                  />
+                ))}
+              </div>
+            </section>
+          ))}
+          <TextAreaField name="note" maxLength={500} label={t("optional", { label: t("note") })} />
 
-          <h2 className="mt-10 mb-3 text-title-3">{t("nextTitle")}</h2>
-          <ol className="list-decimal space-y-1 ps-5 text-muted">
-            <li>{t("next1")}</li>
-            <li>{t("next2")}</li>
-            <li>{t("next3")}</li>
+          <h2 className="mt-12 mb-5 text-title-2">{t("nextTitle")}</h2>
+          <ol className="grid gap-6 sm:grid-cols-3">
+            {[t("next1"), t("next2"), t("next3")].map((step, i) => (
+              <li key={step} className="border-t border-gold/50 pt-4 text-muted">
+                <span aria-hidden="true" className="mb-2 block text-title-2 text-gold">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
           </ol>
           {failed && (
             <p role="alert" className="mt-6 text-error">

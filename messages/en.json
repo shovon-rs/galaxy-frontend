@@ -191,7 +191,8 @@
     "emptyText": "Try another note, or remove a filter.",
     "featureTitle": "Meet the ouds",
     "featureText": "Deep, resinous and slow to unfold. A scent for evenings.",
-    "featureLink": "See the oud family"
+    "featureLink": "See the oud family",
+    "intro": "A little oil, on warm skin. Find the one that feels like you."
   },
   "Checkout": {
     "title": "Checkout",
@@ -228,7 +229,8 @@
     "failed": "An item in your cart is no longer available. Return to your cart and check it.",
     "prepare": "Prepare my order",
     "privacy": "No payment is taken here. Your details stay on this device until you send the message yourself.",
-    "changeCart": "Change your cart"
+    "changeCart": "Change your cart",
+    "addressTitle": "Delivery address"
   },
   "Handoff": {
     "send": "Nothing has been sent yet. Check the message, then choose how to send it.",
@@ -248,8 +250,8 @@
       "wholesale": "Wholesale"
     },
     "intro": {
-      "contact": "Ask about a scent, a size or an order.",
-      "wholesale": "Buying for a shop or a business? Tell us what you need."
+      "contact": "Ask about a scent, a size or an order. A person will read it.",
+      "wholesale": "Buying for a shop, a hotel or a business? Tell us what you need."
     },
     "subject": {
       "contact": "Question from the website",
@@ -270,7 +272,9 @@
     "prepare": "Prepare my message",
     "ready": "Your message is ready to send",
     "whatsapp": "WhatsApp",
-    "notSet": "Contact details are being confirmed and will appear here."
+    "notSet": "Contact details are being confirmed and will appear here.",
+    "howTitle": "How it works",
+    "howText": "Write your message here and check it. Then send it to us yourself, from your own WhatsApp or email."
   },
   "Finder": {
     "title": "Scent finder",
@@ -351,16 +355,20 @@
       "intro": "Galaxy Perfume brings perfume oils from Dubai to people who love scent.",
       "sections": [
         {
-          "title": "Why oil",
-          "text": "Perfume oil is applied directly to the skin, a little at a time. It sits close to you and changes slowly as it warms."
+          "title": "Worn close",
+          "text": "A perfume oil goes straight onto your skin, a little at a time. It sits close to you, and changes slowly as it warms."
         },
         {
-          "title": "Choosing online",
+          "title": "A scent has three parts",
+          "text": "The top notes greet you and soon fade. The heart is the character of the perfume. The base is what stays closest to your skin, and stays longest."
+        },
+        {
+          "title": "Choose without smelling",
           "text": "You cannot smell a perfume through a screen. So we describe each oil by its notes, family and strength, and offer small sizes to begin with."
         },
         {
-          "title": "Shops and businesses",
-          "text": "We also welcome wholesale enquiries. Tell us what you need on the wholesale page."
+          "title": "For shops and businesses",
+          "text": "We also welcome wholesale enquiries. Tell us which oils you are looking for, and how much you need."
         }
       ]
     },
@@ -373,27 +381,31 @@
           "text": "Put a small amount on the inside of your arm and wait a day. If your skin reacts, wash it off and do not use the oil."
         },
         {
-          "title": "Apply a little",
-          "text": "Touch the oil to your wrists or neck. Start with less than you think you need. You can always add more."
+          "title": "Touch it on",
+          "text": "Place a little on your wrists or neck. Start with less than you think you need. You can always add more."
         },
         {
           "title": "Let it settle",
-          "text": "Give the scent time before you judge it. The first impression fades and the heart of the perfume appears."
+          "text": "Give the scent time before you judge it. The first impression fades, and the heart of the perfume appears."
         },
         {
-          "title": "Take care",
+          "title": "Wear it with care",
           "text": "For use on skin only. Keep it away from eyes, broken skin and children. Oil can mark light fabric, so let it dry before you dress."
         },
         {
           "title": "Store it well",
-          "text": "Close the bottle firmly and keep it upright, away from heat and direct sunlight."
+          "text": "Close the bottle firmly. Keep it upright, away from heat and direct sunlight."
         }
       ]
     },
     "delivery-returns": {
       "title": "Delivery and returns",
-      "intro": "What to expect once you have chosen your oils.",
+      "intro": "What to expect, from your order to your door.",
       "sections": [
+        {
+          "title": "After you send your order",
+          "text": "We reply to confirm that your oils are in stock. We also tell you the delivery cost and how to pay. Nothing is sent before you agree."
+        },
         {
           "title": "Delivery cost and time",
           "text": "Both depend on where you live. We confirm them with you before you pay."
@@ -425,6 +437,10 @@
           "text": "It depends on the scent, your skin and the weather. Each product page shows whether an oil is light, moderate or strong."
         },
         {
+          "title": "How do I choose without smelling it?",
+          "text": "Start from a scent you already love, or answer four questions in the scent finder. Then try the smallest size."
+        },
+        {
           "title": "Which size should I choose?",
           "text": "If a scent is new to you, begin with the smallest size."
         },
@@ -437,12 +453,20 @@
           "text": "No payment is taken on this site. We agree payment with you when we confirm your order."
         },
         {
+          "title": "Can I change my order?",
+          "text": "Yes, until we confirm it. Reply to our message and tell us what to change."
+        },
+        {
           "title": "Do you deliver to my country?",
           "text": "Send us your country and city. We will confirm whether we can deliver, and what it costs."
         },
         {
           "title": "I have sensitive skin. Can I use it?",
           "text": "Check the ingredients with us first, and test a small area of skin. If you have a known allergy, ask your doctor."
+        },
+        {
+          "title": "How should I store my oil?",
+          "text": "Keep the bottle closed and upright, away from heat and direct sunlight."
         }
       ]
     },

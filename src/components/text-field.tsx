@@ -1,13 +1,8 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { fieldStyle, floatingLabelStyle } from "./field-style";
 
 type FieldProps = { label: string; hint?: string; error?: string };
-
-const inputStyle = (error?: string) =>
-  cn(
-    "min-h-12 w-full rounded-sm border bg-surface px-4 transition-colors duration-150 disabled:border-line disabled:bg-canvas disabled:text-muted",
-    error ? "border-error" : "border-control hover:border-ink",
-  );
 
 function useField({ hint, error }: FieldProps) {
   const id = useId();
@@ -18,6 +13,7 @@ function useField({ hint, error }: FieldProps) {
       id,
       "aria-invalid": error ? true : undefined,
       "aria-describedby": (error ?? hint) ? messageId : undefined,
+      placeholder: " ", // tells the styles that the box is empty
     } as const,
   };
 }
@@ -29,16 +25,22 @@ type FrameProps = FieldProps & {
   children: ReactNode;
 };
 
+/** The label comes after the input, because its position depends on the input. */
 function FieldFrame({ label, hint, error, id, messageId, className, children }: FrameProps) {
   const message = error ?? hint;
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-small font-medium">
-        {label}
-      </label>
-      {children}
+      <div className="relative">
+        {children}
+        <label htmlFor={id} className={floatingLabelStyle}>
+          {label}
+        </label>
+      </div>
       {message && (
-        <p id={messageId} className={cn("mt-2 text-small", error ? "text-error" : "text-muted")}>
+        <p
+          id={messageId}
+          className={cn("mt-2 px-5 text-small", error ? "text-error" : "text-muted")}
+        >
           {message}
         </p>
       )}
@@ -52,11 +54,11 @@ export function TextField({
   error,
   className,
   ...props
-}: Omit<ComponentProps<"input">, "id"> & FieldProps) {
+}: Omit<ComponentProps<"input">, "id" | "placeholder"> & FieldProps) {
   const { messageId, attributes } = useField({ label, hint, error });
   return (
     <FieldFrame {...{ label, hint, error, messageId, className }} id={attributes.id}>
-      <input {...attributes} className={inputStyle(error)} {...props} />
+      <input {...attributes} className={fieldStyle(error)} {...props} />
     </FieldFrame>
   );
 }
@@ -67,11 +69,16 @@ export function TextAreaField({
   error,
   className,
   ...props
-}: Omit<ComponentProps<"textarea">, "id"> & FieldProps) {
+}: Omit<ComponentProps<"textarea">, "id" | "placeholder"> & FieldProps) {
   const { messageId, attributes } = useField({ label, hint, error });
   return (
     <FieldFrame {...{ label, hint, error, messageId, className }} id={attributes.id}>
-      <textarea {...attributes} rows={4} className={cn(inputStyle(error), "py-3")} {...props} />
+      <textarea
+        {...attributes}
+        rows={4}
+        className={cn(fieldStyle(error), "field-sizing-content min-h-40 resize-none")}
+        {...props}
+      />
     </FieldFrame>
   );
 }

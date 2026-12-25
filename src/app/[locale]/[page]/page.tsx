@@ -26,5 +26,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function TextPage({ params }: Props) {
   const name = findPage((await params).page);
   if (!name) notFound();
-  return <ContentPage name={name} questions={name === "faq"} />;
+  return <ContentPage name={name} />;
 }

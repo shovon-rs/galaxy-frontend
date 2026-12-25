@@ -16,8 +16,8 @@ function EmptyCart() {
   const t = useTranslations("Cart");
   return (
     <>
-      <p>{t("empty")}</p>
-      <p className="mt-1 mb-8 text-muted">{t("emptyHint")}</p>
+      <p className="text-title-2">{t("empty")}</p>
+      <p className="mt-2 mb-8 text-muted">{t("emptyHint")}</p>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <ButtonLink href="/shop">{t("shop")}</ButtonLink>
         <ButtonLink href="/scent-finder" variant="text">
@@ -119,17 +119,20 @@ export function CartView({ products, compact }: CartViewProps) {
 
   return (
     <div className={cn("grid gap-10", !compact && "lg:grid-cols-12 lg:gap-8")}>
-      <ul className={cn("border-b border-line", !compact && "lg:col-span-7")}>
+      <ul className={cn("border-b border-line *:first:border-t-0", !compact && "lg:col-span-7")}>
         {lines.map((line) => (
           <CartRow key={line.variantId} line={line} />
         ))}
       </ul>
       <div
-        className={cn(!compact && "lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:self-start")}
+        className={cn(
+          "rounded-3xl border border-line bg-surface p-6",
+          !compact && "lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:self-start lg:p-8",
+        )}
       >
         <p className="flex items-baseline justify-between gap-4">
           <span>{t("total")}</span>
-          <span data-total className="text-title-2 font-medium tabular-nums">
+          <span data-total className="text-title-2 tabular-nums">
             {formatPrice(totalMinor, locale)}
           </span>
         </p>

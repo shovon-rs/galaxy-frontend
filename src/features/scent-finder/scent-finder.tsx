@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button, ButtonLink } from "@/components/button";
 import { moods, strengths, type ProductSummary } from "@/data/schemas/product";
+import { cn } from "@/lib/cn";
 import { ProductCard } from "@/features/shop";
 import { characters, matchOils, type Answers } from "./score";
 
@@ -36,10 +38,10 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
     const complete = answers as Answers;
     return (
       <section>
-        <h2 ref={heading} tabIndex={-1} className="text-title-2 outline-none">
+        <h2 ref={heading} tabIndex={-1} className="text-display outline-none">
           {t("results")}
         </h2>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
           {matchOils(complete, products).map(({ product, reasons }) => (
             <li key={product.id}>
               <ProductCard product={product} headingLevel="h3" />
@@ -79,35 +81,69 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
   const { key, options } = questions[step];
 
   return (
-    <section>
-      <p className="text-small text-muted">
-        {t("progress", { step: step + 1, total: questions.length })}
-      </p>
-      <h2 ref={heading} tabIndex={-1} className="mt-2 text-title-1 outline-none">
-        {t(`questions.${key}`)}
-      </h2>
-      <ul className="mt-8 max-w-3xl border-t border-line">
-        {options.map((option) => (
-          <li key={option} className="border-b border-line">
-            <button
-              type="button"
-              aria-pressed={answers[key] === option}
-              onClick={() => {
-                setAnswers({ ...answers, [key]: option });
-                go(step + 1);
-              }}
-              className="flex min-h-16 w-full items-center text-start text-title-3 transition-[color,padding] duration-150 hover:ps-3 hover:text-gold aria-pressed:font-medium aria-pressed:text-gold"
-            >
-              {t(`options.${key}.${option}` as Parameters<typeof t>[0])}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {step > 0 && (
-        <Button variant="text" className="mt-6" onClick={() => go(step - 1)}>
-          {t("back")}
-        </Button>
-      )}
+    <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12">
+      <div className="lg:col-span-7">
+        <div aria-hidden="true" className="mb-5 flex max-w-3xl gap-2">
+          {questions.map((question, i) => (
+            <span
+              key={question.key}
+              className={cn(
+                "h-0.5 flex-1 rounded-full transition-colors duration-600",
+                i <= step ? "bg-gold" : "bg-line",
+              )}
+            />
+          ))}
+        </div>
+        <p className="text-small text-muted">
+          {t("progress", { step: step + 1, total: questions.length })}
+        </p>
+        <h2 ref={heading} tabIndex={-1} className="mt-3 text-display text-balance outline-none">
+          {t(`questions.${key}`)}
+        </h2>
+        <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 lg:mt-12">
+          {options.map((option) => (
+            <li key={option}>
+              <button
+                type="button"
+                aria-pressed={answers[key] === option}
+                onClick={() => {
+                  setAnswers({ ...answers, [key]: option });
+                  go(step + 1);
+                }}
+                className="flex min-h-18 w-full items-center rounded-2xl border border-control bg-surface px-6 text-start text-title-3 transition-[color,border-color,background-color] duration-300 hover:border-gold hover:bg-gold/10 hover:text-gold-bright aria-pressed:border-gold aria-pressed:text-gold-bright"
+              >
+                {t(`options.${key}.${option}` as Parameters<typeof t>[0])}
+              </button>
+            </li>
+          ))}
+        </ul>
+        {step > 0 && (
+          <Button variant="text" className="mt-6" onClick={() => go(step - 1)}>
+            {t("back")}
+          </Button>
+        )}
+      </div>
+      {/* A different oil beside each question. */}
+      <div aria-hidden="true" className="relative hidden aspect-4/5 lg:col-span-5 lg:block">
+        {questions.map((question, i) => {
+          const product = products[(i * 2) % products.length];
+          return (
+            product && (
+              <Image
+                key={question.key}
+                src={product.images[0].src}
+                alt=""
+                fill
+                sizes="(min-width: 64rem) 40vw, 1px"
+                className={cn(
+                  "object-contain transition-opacity duration-600 ease-oil",
+                  i !== step && "opacity-0",
+                )}
+              />
+            )
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -37,11 +37,14 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
   };
 
   const button = selected.available ? (
-    <Button onClick={addToCart} className="flex-1 wide:min-w-56 wide:flex-none">
+    <Button
+      onClick={addToCart}
+      className="flex-1 wide:min-w-56 wide:flex-none flat:min-w-0 flat:flex-1"
+    >
       {t("add")}
     </Button>
   ) : (
-    <Button disabled className="flex-1 wide:min-w-56 wide:flex-none">
+    <Button disabled className="flex-1 wide:min-w-56 wide:flex-none flat:min-w-0 flat:flex-1">
       {t("outOfStock")}
     </Button>
   );
@@ -59,9 +62,7 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
 
   return (
     <>
-      <p className="mt-6 text-title-2 font-medium tabular-nums">{price}</p>
-
-      <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-6">
+      <div className="mt-8 space-y-6">
         <OptionGroup
           legend={t("size")}
           name="size"
@@ -73,25 +74,34 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
           options={variants.map((variant) => ({
             value: variant.id,
             label: t("sizeMl", { size: variant.sizeMl }),
+            detail: formatPrice(variant.priceMinor, locale),
             unavailable: !variant.available,
           }))}
         />
         {selected.available && (
-          <QuantityControl
-            value={quantity}
-            max={MAX_QUANTITY}
-            labels={{ group: t("quantity"), less: t("less"), more: t("more") }}
-            onChange={(next) => {
-              setQuantity(next);
-              setMessage(undefined);
-            }}
-          />
+          <div className="flex items-center justify-between gap-4">
+            <span aria-hidden="true" className="text-small text-muted">
+              {t("quantity")}
+            </span>
+            <QuantityControl
+              value={quantity}
+              max={MAX_QUANTITY}
+              labels={{ group: t("quantity"), less: t("less"), more: t("more") }}
+              onChange={(next) => {
+                setQuantity(next);
+                setMessage(undefined);
+              }}
+            />
+          </div>
         )}
       </div>
 
-      <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-3 wide:flex">
-        {button}
-        <p role="status" className="text-small">
+      <div className="mt-8 hidden border-t border-line pt-6 wide:block">
+        <div className="flex items-center justify-between gap-6">
+          <p className="text-title-2 tabular-nums">{price}</p>
+          {button}
+        </div>
+        <p role="status" className="text-small not-empty:mt-4">
           {status}
         </p>
       </div>
@@ -99,7 +109,7 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
       {children}
 
       {/* On phones the button stays at the bottom of the screen while the oil is in view. */}
-      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-line bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-8 md:px-8 wide:hidden">
+      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-line bg-canvas/85 px-5 pt-3 backdrop-blur-xl pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-8 md:px-8 wide:hidden">
         <p role="status" className="text-small not-empty:pb-2">
           {status}
         </p>

@@ -51,8 +51,12 @@ export function CartLink({ className }: { className?: string }) {
       >
         <div className="min-h-full px-5 pb-10 sm:px-8">
           <div className="flex h-16 items-center justify-between">
-            <p className="text-title-3 font-medium">{cart("title")}</p>
-            <button type="button" onClick={() => dialog.current?.close()} className="min-h-11">
+            <p className="text-title-2">{cart("title")}</p>
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className="min-h-11 text-muted transition-colors duration-300 hover:text-ink"
+            >
               {t("close")}
             </button>
           </div>

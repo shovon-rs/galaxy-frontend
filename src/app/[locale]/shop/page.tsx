@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { PageHeader, Remark } from "@/components/page-header";
 import { productRepository } from "@/data/repositories";
 import { ProductGrid, ShopBrowser } from "@/features/shop";
 
@@ -15,15 +16,18 @@ export default async function ShopPage() {
   const products = await productRepository.listSummaries();
 
   return (
-    <div className="page-margins pt-10 pb-24 lg:pt-16 lg:pb-40">
-      <h1 className="mb-8 text-title-1 lg:mb-12">{t("title")}</h1>
-      {products.some((product) => product.isPlaceholder) && (
-        <p className="mb-8 border-s-2 border-gold ps-4 text-small">{words("sample")}</p>
-      )}
-      {/* The plain list is in the page's HTML, so search engines see every oil. */}
-      <Suspense fallback={<ProductGrid products={products} feature />}>
-        <ShopBrowser products={products} />
-      </Suspense>
-    </div>
+    <>
+      <PageHeader title={t("title")} intro={t("intro")} picture="ripples">
+        {products.some((product) => product.isPlaceholder) && (
+          <Remark className="mt-6">{words("sample")}</Remark>
+        )}
+      </PageHeader>
+      <div className="page-margins pt-6 pb-24 lg:pt-10 lg:pb-40">
+        {/* The plain list is in the page's HTML, so search engines see every oil. */}
+        <Suspense fallback={<ProductGrid products={products} feature />}>
+          <ShopBrowser products={products} />
+        </Suspense>
+      </div>
+    </>
   );
 }

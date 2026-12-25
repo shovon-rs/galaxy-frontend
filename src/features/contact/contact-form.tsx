@@ -34,7 +34,7 @@ export function ContactForm({ kind }: { kind: Enquiry["kind"] }) {
   return (
     <>
       {ready && <HandoffPanel title={t("ready")} {...ready} onEdit={() => setReady(undefined)} />}
-      <form noValidate onSubmit={submit} hidden={Boolean(ready)} className="space-y-5">
+      <form noValidate onSubmit={submit} hidden={Boolean(ready)} className="space-y-4">
         <TextField
           name="name"
           autoComplete="name"
@@ -43,10 +43,10 @@ export function ContactForm({ kind }: { kind: Enquiry["kind"] }) {
           error={problems.includes("name") ? t("errors.name") : undefined}
         />
         {kind === "wholesale" && (
-          <>
+          <div className="grid gap-4 sm:grid-cols-2">
             <TextField name="company" autoComplete="organization" label={t("company")} />
             <TextField name="country" autoComplete="country-name" label={t("country")} />
-          </>
+          </div>
         )}
         <TextAreaField
           name="message"
@@ -57,7 +57,7 @@ export function ContactForm({ kind }: { kind: Enquiry["kind"] }) {
           error={problems.includes("message") ? t("errors.message") : undefined}
         />
         {/* Until the page is ready, the browser would send the form itself and put it in the address. */}
-        <Button type="submit" disabled={!inBrowser} className="w-full sm:w-auto">
+        <Button type="submit" disabled={!inBrowser} className="mt-3 w-full sm:w-auto">
           {t("prepare")}
         </Button>
       </form>

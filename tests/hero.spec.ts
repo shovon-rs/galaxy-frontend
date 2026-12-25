@@ -60,3 +60,9 @@ test("a scent family opens the shop with that family chosen", async ({ page }) =
   await expect(page).toHaveURL("/shop?family=oud");
   await expect(page.getByRole("heading", { name: "Night Oud" })).toBeVisible();
 });
+
+test("the video on the how to use page can be paused", async ({ page }) => {
+  await page.goto("/how-to-use");
+  await page.getByRole("button", { name: "Pause video" }).click();
+  await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
+});

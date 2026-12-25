@@ -5,7 +5,7 @@ import type { Product } from "@/data/schemas/product";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-line py-8">
-      <h2 className="mb-3 text-title-3">{title}</h2>
+      <h2 className="mb-4 text-title-2">{title}</h2>
       {children}
     </section>
   );
@@ -15,7 +15,7 @@ function Rows({ rows }: { rows: [label: string, value: string][] }) {
   return (
     <dl>
       {rows.map(([label, value]) => (
-        <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-1.5">
+        <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 py-2">
           <dt className="text-muted">{label}</dt>
           <dd>{value}</dd>
         </div>
@@ -31,16 +31,17 @@ export function ProductDetails({ product }: { product: Product }) {
   return (
     <div className="mt-10 lg:mt-14">
       <Section title={t("notes")}>
-        <Rows
-          rows={[
-            [t("top"), notes.top.join(", ")],
-            [t("heart"), notes.heart.join(", ")],
-            [t("base"), notes.base.join(", ")],
-          ]}
-        />
+        <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          {(["top", "heart", "base"] as const).map((layer) => (
+            <div key={layer} className="bg-surface p-5">
+              <dt className="text-small text-gold">{t(layer)}</dt>
+              <dd className="mt-1.5 sm:mt-6">{notes[layer].join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
       </Section>
       <Section title={t("details")}>
-        <p className="mb-4 max-w-[60ch]">{product.description}</p>
+        <p className="mb-5 max-w-[60ch] text-title-3 text-muted">{product.description}</p>
         <Rows
           rows={[
             [t("strengthLabel"), t(`strength.${product.strength}`)],
@@ -52,7 +53,7 @@ export function ProductDetails({ product }: { product: Product }) {
         />
       </Section>
       <Section title={t("useTitle")}>
-        <p className="max-w-[60ch]">{t("useText")}</p>
+        <p className="max-w-[60ch] text-muted">{t("useText")}</p>
       </Section>
       {product.ingredients && (
         <Section title={t("ingredientsTitle")}>
@@ -60,7 +61,7 @@ export function ProductDetails({ product }: { product: Product }) {
         </Section>
       )}
       <Section title={t("deliveryTitle")}>
-        <p className="max-w-[60ch]">{t("deliveryText")}</p>
+        <p className="max-w-[60ch] text-muted">{t("deliveryText")}</p>
       </Section>
     </div>
   );

@@ -14,7 +14,7 @@ type HandoffPanelProps = {
 };
 
 const linkStyle =
-  "inline-flex min-h-12 items-center justify-center rounded-full px-7 font-medium transition-colors duration-150";
+  "inline-flex min-h-13 items-center justify-center rounded-full px-7 font-medium transition-colors duration-150";
 
 /** Shows a written message and the ways to send it. The site itself never sends anything. */
 export function HandoffPanel({ title, reference, text, links, onEdit }: HandoffPanelProps) {
@@ -33,7 +33,7 @@ export function HandoffPanel({ title, reference, text, links, onEdit }: HandoffP
 
   return (
     <section>
-      <h2 ref={heading} tabIndex={-1} className="text-title-2 outline-none">
+      <h2 ref={heading} tabIndex={-1} className="text-title-1 outline-none">
         {title}
       </h2>
       <p className="mt-3 max-w-[52ch] text-muted">{hasLink ? t("send") : t("copyOnly")}</p>
@@ -41,7 +41,7 @@ export function HandoffPanel({ title, reference, text, links, onEdit }: HandoffP
       <pre
         tabIndex={0}
         aria-label={t("message")}
-        className="mt-6 max-h-80 overflow-auto border border-line bg-surface p-5 font-sans text-small whitespace-pre-wrap"
+        className="mt-6 max-h-80 overflow-auto rounded-2xl border border-line bg-surface p-6 leading-relaxed font-sans text-small whitespace-pre-wrap"
       >
         {text}
       </pre>

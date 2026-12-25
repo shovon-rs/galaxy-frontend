@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Remark } from "@/components/page-header";
 import { site } from "@/config/site";
 import { productRepository } from "@/data/repositories";
 import {
@@ -72,19 +73,17 @@ export default async function ProductPage({ params }: Props) {
           </BottleViewer>
         </div>
         <div className="wide:col-span-5 wide:col-start-8 wide:pt-16 flat:pt-0">
-          <h1 className="text-title-1">{product.name}</h1>
-          <p className="mt-3 text-title-3 text-muted">{product.summary}</p>
-          {product.isPlaceholder && (
-            <p className="mt-5 border-s-2 border-gold ps-4 text-small">{t("sample")}</p>
-          )}
+          <h1 className="text-display flat:text-title-1">{product.name}</h1>
+          <p className="mt-4 text-title-3 text-muted">{product.summary}</p>
+          {product.isPlaceholder && <Remark className="mt-5">{t("sample")}</Remark>}
           <PurchasePanel variants={product.variants}>
             <ProductDetails product={product} />
           </PurchasePanel>
         </div>
       </article>
 
-      <section className="mt-20 lg:mt-32">
-        <h2 className="mb-8 text-title-2">{t("similar")}</h2>
+      <section className="mt-24 lg:mt-40">
+        <h2 className="mb-10 text-title-1 lg:mb-14">{t("similar")}</h2>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
           {similar.map((other) => (
             <li key={other.id} className="max-lg:last:hidden">
