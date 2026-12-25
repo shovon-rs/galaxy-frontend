@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { footerNavigation } from "@/config/navigation";
+import { menuNavigation } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
 
 /** Uses the browser's own dialog, which handles focus, Escape and the page behind it. */
@@ -35,19 +35,17 @@ export function MobileMenu({ className }: { className?: string }) {
             </button>
           </div>
           <ul className="mt-6">
-            {footerNavigation
-              .flatMap((group) => group.links)
-              .map(({ href, key }) => (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    onClick={close}
-                    className="flex min-h-14 items-center text-title-2 font-medium"
-                  >
-                    {pages(key)}
-                  </Link>
-                </li>
-              ))}
+            {menuNavigation.map(({ href, key }) => (
+              <li key={key}>
+                <Link
+                  href={href}
+                  onClick={close}
+                  className="flex min-h-14 items-center text-title-2 font-medium"
+                >
+                  {pages(key)}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
       </dialog>

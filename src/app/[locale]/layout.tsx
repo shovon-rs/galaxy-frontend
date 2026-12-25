@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { site } from "@/config/site";
 import { SiteFooter, SiteHeader } from "@/features/site-shell";
 import { directionOf, routing } from "@/i18n/routing";
@@ -46,6 +46,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations("Header");
+  // The long page texts are only needed on the server, so they are not sent to the browser.
+  const messages = { ...(await getMessages()), Content: undefined };
 
   return (
     <html
@@ -60,7 +62,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         >
           {t("skip")}
         </a>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <SiteHeader />
           <main id="content" tabIndex={-1} className="flex-1 outline-none">
             {children}

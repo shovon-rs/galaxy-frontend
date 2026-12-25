@@ -11,7 +11,10 @@
     "delivery-returns": "Delivery and returns",
     "faq": "Questions",
     "contact": "Contact",
-    "wholesale": "Wholesale"
+    "wholesale": "Wholesale",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "trademarks": "Trademarks"
   },
   "Header": {
     "skip": "Skip to content",
@@ -27,7 +30,8 @@
     "tagline": "Perfume oils from Dubai.",
     "explore": "Explore",
     "help": "Help",
-    "company": "Company"
+    "company": "Company",
+    "legal": "Legal"
   },
   "Home": {
     "title": "Perfume oil, from Dubai",
@@ -49,7 +53,9 @@
     "globeTitle": "From Dubai, to you",
     "globeText": "Sent by international courier. Delivery is confirmed with your order.",
     "closingTitle": "Not sure where to begin?",
-    "closingText": "Answer a few questions and meet the oils that suit you."
+    "closingText": "Answer a few questions and meet the oils that suit you.",
+    "picksTitle": "A few to begin with",
+    "picksAll": "See all oils"
   },
   "Cart": {
     "title": "Your cart",
@@ -61,14 +67,10 @@
     "removeItem": "Remove {name}, {size} ml",
     "total": "Total before delivery",
     "totalHint": "Delivery is confirmed with your order.",
-    "checkoutSoon": "Checkout is being prepared. Your cart stays saved on this device.",
     "continue": "Continue shopping",
     "unavailable": "This item is no longer available. It is not included in the total.",
-    "each": "{price} each"
-  },
-  "Upcoming": {
-    "text": "This page is being prepared.",
-    "home": "Back to home"
+    "each": "{price} each",
+    "checkout": "Continue to checkout"
   },
   "NotFound": {
     "title": "We could not find that page",
@@ -154,5 +156,316 @@
     "featureTitle": "Meet the ouds",
     "featureText": "Deep, resinous and slow to unfold. A scent for evenings.",
     "featureLink": "See the oud family"
+  },
+  "Checkout": {
+    "title": "Checkout",
+    "summary": "Your order",
+    "someUnavailable": "Items that are no longer available are not included.",
+    "ready": "Your order is ready to send",
+    "keepCart": "Your cart is kept until you clear it.",
+    "clearCart": "I have sent it, clear my cart",
+    "details": "Your details",
+    "optional": "{label} (optional)",
+    "name": "Full name",
+    "phone": "Phone number",
+    "email": "Email",
+    "country": "Country",
+    "city": "City",
+    "line1": "Address",
+    "line2": "Apartment or building",
+    "postalCode": "Postal code",
+    "note": "Note for us",
+    "errors": {
+      "name": "Enter your full name.",
+      "phone": "Enter a phone number, with the country code.",
+      "email": "Enter a full email address, like name@example.com.",
+      "country": "Enter your country.",
+      "city": "Enter your city.",
+      "line1": "Enter your street address.",
+      "line2": "Use a shorter line.",
+      "postalCode": "Use a shorter postal code."
+    },
+    "nextTitle": "What happens next",
+    "next1": "We write your order as a message.",
+    "next2": "You check it and send it to us.",
+    "next3": "We reply to confirm stock, delivery cost and payment.",
+    "failed": "An item in your cart is no longer available. Return to your cart and check it.",
+    "prepare": "Prepare my order",
+    "privacy": "No payment is taken here. Your details stay on this device until you send the message yourself."
+  },
+  "Handoff": {
+    "send": "Nothing has been sent yet. Check the message, then choose how to send it.",
+    "copyOnly": "Nothing has been sent yet. Online ordering is not open, so you can only copy this message for now.",
+    "reference": "Reference {reference}",
+    "message": "Your message",
+    "whatsapp": "Send with WhatsApp",
+    "email": "Send by email",
+    "copy": "Copy message",
+    "edit": "Change details",
+    "copied": "Message copied.",
+    "copyFailed": "Copying did not work. Select the message and copy it yourself."
+  },
+  "Contact": {
+    "title": {
+      "contact": "Talk to us",
+      "wholesale": "Wholesale"
+    },
+    "intro": {
+      "contact": "Ask about a scent, a size or an order.",
+      "wholesale": "Buying for a shop or a business? Tell us what you need."
+    },
+    "subject": {
+      "contact": "Question from the website",
+      "wholesale": "Wholesale enquiry"
+    },
+    "hint": {
+      "contact": "If it is about an order, add its reference.",
+      "wholesale": "Which oils, what quantities, and where they should go."
+    },
+    "name": "Full name",
+    "company": "Company (optional)",
+    "country": "Country (optional)",
+    "message": "Your message",
+    "errors": {
+      "name": "Enter your full name.",
+      "message": "Write a short message, up to 1,000 characters."
+    },
+    "prepare": "Prepare my message",
+    "ready": "Your message is ready to send",
+    "whatsapp": "WhatsApp",
+    "notSet": "Contact details are being confirmed and will appear here."
+  },
+  "Finder": {
+    "title": "Scent finder",
+    "description": "Answer four short questions and meet the perfume oils that suit you.",
+    "progress": "Question {step} of {total}",
+    "questions": {
+      "mood": "When will you wear it?",
+      "character": "What draws you in?",
+      "strength": "How strong should it be?",
+      "audience": "Who is it for?"
+    },
+    "options": {
+      "mood": {
+        "daily": "Every day",
+        "evening": "Evening",
+        "office": "Work",
+        "special": "Special occasions",
+        "summer": "Summer",
+        "winter": "Winter"
+      },
+      "character": {
+        "fresh": "Bright and fresh",
+        "soft": "Soft and clean",
+        "warm": "Warm and sweet",
+        "deep": "Deep and smoky"
+      },
+      "strength": {
+        "light": "Light",
+        "moderate": "Moderate",
+        "strong": "Strong"
+      },
+      "audience": {
+        "women": "Women",
+        "men": "Men",
+        "any": "Anyone"
+      }
+    },
+    "back": "Previous question",
+    "results": "Your scents",
+    "because": "Chosen because it is",
+    "reasons": {
+      "character": {
+        "fresh": "bright and fresh",
+        "soft": "soft and clean",
+        "warm": "warm",
+        "deep": "deep"
+      },
+      "mood": {
+        "daily": "good for every day",
+        "evening": "good for evenings",
+        "office": "good for work",
+        "special": "good for special occasions",
+        "summer": "good for summer",
+        "winter": "good for winter"
+      },
+      "strength": {
+        "light": "light",
+        "moderate": "moderate in strength",
+        "strong": "strong"
+      }
+    },
+    "again": "Start again",
+    "all": "See all oils"
+  },
+  "Error": {
+    "title": "Something went wrong",
+    "text": "Your cart is still saved. Please try again.",
+    "retry": "Try again"
+  },
+  "ContentPage": {
+    "draft": "Draft. This page has not been approved yet and may change.",
+    "shop": "Shop the oils",
+    "contact": "Ask a question"
+  },
+  "Content": {
+    "about": {
+      "title": "Perfume oil, from Dubai",
+      "intro": "Galaxy Perfume brings perfume oils from Dubai to people who love scent.",
+      "sections": [
+        {
+          "title": "Why oil",
+          "text": "Perfume oil is applied directly to the skin, a little at a time. It sits close to you and changes slowly as it warms."
+        },
+        {
+          "title": "Choosing online",
+          "text": "You cannot smell a perfume through a screen. So we describe each oil by its notes, family and strength, and offer small sizes to begin with."
+        },
+        {
+          "title": "Shops and businesses",
+          "text": "We also welcome wholesale enquiries. Tell us what you need on the wholesale page."
+        }
+      ]
+    },
+    "how-to-use": {
+      "title": "How to use perfume oil",
+      "intro": "A small amount, on warm skin, and a little patience.",
+      "sections": [
+        {
+          "title": "Test it first",
+          "text": "Put a small amount on the inside of your arm and wait a day. If your skin reacts, wash it off and do not use the oil."
+        },
+        {
+          "title": "Apply a little",
+          "text": "Touch the oil to your wrists or neck. Start with less than you think you need. You can always add more."
+        },
+        {
+          "title": "Let it settle",
+          "text": "Give the scent time before you judge it. The first impression fades and the heart of the perfume appears."
+        },
+        {
+          "title": "Take care",
+          "text": "For use on skin only. Keep it away from eyes, broken skin and children. Oil can mark light fabric, so let it dry before you dress."
+        },
+        {
+          "title": "Store it well",
+          "text": "Close the bottle firmly and keep it upright, away from heat and direct sunlight."
+        }
+      ]
+    },
+    "delivery-returns": {
+      "title": "Delivery and returns",
+      "intro": "What to expect once you have chosen your oils.",
+      "sections": [
+        {
+          "title": "Delivery cost and time",
+          "text": "Both depend on where you live. We confirm them with you before you pay."
+        },
+        {
+          "title": "Customs",
+          "text": "Orders to another country may be subject to import tax or customs charges there."
+        },
+        {
+          "title": "Returns",
+          "text": "The returns policy is being finalised. Please ask us about returns before you order."
+        },
+        {
+          "title": "Damaged or wrong items",
+          "text": "Take a photo and contact us with your order reference as soon as you can."
+        }
+      ]
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "intro": "Short answers to what people ask most.",
+      "sections": [
+        {
+          "title": "What is perfume oil?",
+          "text": "A concentrated scent in an oil, worn directly on the skin. You use it a little at a time."
+        },
+        {
+          "title": "How long does it last?",
+          "text": "It depends on the scent, your skin and the weather. Each product page shows whether an oil is light, moderate or strong."
+        },
+        {
+          "title": "Which size should I choose?",
+          "text": "If a scent is new to you, begin with the smallest size."
+        },
+        {
+          "title": "How do I order?",
+          "text": "Add oils to your cart and fill in your details at checkout. The site writes your order as a message, and you send it to us."
+        },
+        {
+          "title": "How do I pay?",
+          "text": "No payment is taken on this site. We agree payment with you when we confirm your order."
+        },
+        {
+          "title": "Do you deliver to my country?",
+          "text": "Send us your country and city. We will confirm whether we can deliver, and what it costs."
+        },
+        {
+          "title": "I have sensitive skin. Can I use it?",
+          "text": "Check the ingredients with us first, and test a small area of skin. If you have a known allergy, ask your doctor."
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "What this website does with your information.",
+      "sections": [
+        {
+          "title": "Your cart",
+          "text": "Your cart is saved in this browser so it is there when you return. It is not sent to us. Clearing your browser data removes it."
+        },
+        {
+          "title": "Orders and messages",
+          "text": "The details you type are used to write a message on your device. We receive them only when you send that message by WhatsApp or email."
+        },
+        {
+          "title": "WhatsApp and email",
+          "text": "Those services handle your message under their own privacy terms."
+        },
+        {
+          "title": "Tracking",
+          "text": "This website does not use advertising or analytics cookies."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms",
+      "intro": "The basics of ordering from this website.",
+      "sections": [
+        {
+          "title": "Orders",
+          "text": "A message from this website is a request. An order is agreed only when we confirm it."
+        },
+        {
+          "title": "Prices",
+          "text": "Prices are in UAE dirhams and do not include delivery. We confirm the final amount before you pay."
+        },
+        {
+          "title": "Availability",
+          "text": "An item can sell out before we confirm your order. If that happens, we will tell you."
+        },
+        {
+          "title": "Company details",
+          "text": "The registered company name, address and governing law will be added here."
+        }
+      ]
+    },
+    "trademarks": {
+      "title": "Trademarks",
+      "intro": "How names are used on this website.",
+      "sections": [
+        {
+          "title": "Other brands",
+          "text": "Brand names that belong to others remain the property of their owners. Galaxy Perfume is not connected with them unless we say so."
+        },
+        {
+          "title": "Raise a concern",
+          "text": "If you believe something here uses your trademark wrongly, contact us and tell us which page."
+        }
+      ]
+    }
   }
 }

@@ -1,39 +1,30 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { ButtonLink } from "@/components/button";
-import { upcomingPages, type UpcomingPage } from "@/config/site";
+import { getMessages } from "next-intl/server";
+import { contentPages, draftPages } from "@/config/site";
+import { ContentPage } from "@/features/content";
 
-function isUpcoming(page: string): page is UpcomingPage {
-  return (upcomingPages as readonly string[]).includes(page);
-}
+type Props = PageProps<"/[locale]/[page]">;
+
+const findPage = (page: string) => contentPages.find((name) => name === page);
 
 export function generateStaticParams() {
-  return upcomingPages.map((page) => ({ page }));
+  return contentPages.map((page) => ({ page }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/[locale]/[page]">): Promise<Metadata> {
-  const { page } = await params;
-  if (!isUpcoming(page)) return {};
-  const t = await getTranslations("Pages");
-  return { title: t(page), robots: { index: false } };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const name = findPage((await params).page);
+  if (!name) return {};
+  const { title, intro } = (await getMessages()).Content[name];
+  return {
+    title,
+    description: intro,
+    robots: draftPages.includes(name) ? { index: false } : undefined,
+  };
 }
 
-export default async function UpcomingPageView({ params }: PageProps<"/[locale]/[page]">) {
-  const { page } = await params;
-  if (!isUpcoming(page)) notFound();
-  const pages = await getTranslations("Pages");
-  const t = await getTranslations("Upcoming");
-
-  return (
-    <div className="page-margins section-space">
-      <h1 className="text-title-1">{pages(page)}</h1>
-      <p className="mt-4 mb-8 text-muted">{t("text")}</p>
-      <ButtonLink href="/" variant="secondary">
-        {t("home")}
-      </ButtonLink>
-    </div>
-  );
+export default async function TextPage({ params }: Props) {
+  const name = findPage((await params).page);
+  if (!name) notFound();
+  return <ContentPage name={name} questions={name === "faq"} />;
 }

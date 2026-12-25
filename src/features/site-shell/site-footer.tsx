@@ -9,12 +9,12 @@ export function SiteFooter() {
 
   return (
     <footer className="on-dark bg-ink text-canvas">
-      <div className="page-margins grid gap-12 py-16 lg:grid-cols-2 lg:py-24">
+      <div className="page-margins grid gap-12 py-16 lg:grid-cols-[1fr_2fr] lg:py-24">
         <div>
           <p className="text-title-2 font-medium">{site.name}</p>
           <p className="mt-2 text-amber-light">{t("tagline")}</p>
         </div>
-        <nav aria-label={t("navigation")} className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+        <nav aria-label={t("navigation")} className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           {footerNavigation.map((group) => (
             <div key={group.key}>
               <h2 className="mb-2 text-small text-line">{t(group.key)}</h2>

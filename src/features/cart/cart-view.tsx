@@ -2,25 +2,15 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/button";
 import { QuantityControl } from "@/components/quantity-control";
 import type { ProductSummary } from "@/data/schemas/product";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/money";
 import { resolveCart, type CartLine } from "./lines";
 import { MAX_QUANTITY, useCart } from "./store";
-
-const nothingToWatch = () => () => {};
-
-/** False in the pre-built page, where the shopper's saved cart is not known yet. */
-function useInBrowser(): boolean {
-  return useSyncExternalStore(
-    nothingToWatch,
-    () => true,
-    () => false,
-  );
-}
+import { useInBrowser } from "./use-in-browser";
 
 function EmptyCart() {
   const t = useTranslations("Cart");
@@ -109,7 +99,13 @@ function CartRow({ line }: { line: CartLine }) {
   );
 }
 
-export function CartView({ products }: { products: ProductSummary[] }) {
+type CartViewProps = {
+  products: ProductSummary[];
+  /** One narrow column, for the drawer. */
+  compact?: boolean;
+};
+
+export function CartView({ products, compact }: CartViewProps) {
   const t = useTranslations("Cart");
   const locale = useLocale();
   const items = useCart((state) => state.items);
@@ -122,13 +118,15 @@ export function CartView({ products }: { products: ProductSummary[] }) {
   const { lines, totalMinor } = resolveCart(items, products);
 
   return (
-    <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-      <ul className="border-b border-line lg:col-span-7">
+    <div className={cn("grid gap-10", !compact && "lg:grid-cols-12 lg:gap-8")}>
+      <ul className={cn("border-b border-line", !compact && "lg:col-span-7")}>
         {lines.map((line) => (
           <CartRow key={line.variantId} line={line} />
         ))}
       </ul>
-      <div className="lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:self-start">
+      <div
+        className={cn(!compact && "lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:self-start")}
+      >
         <p className="flex items-baseline justify-between gap-4">
           <span>{t("total")}</span>
           <span data-total className="text-title-2 font-medium tabular-nums">
@@ -136,8 +134,12 @@ export function CartView({ products }: { products: ProductSummary[] }) {
           </span>
         </p>
         <p className="mt-1 text-small text-muted">{t("totalHint")}</p>
-        <p className="my-6 border-s-2 border-amber ps-4 text-small">{t("checkoutSoon")}</p>
-        <ButtonLink href="/shop" variant="secondary" className="w-full">
+        {totalMinor > 0 && (
+          <ButtonLink href="/checkout" className="mt-6 w-full">
+            {t("checkout")}
+          </ButtonLink>
+        )}
+        <ButtonLink href="/shop" variant="text" className="mt-2 w-full">
           {t("continue")}
         </ButtonLink>
       </div>
