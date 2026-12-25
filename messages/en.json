@@ -55,7 +55,9 @@
     "closingTitle": "Not sure where to begin?",
     "closingText": "Answer a few questions and meet the oils that suit you.",
     "picksTitle": "A few to begin with",
-    "picksAll": "See all oils"
+    "picksAll": "See all oils",
+    "pauseVideo": "Pause video",
+    "playVideo": "Play video"
   },
   "Cart": {
     "title": "Your cart",

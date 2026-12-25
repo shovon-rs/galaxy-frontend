@@ -17,8 +17,10 @@ function watchFor3d(page: Page) {
 async function scrollStoryTo(page: Page, time: number) {
   await stage(page).evaluate((element, to) => {
     const story = element as HTMLElement;
-    const distance = story.offsetTop + story.offsetHeight - innerHeight;
-    scrollTo({ top: (distance * to) / 6, behavior: "instant" });
+    // The opening video comes first, and the header covers the top 64 pixels.
+    const start = story.offsetTop - 64;
+    const distance = story.offsetHeight + 64 - innerHeight;
+    scrollTo({ top: start + (distance * to) / 6, behavior: "instant" });
   }, time);
   await page.waitForTimeout(1200);
 }

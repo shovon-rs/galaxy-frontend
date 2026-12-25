@@ -26,8 +26,9 @@ await page.waitForSelector("[data-stage=ready]");
 for (const { name, time, width, height } of stills) {
   await page.evaluate((to) => {
     const story = document.querySelector("[data-stage]");
-    const distance = story.offsetTop + story.offsetHeight - innerHeight;
-    scrollTo({ top: Math.floor((distance * to) / 6), behavior: "instant" });
+    const start = story.offsetTop - 64; // the header covers the top 64 pixels
+    const distance = story.offsetHeight + 64 - innerHeight;
+    scrollTo({ top: start + Math.floor((distance * to) / 6), behavior: "instant" });
   }, time);
   await page.waitForTimeout(1300);
   const clip = await page.locator(`[data-still=${name}]`).boundingBox();

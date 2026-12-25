@@ -126,14 +126,3 @@
     padding-block: 10rem;
   }
 }
-
-@keyframes drop-settle {
-  from {
-    opacity: 0;
-    transform: translateY(-3rem) scaleY(1.06);
-  }
-}
-
-@utility animate-drop {
-  animation: drop-settle 1.4s var(--ease-oil) both;
-}

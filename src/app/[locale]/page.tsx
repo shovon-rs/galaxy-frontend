@@ -1,6 +1,6 @@
 import { site } from "@/config/site";
 import { productRepository } from "@/data/repositories";
-import { BestPicks, ClosingSection, HomeStory } from "@/features/home";
+import { BestPicks, ClosingSection, Hero, HomeStory } from "@/features/home";
 
 const organization = JSON.stringify({
   "@context": "https://schema.org",
@@ -14,6 +14,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organization }} />
+      <Hero />
       <HomeStory />
       <BestPicks products={products.filter((product) => product.featured).slice(0, 4)} />
       <ClosingSection />
