@@ -21,7 +21,7 @@ test("the 3D bottle opens on request, responds and returns to the photo", async 
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2, { steps: 5 });
   await page.mouse.up();
-  expect(Number(await tilt.inputValue())).toBeGreaterThan(5);
+  await expect.poll(async () => Number(await tilt.inputValue())).toBeGreaterThan(5);
 
   await page.getByRole("button", { name: "Lift cap" }).click();
   await expect(page.getByRole("button", { name: "Close cap" })).toBeVisible();
