@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
 /* Small phones, where the scent scene needs a tighter layout. */
-@custom-variant short (@media (height < 44rem) and (width < 64rem));
+@custom-variant short (@media (height < 44rem) and (width < 40rem));
+
+/* Two columns: large screens, and phones on their side, which are too low to stack things. */
+@custom-variant wide {
+  @media (width >= 64rem), ((height < 44rem) and (width >= 40rem) and (orientation: landscape)) {
+    @slot;
+  }
+}
+/* Only phones on their side. It comes after "wide", so it can adjust it. */
+@custom-variant flat (@media (height < 32rem) and (width >= 40rem) and (orientation: landscape));
 
 /* Design tokens from design.md. Tailwind's default colours are removed on purpose. */
 @theme {

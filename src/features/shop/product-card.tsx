@@ -30,7 +30,7 @@ export function ProductCard({ product, priority, headingLevel: Heading = "h2" }:
         fetchPriority={priority ? "high" : "auto"}
         sizes="(min-width: 64rem) 30vw, 46vw"
         className={cn(
-          "h-auto w-full transition-transform duration-600 ease-oil group-hover:scale-[1.03]",
+          "h-auto w-full mask-x-from-88% mask-x-to-100% transition-transform duration-600 ease-oil group-hover:scale-[1.03]",
           !available && "opacity-55",
         )}
       />

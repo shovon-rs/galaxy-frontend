@@ -28,9 +28,15 @@ export function createBottleParts(segments: number, colour?: string) {
 
 type BottleParts = ReturnType<typeof createBottleParts>;
 
-type BottleProps = { parts: BottleParts; refract: boolean; capRef?: RefObject<Group | null> };
+type BottleProps = {
+  parts: BottleParts;
+  refract: boolean;
+  /** Everything except the shadow. */
+  bodyRef?: RefObject<Group | null>;
+  capRef?: RefObject<Group | null>;
+};
 
-export function Bottle({ parts: { geometry, material }, refract, capRef }: BottleProps) {
+export function Bottle({ parts: { geometry, material }, refract, bodyRef, capRef }: BottleProps) {
   return (
     <>
       <mesh
@@ -39,12 +45,14 @@ export function Bottle({ parts: { geometry, material }, refract, capRef }: Bottl
         rotation-x={-Math.PI / 2}
         position-y={-0.002}
       />
-      <mesh geometry={geometry.cavity} material={material.bottleOil} />
-      {refract && <mesh geometry={geometry.bottle} material={material.refraction} />}
-      <mesh geometry={geometry.bottle} material={material.glass} renderOrder={2} />
-      <group ref={capRef}>
-        <mesh geometry={geometry.cap} material={material.metal} />
-        <mesh geometry={geometry.rod} material={material.glass} renderOrder={1} />
+      <group ref={bodyRef}>
+        <mesh geometry={geometry.cavity} material={material.bottleOil} />
+        {refract && <mesh geometry={geometry.bottle} material={material.refraction} />}
+        <mesh geometry={geometry.bottle} material={material.glass} renderOrder={2} />
+        <group ref={capRef}>
+          <mesh geometry={geometry.cap} material={material.metal} />
+          <mesh geometry={geometry.rod} material={material.glass} renderOrder={1} />
+        </group>
       </group>
     </>
   );

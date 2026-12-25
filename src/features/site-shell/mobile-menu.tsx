@@ -18,7 +18,11 @@ export function MobileMenu({ className }: { className?: string }) {
         type="button"
         aria-haspopup="dialog"
         className={className}
-        onClick={() => dialog.current?.showModal()}
+        onClick={(event) => {
+          // Safari does not focus what is clicked, so closing would have nowhere to return to.
+          event.currentTarget.focus();
+          dialog.current?.showModal();
+        }}
       >
         {t("menu")}
       </button>

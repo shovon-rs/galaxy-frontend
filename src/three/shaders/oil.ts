@@ -44,6 +44,7 @@ export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): Shade
     side: DoubleSide,
     uniforms: {
       uLevel: { value: 99 }, // everything above this height is cut away
+      uLean: { value: 0 }, // slope of the surface when the bottle leans
       uRipple: { value: 0 },
       uPhase: { value: 0 },
       uDepth: { value: depth }, // height of a full bottle, or 0 for the drop
@@ -67,6 +68,7 @@ export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): Shade
     `,
     fragmentShader: /* glsl */ `
       uniform float uLevel;
+      uniform float uLean;
       uniform float uRipple;
       uniform float uPhase;
       uniform float uDepth;
@@ -81,6 +83,7 @@ export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): Shade
 
       void main() {
         float wave = uRipple * (sin(vLocal.x * 9.0 + uPhase) + 0.5 * sin(vLocal.z * 13.0 - uPhase * 1.4));
+        wave += uLean * vLocal.x;
         if (vLocal.y > uLevel + wave) discard;
 
         vec3 n = normalize(vNormal);

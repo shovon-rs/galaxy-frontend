@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./test";
 
 const pages = [
   "/",
@@ -96,7 +96,10 @@ test("the header shows a saved cart", async ({ page }) => {
 });
 
 test("the phone menu opens, closes with Escape and navigates", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "The menu button only exists on phones");
+  test.skip(
+    !isMobile || page.viewportSize()!.width >= 768,
+    "The menu button only exists on phones",
+  );
   await page.goto("/");
   const menu = page.getByRole("dialog", { name: "Menu" });
   const open = page.getByRole("button", { name: "Menu" });

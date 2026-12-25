@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { mainNavigation } from "@/config/navigation";
 import { CartLink } from "@/features/cart";
 import { Link } from "@/i18n/navigation";
+import { HeaderLinks } from "./header-links";
 import { MobileMenu } from "./mobile-menu";
 
 const linkStyle =
@@ -22,19 +23,21 @@ export function SiteHeader() {
           Galaxy
         </Link>
 
-        <nav aria-label={t("mainNavigation")} className="flex items-center gap-6 lg:gap-10">
-          {mainNavigation.map(({ href, key }) => (
-            <Link
-              key={key}
-              href={href}
-              className={key === "shop" ? linkStyle : `${linkStyle} max-md:hidden`}
-            >
-              {pages(key)}
-            </Link>
-          ))}
-          <CartLink className={linkStyle} />
-          <MobileMenu className={`${linkStyle} md:hidden`} />
-        </nav>
+        <HeaderLinks>
+          <nav aria-label={t("mainNavigation")} className="flex items-center gap-6 lg:gap-10">
+            {mainNavigation.map(({ href, key }) => (
+              <Link
+                key={key}
+                href={href}
+                className={key === "shop" ? linkStyle : `${linkStyle} max-md:hidden`}
+              >
+                {pages(key)}
+              </Link>
+            ))}
+            <CartLink className={linkStyle} />
+            <MobileMenu className={`${linkStyle} md:hidden`} />
+          </nav>
+        </HeaderLinks>
       </div>
     </header>
   );

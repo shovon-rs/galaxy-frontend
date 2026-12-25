@@ -8,10 +8,12 @@ import { TextAreaField, TextField } from "@/components/text-field";
 import { createHandoff, writeEnquiry, type Handoff } from "@/data/orders";
 import { enquirySchema, type Enquiry } from "@/data/schemas/order";
 import { focusField, invalidFields, readForm } from "@/lib/form";
+import { useInBrowser } from "@/lib/use-in-browser";
 
 /** Writes a message for WhatsApp or email. The site does not send or store it. */
 export function ContactForm({ kind }: { kind: Enquiry["kind"] }) {
   const t = useTranslations("Contact");
+  const inBrowser = useInBrowser();
   const [problems, setProblems] = useState<string[]>([]);
   const [ready, setReady] = useState<Handoff>();
 
@@ -54,7 +56,8 @@ export function ContactForm({ kind }: { kind: Enquiry["kind"] }) {
           hint={t(`hint.${kind}`)}
           error={problems.includes("message") ? t("errors.message") : undefined}
         />
-        <Button type="submit" className="w-full sm:w-auto">
+        {/* Until the page is ready, the browser would send the form itself and put it in the address. */}
+        <Button type="submit" disabled={!inBrowser} className="w-full sm:w-auto">
           {t("prepare")}
         </Button>
       </form>

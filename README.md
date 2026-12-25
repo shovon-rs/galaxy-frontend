@@ -4,18 +4,19 @@ B2C online shop for perfume oils from Dubai. Built with Next.js, Three.js and GS
 
 ## Commands
 
-| Command                | What it does                            |
-| ---------------------- | --------------------------------------- |
-| `npm run dev`          | Start the site at http://localhost:3000 |
-| `npm run build`        | Make the production version             |
-| `npm test`             | Unit tests                              |
-| `npm run test:browser` | Browser tests (run a build first)       |
-| `npm run lint`         | Code rules                              |
-| `npm run typecheck`    | Type check                              |
-| `npm run format`       | Format the code                         |
-| `npm run check:launch` | Lists what is missing before launch     |
-| `npm run oil-photos`   | Remakes the sample bottle pictures      |
-| `npm run share-image`  | Remakes the picture for shared links    |
+| Command                       | What it does                                  |
+| ----------------------------- | --------------------------------------------- |
+| `npm run dev`                 | Start the site at http://localhost:3000       |
+| `npm run build`               | Make the production version                   |
+| `npm test`                    | Unit tests                                    |
+| `npm run test:browser`        | Browser tests (run a build first)             |
+| `npm run test:other-browsers` | The same tests in Firefox and Safari's engine |
+| `npm run lint`                | Code rules                                    |
+| `npm run typecheck`           | Type check                                    |
+| `npm run format`              | Format the code                               |
+| `npm run check:launch`        | Lists what is missing before launch           |
+| `npm run oil-photos`          | Remakes the sample bottle pictures            |
+| `npm run share-image`         | Remakes the picture for shared links          |
 
 ## Before launch
 

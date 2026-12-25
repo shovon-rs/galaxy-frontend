@@ -37,11 +37,11 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
   };
 
   const button = selected.available ? (
-    <Button onClick={addToCart} className="max-lg:flex-1 lg:min-w-56">
+    <Button onClick={addToCart} className="flex-1 wide:min-w-56 wide:flex-none">
       {t("add")}
     </Button>
   ) : (
-    <Button disabled className="max-lg:flex-1 lg:min-w-56">
+    <Button disabled className="flex-1 wide:min-w-56 wide:flex-none">
       {t("outOfStock")}
     </Button>
   );
@@ -89,7 +89,7 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
         )}
       </div>
 
-      <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-3 lg:flex">
+      <div className="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-3 wide:flex">
         {button}
         <p role="status" className="text-small">
           {status}
@@ -99,7 +99,7 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
       {children}
 
       {/* On phones the button stays at the bottom of the screen while the oil is in view. */}
-      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-line bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-8 md:px-8 lg:hidden">
+      <div className="sticky bottom-0 z-10 -mx-5 mt-10 border-t border-line bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-8 md:px-8 wide:hidden">
         <p role="status" className="text-small not-empty:pb-2">
           {status}
         </p>

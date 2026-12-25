@@ -19,10 +19,12 @@ export function CartLink({ className }: { className?: string }) {
   // Any move to another page closes the drawer.
   useEffect(() => dialog.current?.close(), [pathname]);
 
-  const open = async (event: MouseEvent) => {
+  const open = async (event: MouseEvent<HTMLAnchorElement>) => {
     const wantsNewTab = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
     if (wantsNewTab || pathname === "/cart" || pathname === "/checkout") return;
     event.preventDefault();
+    // Safari does not focus what is clicked, so closing would have nowhere to return to.
+    event.currentTarget.focus();
     dialog.current?.showModal();
     if (products) return;
     // The product list is only downloaded when a shopper first opens the cart.

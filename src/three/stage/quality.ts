@@ -35,23 +35,38 @@ function hasFastWebgl(): boolean {
   return context !== null;
 }
 
+function readDevice(): DeviceFacts {
+  const device = navigator as Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean };
+  };
+  return {
+    reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+    saveData: device.connection?.saveData ?? false,
+    webgl: hasFastWebgl(),
+    memoryGb: device.deviceMemory,
+    cores: device.hardwareConcurrency,
+    finePointer: matchMedia("(pointer: fine)").matches,
+  };
+}
+
 export function detectQuality(): Quality {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Reduced motion is the visitor's own choice, so a test address never overrides it.
   if (reducedMotion) return "static";
   const forced = qualityFromAddress(location.search);
   if (forced) return forced;
+  return chooseQuality(readDevice());
+}
 
-  const device = navigator as Navigator & {
-    deviceMemory?: number;
-    connection?: { saveData?: boolean };
-  };
+/** The product viewer opens only when asked for, so it runs wherever 3D works at all. */
+export function detectViewerQuality(): Quality {
+  const forced = qualityFromAddress(location.search);
+  if (forced) return forced;
   return chooseQuality({
-    reducedMotion,
-    saveData: device.connection?.saveData ?? false,
-    webgl: hasFastWebgl(),
-    memoryGb: device.deviceMemory,
-    cores: device.hardwareConcurrency,
-    finePointer: matchMedia("(pointer: fine)").matches,
+    ...readDevice(),
+    reducedMotion: false,
+    saveData: false,
+    memoryGb: undefined,
   });
 }

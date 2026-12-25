@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/money";
 import { resolveCart, type CartLine } from "./lines";
 import { MAX_QUANTITY, useCart } from "./store";
-import { useInBrowser } from "./use-in-browser";
+import { useInBrowser } from "@/lib/use-in-browser";
 
 function EmptyCart() {
   const t = useTranslations("Cart");

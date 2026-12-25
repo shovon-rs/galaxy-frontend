@@ -35,9 +35,9 @@ export function Scene({
     >
       <div
         data-pinned
-        className="page-margins sticky top-0 grid min-h-svh grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] gap-6 overflow-x-clip pt-20 pb-10 short:gap-4 short:pt-18 short:pb-5 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:pb-16"
+        className="page-margins sticky top-0 grid min-h-svh grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] gap-6 overflow-x-clip pt-20 pb-10 short:gap-4 short:pt-18 short:pb-5 wide:grid-cols-12 wide:grid-rows-1 wide:items-center wide:pb-16 flat:pt-16 flat:pb-5"
       >
-        <div className="flex min-h-0 items-center justify-center lg:order-2 lg:col-span-5">
+        <div className="flex min-h-0 items-center justify-center wide:order-2 wide:col-span-5">
           <div
             data-still={still}
             className="shrink-0 transition-opacity duration-600 group-data-[stage=ready]/story:opacity-0"
@@ -50,7 +50,7 @@ export function Scene({
             />
           </div>
         </div>
-        <div data-story-leave={leaves || undefined} className="lg:order-1 lg:col-span-6">
+        <div data-story-leave={leaves || undefined} className="wide:order-1 wide:col-span-6">
           {children}
         </div>
       </div>

@@ -15,7 +15,8 @@
     "stills": "node scripts/make-stills.mjs",
     "oil-photos": "node scripts/make-oil-photos.mjs",
     "check:launch": "node scripts/unit-tests.mjs --launch",
-    "share-image": "node scripts/make-share-image.mjs"
+    "share-image": "node scripts/make-share-image.mjs",
+    "test:other-browsers": "playwright test --config playwright.other-browsers.config.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { site } from "@/config/site";
 import { productRepository } from "@/data/repositories";
 import {
+  BottleViewer,
   findSimilar,
   ProductDetails,
   productStructuredData,
@@ -55,20 +56,22 @@ export default async function ProductPage({ params }: Props) {
         {t("back")}
       </Link>
 
-      <article className="lg:grid lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-6">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={1200}
-            height={1500}
-            loading="eager"
-            fetchPriority="high"
-            sizes="(min-width: 64rem) 46vw, 92vw"
-            className="mx-auto h-[52svh] w-auto object-contain lg:sticky lg:top-20 lg:h-[calc(100svh-7rem)]"
-          />
+      <article className="wide:grid wide:grid-cols-12 wide:gap-8">
+        <div className="wide:col-span-6">
+          <BottleViewer colour={product.liquidColor}>
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={1200}
+              height={1500}
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 64rem) 46vw, 80vw"
+              className="h-full w-full object-contain"
+            />
+          </BottleViewer>
         </div>
-        <div className="lg:col-span-5 lg:col-start-8 lg:pt-16">
+        <div className="wide:col-span-5 wide:col-start-8 wide:pt-16 flat:pt-0">
           <h1 className="text-title-1">{product.name}</h1>
           <p className="mt-3 text-title-3 text-muted">{product.summary}</p>
           {product.isPlaceholder && (

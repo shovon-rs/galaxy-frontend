@@ -1,16 +1,17 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/button";
 import { HandoffPanel } from "@/components/handoff-panel";
 import { TextAreaField, TextField } from "@/components/text-field";
 import { orderService, type Handoff } from "@/data/orders";
 import { orderSchema } from "@/data/schemas/order";
 import type { ProductSummary } from "@/data/schemas/product";
-import { resolveCart, useCart, useInBrowser } from "@/features/cart";
+import { resolveCart, useCart } from "@/features/cart";
 import { focusField, invalidFields, readForm } from "@/lib/form";
 import { formatPrice } from "@/lib/money";
+import { useInBrowser } from "@/lib/use-in-browser";
 
 type ReadyOrder = Handoff & { reference: string; itemsKey: string };
 
@@ -33,7 +34,6 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
   const items = useCart((state) => state.items);
   const clear = useCart((state) => state.clear);
   const inBrowser = useInBrowser();
-  const form = useRef<HTMLFormElement>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState<ReadyOrder>();
@@ -106,6 +106,9 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
             {formatPrice(totalMinor, locale)}
           </span>
         </p>
+        <ButtonLink href="/cart" variant="text" className="mt-2 text-small">
+          {t("changeCart")}
+        </ButtonLink>
         {available.length < lines.length && (
           <p className="mt-3 text-small text-error">{t("someUnavailable")}</p>
         )}
@@ -134,7 +137,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
           </>
         )}
         {/* Kept on the page while hidden, so "Change details" brings the typed values back. */}
-        <form ref={form} noValidate onSubmit={submit} hidden={Boolean(current)}>
+        <form noValidate onSubmit={submit} hidden={Boolean(current)}>
           <h2 className="mb-6 text-title-3">{t("details")}</h2>
           <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
             {fields.map((field) => (

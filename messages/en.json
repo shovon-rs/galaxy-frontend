@@ -191,7 +191,8 @@
     "next3": "We reply to confirm stock, delivery cost and payment.",
     "failed": "An item in your cart is no longer available. Return to your cart and check it.",
     "prepare": "Prepare my order",
-    "privacy": "No payment is taken here. Your details stay on this device until you send the message yourself."
+    "privacy": "No payment is taken here. Your details stay on this device until you send the message yourself.",
+    "changeCart": "Change your cart"
   },
   "Handoff": {
     "send": "Nothing has been sent yet. Check the message, then choose how to send it.",
@@ -467,5 +468,17 @@
         }
       ]
     }
+  },
+  "Viewer": {
+    "open": "View in 3D",
+    "loading": "Opening 3D",
+    "tilt": "Tilt",
+    "degrees": "{degrees} degrees",
+    "openCap": "Lift cap",
+    "closeCap": "Close cap",
+    "above": "From above",
+    "front": "From front",
+    "photo": "Photo",
+    "failed": "The 3D view cannot run on this device. Here is the photo instead."
   }
 }

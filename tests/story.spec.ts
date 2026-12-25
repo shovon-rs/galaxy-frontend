@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./test";
 
 const stage = (page: Page) => page.locator("div[data-stage]");
 
@@ -41,7 +41,10 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
     return page.evaluate(async (data) => {
       const bytes = Uint8Array.from(atob(data), (letter) => letter.charCodeAt(0));
       const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
-      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const canvas = Object.assign(document.createElement("canvas"), {
+        width: bitmap.width,
+        height: bitmap.height,
+      });
       const context = canvas.getContext("2d")!;
       context.drawImage(bitmap, 0, 0);
       const { data: pixels } = context.getImageData(0, 0, bitmap.width, bitmap.height);
@@ -54,6 +57,7 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
   await scrollStoryTo(page, 1.02);
   const landed = await amber();
   await scrollStoryTo(page, 1.78);
+  await expect.poll(amber, { timeout: 10_000 }).toBeGreaterThan(landed * 2);
   const full = await amber();
   // The oil covers about 29% of this area; its dark edges and highlights are not counted.
   expect(full).toBeGreaterThan(0.15);
@@ -110,12 +114,13 @@ test("scent layers appear in order and stay clear of the bottle", async ({ page 
       .evaluateAll((rows) => rows.map((row) => Number(getComputedStyle(row).opacity)));
 
   await scrollStoryTo(page, 2.82);
-  const [top, , base] = await opacity();
-  expect(top).toBeGreaterThan(0.95);
-  expect(base).toBe(0);
+  await expect.poll(async () => (await opacity())[0], { timeout: 10_000 }).toBeGreaterThan(0.95);
+  expect((await opacity())[2]).toBe(0);
 
   await scrollStoryTo(page, 3.55);
-  expect(Math.min(...(await opacity()))).toBeGreaterThan(0.95);
+  await expect
+    .poll(async () => Math.min(...(await opacity())), { timeout: 10_000 })
+    .toBeGreaterThan(0.95);
 });
 
 test("small phones keep pictures and text apart in every scene", async ({ page, isMobile }) => {
