@@ -1,10 +1,45 @@
-import { Color, DoubleSide, ShaderMaterial, Vector3 } from "three";
+import { Color, DoubleSide, ShaderMaterial, SRGBColorSpace, Vector3 } from "three";
+
+type OilOptions = {
+  /** Height of a full bottle, or 0 for the drop. */
+  depth?: number;
+  /** An oil's own colour. Without it, the house amber is used. */
+  colour?: string;
+};
+
+/** Shadow to highlight tones for one oil. */
+function oilTones(colour?: string) {
+  if (!colour) {
+    return {
+      deep: new Color("#4a2308"),
+      body: new Color("#9a5216"),
+      warm: new Color("#cf7a26"),
+      glow: new Color("#f3b768"),
+    };
+  }
+  const base = new Color(colour);
+  const { h, s, l } = base.getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace);
+  const tone = (lightness: number, saturation = s) =>
+    new Color().setHSL(
+      h + (lightness - l) * 0.05,
+      saturation,
+      Math.min(0.86, lightness),
+      SRGBColorSpace,
+    );
+  return {
+    deep: tone(l * 0.45),
+    body: tone(l * 0.92),
+    warm: tone(l * 1.18 + 0.03),
+    glow: tone(l * 1.3 + 0.16, Math.min(1, s * 1.1)),
+  };
+}
 
 /**
  * Amber oil. Real liquid bends light through itself, which is too slow for phones,
  * so this paints the result: dark edges, a warm glow opposite the light, and one soft window.
  */
-export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
+export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): ShaderMaterial {
+  const tones = oilTones(colour);
   return new ShaderMaterial({
     side: DoubleSide,
     uniforms: {
@@ -13,10 +48,10 @@ export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
       uPhase: { value: 0 },
       uDepth: { value: depth }, // height of a full bottle, or 0 for the drop
       uLayers: { value: new Vector3() }, // top, heart and base notes
-      uDeep: { value: new Color("#4a2308") },
-      uBody: { value: new Color("#9a5216") },
-      uWarm: { value: new Color("#cf7a26") },
-      uGlow: { value: new Color("#f3b768") },
+      uDeep: { value: tones.deep },
+      uBody: { value: tones.body },
+      uWarm: { value: tones.warm },
+      uGlow: { value: tones.glow },
     },
     vertexShader: /* glsl */ `
       varying vec3 vNormal;
@@ -75,7 +110,7 @@ export function createOilMaterial({ depth = 0 } = {}): ShaderMaterial {
 
           // Light leaving along the lower right edge.
           float rim = pow(1.0 - facing, 1.6) * smoothstep(0.05, 0.95, dot(n, normalize(vec3(0.6, -0.75, 0.0))));
-          colour = mix(colour, vec3(1.0, 0.66, 0.28), 0.6 * rim);
+          colour = mix(colour, uGlow * vec3(1.12, 0.96, 0.8), 0.6 * rim);
 
           if (uDepth > 0.0) {
             // The oil climbs the glass slightly: a dark line with a bright one under it.

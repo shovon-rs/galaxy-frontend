@@ -56,7 +56,15 @@
     "empty": "Your cart is empty.",
     "emptyHint": "Not sure where to begin? The scent finder can help.",
     "shop": "Shop the oils",
-    "finder": "Find your scent"
+    "finder": "Find your scent",
+    "remove": "Remove",
+    "removeItem": "Remove {name}, {size} ml",
+    "total": "Total before delivery",
+    "totalHint": "Delivery is confirmed with your order.",
+    "checkoutSoon": "Checkout is being prepared. Your cart stays saved on this device.",
+    "continue": "Continue shopping",
+    "unavailable": "This item is no longer available. It is not included in the total.",
+    "each": "{price} each"
   },
   "Upcoming": {
     "text": "This page is being prepared.",
@@ -66,5 +74,85 @@
     "title": "We could not find that page",
     "text": "The address may have changed. The shop is a good place to start again.",
     "shop": "Go to the shop"
+  },
+  "Product": {
+    "family": {
+      "floral": "Floral",
+      "woody": "Woody",
+      "amber": "Amber",
+      "fresh": "Fresh",
+      "citrus": "Citrus",
+      "gourmand": "Gourmand",
+      "oud": "Oud",
+      "musk": "Musk"
+    },
+    "audience": {
+      "women": "Women",
+      "men": "Men",
+      "unisex": "Everyone"
+    },
+    "mood": {
+      "daily": "Every day",
+      "evening": "Evening",
+      "office": "Work",
+      "special": "Special occasions",
+      "summer": "Summer",
+      "winter": "Winter"
+    },
+    "strength": {
+      "light": "Light",
+      "moderate": "Moderate",
+      "strong": "Strong"
+    },
+    "sample": "Sample products. Names, scents, prices and sizes are examples.",
+    "from": "From {price}",
+    "outOfStock": "Out of stock",
+    "back": "All oils",
+    "size": "Size",
+    "sizeMl": "{size} ml",
+    "quantity": "Quantity",
+    "less": "One less",
+    "more": "One more",
+    "add": "Add to cart",
+    "added": "Added to your cart.",
+    "viewCart": "View cart",
+    "cartLimit": "You can order up to {max} of each size.",
+    "notes": "Notes",
+    "top": "Top",
+    "heart": "Heart",
+    "base": "Base",
+    "details": "Details",
+    "strengthLabel": "Strength",
+    "familyLabel": "Family",
+    "audienceLabel": "For",
+    "moodLabel": "Good for",
+    "code": "Code",
+    "useTitle": "How to use",
+    "useText": "Apply a small amount to the wrists or neck and let it settle. Try it on a small area of skin first.",
+    "deliveryTitle": "Delivery",
+    "deliveryText": "Delivery cost and time are confirmed with your order.",
+    "ingredientsTitle": "Ingredients",
+    "similar": "You may also like"
+  },
+  "Shop": {
+    "title": "All oils",
+    "description": "Perfume oils from Dubai. Search by scent, note or family.",
+    "search": "Search a scent or note",
+    "family": "Family",
+    "audience": "For",
+    "mood": "Good for",
+    "sort": "Sort by",
+    "all": "All",
+    "sortFeatured": "Our picks",
+    "sortPriceUp": "Price, low to high",
+    "sortPriceDown": "Price, high to low",
+    "sortName": "Name",
+    "count": "{count, plural, =0 {No oils found} one {# oil} other {# oils}}",
+    "clear": "Clear filters",
+    "emptyTitle": "Nothing matches yet",
+    "emptyText": "Try another note, or remove a filter.",
+    "featureTitle": "Meet the ouds",
+    "featureText": "Deep, resinous and slow to unfold. A scent for evenings.",
+    "featureLink": "See the oud family"
   }
 }

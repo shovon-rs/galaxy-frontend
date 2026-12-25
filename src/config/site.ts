@@ -7,7 +7,6 @@ export const site = {
 
 /** Pages in the plan that are not built yet. Remove each one when its real page exists. */
 export const upcomingPages = [
-  "shop",
   "scent-finder",
   "about",
   "how-to-use",
@@ -18,3 +17,4 @@ export const upcomingPages = [
 ] as const;
 
 export type UpcomingPage = (typeof upcomingPages)[number];
+export type PageKey = UpcomingPage | "shop";

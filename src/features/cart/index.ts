@@ -1,2 +1,3 @@
 export { CartLink } from "./cart-link";
-export { countItems, useCart } from "./store";
+export { CartView } from "./cart-view";
+export { countItems, MAX_QUANTITY, useCart } from "./store";

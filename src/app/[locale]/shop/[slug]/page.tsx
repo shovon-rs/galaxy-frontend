@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
+import { site } from "@/config/site";
+import { productRepository } from "@/data/repositories";
+import {
+  findSimilar,
+  ProductDetails,
+  productStructuredData,
+  PurchasePanel,
+} from "@/features/product";
+import { ProductCard } from "@/features/shop";
+import { Link } from "@/i18n/navigation";
+
+type Props = PageProps<"/[locale]/shop/[slug]">;
+
+export async function generateStaticParams() {
+  return (await productRepository.listSummaries()).map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const product = await productRepository.getBySlug((await params).slug);
+  if (!product) return {};
+  return {
+    title: product.name,
+    description: product.summary,
+    openGraph: {
+      title: product.name,
+      description: product.summary,
+      images: [product.images[0].src],
+    },
+    robots: product.isPlaceholder ? { index: false } : undefined,
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const product = await productRepository.getBySlug((await params).slug);
+  if (!product) notFound();
+
+  const t = await getTranslations("Product");
+  const similar = findSimilar(product, await productRepository.listSummaries());
+  const structuredData = productStructuredData(product, site.url);
+  const [image] = product.images;
+
+  return (
+    <div className="page-margins pt-4 pb-24 lg:pb-40">
+      {structuredData && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+      )}
+      <Link
+        href="/shop"
+        className="inline-flex min-h-11 items-center text-small text-muted hover:text-ink"
+      >
+        {t("back")}
+      </Link>
+
+      <article className="lg:grid lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={1200}
+            height={1500}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 64rem) 46vw, 92vw"
+            className="mx-auto h-[52svh] w-auto object-contain lg:sticky lg:top-20 lg:h-[calc(100svh-7rem)]"
+          />
+        </div>
+        <div className="lg:col-span-5 lg:col-start-8 lg:pt-16">
+          <h1 className="text-title-1">{product.name}</h1>
+          <p className="mt-3 text-title-3 text-muted">{product.summary}</p>
+          {product.isPlaceholder && (
+            <p className="mt-5 border-s-2 border-amber ps-4 text-small">{t("sample")}</p>
+          )}
+          <PurchasePanel variants={product.variants}>
+            <ProductDetails product={product} />
+          </PurchasePanel>
+        </div>
+      </article>
+
+      <section className="mt-20 lg:mt-32">
+        <h2 className="mb-8 text-title-2">{t("similar")}</h2>
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+          {similar.map((other) => (
+            <li key={other.id} className="max-lg:last:hidden">
+              <ProductCard product={other} headingLevel="h3" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}

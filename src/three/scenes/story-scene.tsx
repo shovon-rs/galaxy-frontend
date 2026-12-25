@@ -1,29 +1,17 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import {
-  CylinderGeometry,
   LatheGeometry,
   MathUtils,
   MeshBasicMaterial,
-  PlaneGeometry,
   type Group,
   type Mesh,
   type PerspectiveCamera,
 } from "three";
 import type { Progress } from "@/motion/progress";
 import { createGlobeGeometry } from "../objects/globe";
-import {
-  BOTTLE_HEIGHT,
-  bottleProfile,
-  capProfile,
-  cavityProfile,
-  DROP_HEIGHT,
-  dropProfile,
-} from "../objects/profiles";
-import { createGlassSurface, createRefraction } from "../shaders/glass";
+import { BOTTLE_HEIGHT, DROP_HEIGHT, dropProfile } from "../objects/profiles";
 import { createDotMaterial, createGlobeSurface, createRouteMaterial } from "../shaders/globe";
-import { createGroundMaterial } from "../shaders/ground";
-import { createMetalMaterial } from "../shaders/metal";
 import { createOilMaterial } from "../shaders/oil";
 import { measureAnchors, type Anchors } from "../stage/anchors";
 import { FrameMonitor } from "../stage/frame-monitor";
@@ -36,6 +24,7 @@ import {
   storyFrame,
   type ShotName,
 } from "./choreography";
+import { Bottle, createBottleParts } from "./bottle";
 
 const { damp, degToRad, lerp } = MathUtils;
 
@@ -64,22 +53,15 @@ type StorySceneProps = {
 function createParts(quality: Quality) {
   const segments = quality === "high" ? 128 : 72;
   const globe = createGlobeGeometry();
+  const bottle = createBottleParts(segments);
   return {
     geometry: {
+      ...bottle.geometry,
       drop: new LatheGeometry(dropProfile(), segments),
-      bottle: new LatheGeometry(bottleProfile(), segments),
-      cavity: new LatheGeometry(cavityProfile(), segments),
-      cap: new LatheGeometry(capProfile(), segments),
-      rod: new CylinderGeometry(0.028, 0.028, 1.75, 20).translate(0, 1.2, 0),
-      ground: new PlaneGeometry(3.4, 3.4),
     },
     material: {
+      ...bottle.material,
       dropOil: createOilMaterial(),
-      bottleOil: createOilMaterial({ depth: FULL_LEVEL - CAVITY_BOTTOM }),
-      glass: createGlassSurface(),
-      refraction: createRefraction(),
-      metal: createMetalMaterial(),
-      shadow: createGroundMaterial(),
       globe: createGlobeSurface(),
       dots: createDotMaterial(),
       route: createRouteMaterial(),
@@ -94,28 +76,6 @@ type Parts = ReturnType<typeof createParts>;
 function disposeParts({ geometry, material, globe }: Parts) {
   [...Object.values(geometry), ...Object.values(material)].forEach((part) => part.dispose());
   [globe.sphere, globe.dots, globe.marker, globe.end, ...globe.routes].forEach((g) => g.dispose());
-}
-
-type BottleProps = { parts: Parts; refract: boolean; capRef?: RefObject<Group | null> };
-
-function Bottle({ parts: { geometry, material }, refract, capRef }: BottleProps) {
-  return (
-    <>
-      <mesh
-        geometry={geometry.ground}
-        material={material.shadow}
-        rotation-x={-Math.PI / 2}
-        position-y={-0.002}
-      />
-      <mesh geometry={geometry.cavity} material={material.bottleOil} />
-      {refract && <mesh geometry={geometry.bottle} material={material.refraction} />}
-      <mesh geometry={geometry.bottle} material={material.glass} renderOrder={2} />
-      <group ref={capRef}>
-        <mesh geometry={geometry.cap} material={material.metal} />
-        <mesh geometry={geometry.rod} material={material.glass} renderOrder={1} />
-      </group>
-    </>
-  );
 }
 
 export function StoryScene({ story, progress, quality, onReady, onSlow }: StorySceneProps) {
