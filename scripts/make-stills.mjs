@@ -21,6 +21,7 @@ const page = await browser.newPage({
   deviceScaleFactor: 2,
 });
 await page.goto(`${address}/?quality=high`);
+await page.evaluate(() => scrollTo(0, 2)); // the 3D starts with the first scroll
 await page.waitForSelector("[data-stage=ready]");
 
 for (const { name, time, width, height } of stills) {

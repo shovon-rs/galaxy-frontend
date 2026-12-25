@@ -33,3 +33,30 @@ test("reduced motion shows a still picture and never downloads the video", async
   );
   expect(videos).toEqual([]);
 });
+
+test("the drop video is downloaded only when it is reached, and can be paused", async ({
+  page,
+}) => {
+  const videos: string[] = [];
+  page.on(
+    "request",
+    (request) => request.url().includes("falling-drop-") && videos.push(request.url()),
+  );
+  await page.goto("/?quality=static");
+  await expect(page.getByRole("button", { name: "Pause video" })).toBeVisible();
+  expect(videos.filter((url) => url.endsWith(".mp4"))).toEqual([]);
+
+  const section = page.locator("section", {
+    has: page.getByRole("heading", { name: "One drop, on warm skin" }),
+  });
+  await section.scrollIntoViewIfNeeded();
+  await section.getByRole("button", { name: "Pause video" }).click();
+  await expect(section.getByRole("button", { name: "Play video" })).toBeInViewport({ ratio: 1 });
+});
+
+test("a scent family opens the shop with that family chosen", async ({ page }) => {
+  await page.goto("/?quality=static");
+  await page.getByRole("link", { name: /^Oud/ }).click();
+  await expect(page).toHaveURL("/shop?family=oud");
+  await expect(page.getByRole("heading", { name: "Night Oud" })).toBeVisible();
+});

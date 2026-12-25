@@ -54,10 +54,44 @@
     "globeText": "Sent by international courier. Delivery is confirmed with your order.",
     "closingTitle": "Not sure where to begin?",
     "closingText": "Answer a few questions and meet the oils that suit you.",
-    "picksTitle": "A few to begin with",
+    "picksTitle": "From the collection",
     "picksAll": "See all oils",
     "pauseVideo": "Pause video",
-    "playVideo": "Play video"
+    "playVideo": "Play video",
+    "subtitle": "Worn on warm skin, one drop at a time.",
+    "spotlightLink": "Discover {name}",
+    "ritualTitle": "One drop, on warm skin",
+    "ritualLink": "How to use perfume oil",
+    "ritual": {
+      "oneTitle": "Touch",
+      "oneText": "Place a little on your wrists or neck.",
+      "twoTitle": "Wait",
+      "twoText": "Your skin warms the oil, and the first notes rise.",
+      "threeTitle": "Wear",
+      "threeText": "The heart of the scent appears and stays close to you."
+    },
+    "familiesTitle": "You cannot smell a screen",
+    "familiesText": "Choose a kind of scent you already love.",
+    "families": {
+      "floral": "Petals, soft and full",
+      "woody": "Dry, calm and steady",
+      "amber": "Resin, honey and warmth",
+      "fresh": "Green leaves and sea air",
+      "citrus": "Peel, light and lift",
+      "gourmand": "Vanilla and warm spice",
+      "oud": "Smoke, leather and depth",
+      "musk": "Clean skin and soft linen"
+    },
+    "orderingTitle": "Ordered online, confirmed by a person",
+    "orderingLink": "Delivery and returns",
+    "ordering": {
+      "oneTitle": "Choose your oils",
+      "oneText": "Start with a small size if a scent is new to you.",
+      "twoTitle": "Send your order",
+      "twoText": "The site writes it as a message, ready for you to send. No payment is taken here.",
+      "threeTitle": "We confirm it with you",
+      "threeText": "You agree the delivery cost, time and payment before anything is sent."
+    }
   },
   "Cart": {
     "title": "Your cart",

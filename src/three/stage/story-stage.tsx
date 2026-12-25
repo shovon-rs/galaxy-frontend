@@ -21,16 +21,16 @@ export function StoryStage({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const begin = () => setQuality(detectQuality());
-    // Safari has no requestIdleCallback.
-    const hasIdle = "requestIdleCallback" in window;
-    const waiting = hasIdle
-      ? requestIdleCallback(begin, { timeout: 2000 })
-      : setTimeout(begin, 600);
+    // Starting the 3D is heavy work. Waiting for the first scroll keeps the opening screen smooth.
+    const begin = () => {
+      removeEventListener("scroll", begin);
+      setQuality(detectQuality());
+    };
+    if (scrollY > 0) begin();
+    else addEventListener("scroll", begin, { passive: true });
 
     return () => {
-      if (hasIdle) cancelIdleCallback(waiting as number);
-      else clearTimeout(waiting);
+      removeEventListener("scroll", begin);
       // Next.js hides the previous page instead of removing it, so free the graphics memory here.
       showStills();
     };

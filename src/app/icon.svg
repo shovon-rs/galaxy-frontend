@@ -1,11 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="g" cx=".6" cy=".74" r=".75">
-      <stop offset="0" stop-color="#ffdca0" />
-      <stop offset=".4" stop-color="#e0a04a" />
-      <stop offset="1" stop-color="#7a3f10" />
-    </radialGradient>
+    <linearGradient id="g" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#f8dfb2" />
+      <stop offset=".5" stop-color="#d9a962" />
+      <stop offset="1" stop-color="#a86c2c" />
+    </linearGradient>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+      <path fill="#fff" d="M0 0h40v40H0z" />
+      <path d="M2 24a18 5.4 0 0 0 36 0" transform="rotate(-20 20 24)" fill="none" stroke="#000" stroke-width="5.4" />
+    </mask>
+    <mask id="b" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">
+      <path fill="#fff" d="M0 0h40v40H0z" />
+      <path d="M20 2.5c.8 8.5 11 15 11 23.5a11 11 0 0 1-22 0c0-8.500 10.200-15 11-23.500Z" stroke="#000" stroke-width="3" />
+    </mask>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0b0806" />
-  <path d="M32 9c1.3 12 18 26 18 32a18 18 0 0 1-36 0c0-6 16.700-20 18-32Z" fill="url(#g)" />
+  <g transform="translate(7 7) scale(1.25)">
+    <path d="M20 2.5c.8 8.5 11 15 11 23.5a11 11 0 0 1-22 0c0-8.500 10.200-15 11-23.500Z" fill="url(#g)" mask="url(#m)" />
+    <g fill="none" stroke="#e9c388" stroke-width="2.2">
+      <g mask="url(#b)"><path d="M2 24a18 5.4 0 0 1 36 0" transform="rotate(-20 20 24)" /></g>
+      <path d="M2 24a18 5.4 0 0 0 36 0" transform="rotate(-20 20 24)" />
+    </g>
+  </g>
 </svg>

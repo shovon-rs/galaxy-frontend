@@ -31,7 +31,10 @@ export default function StoryCanvas({ story, quality, onReady, onSlow, onLost }:
       camera={{ fov: 24, near: 0.1, far: 60 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
-        gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
+        const canvas = gl.domElement;
+        // A closed canvas also reports this, late. It must not switch off the one that replaced it.
+        const lost = () => canvas.isConnected && onLost();
+        canvas.addEventListener("webglcontextlost", lost, { once: true });
       }}
     >
       <color attach="background" args={[BACKGROUND]} />

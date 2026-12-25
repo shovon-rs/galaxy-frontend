@@ -13,6 +13,16 @@ function watchFor3d(page: Page) {
   return seen;
 }
 
+/** The 3D starts with the first scroll. */
+async function startStory(page: Page) {
+  // Scrolls again if the page was not listening yet.
+  await expect(async () => {
+    await page.evaluate(() => scrollTo({ top: scrollY === 2 ? 3 : 2, behavior: "instant" }));
+    await expect(stage(page)).not.toHaveAttribute("data-quality", "static", { timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
+  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+}
+
 /** Moves to a moment in the story, counted in screens as in choreography.ts. */
 async function scrollStoryTo(page: Page, time: number) {
   await stage(page).evaluate((element, to) => {
@@ -32,7 +42,7 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
 
   const code = watchFor3d(page);
   await page.goto("/?quality=medium");
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await startStory(page);
   expect(code.loaded).toBe(true);
 
   // Count amber pixels in the bottle: none before the drop lands, many when full.
@@ -71,6 +81,7 @@ test("reduced motion shows still images and never downloads the 3D", async ({ pa
   await page.emulateMedia({ reducedMotion: "reduce" });
   const code = watchFor3d(page);
   await page.goto("/?quality=high");
+  await page.evaluate(() => scrollTo({ top: 2, behavior: "instant" }));
   await page.waitForTimeout(3000);
 
   await expect(stage(page)).toHaveAttribute("data-stage", "still");
@@ -87,7 +98,7 @@ test("reduced motion shows still images and never downloads the 3D", async ({ pa
 
 test("still images return if the graphics chip drops the scene", async ({ page }) => {
   await page.goto("/?quality=medium");
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await startStory(page);
   await page.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
     canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
   });
@@ -97,19 +108,20 @@ test("still images return if the graphics chip drops the scene", async ({ page }
 
 test("leaving the homepage frees the 3D, and coming back restores it", async ({ page }) => {
   await page.goto("/?quality=medium");
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await startStory(page);
   await page.getByRole("link", { name: "Shop the oils" }).first().click();
   await expect(page).toHaveURL("/shop");
   await expect(page.locator("canvas")).toHaveCount(0);
 
   await page.goBack();
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await expect(page).toHaveURL("/?quality=medium");
+  await startStory(page);
   await expect(page.locator("canvas")).toHaveCount(1);
 });
 
 test("scent layers appear in order and stay clear of the bottle", async ({ page }) => {
   await page.goto("/?quality=medium");
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await startStory(page);
   const opacity = () =>
     page
       .locator('[data-scene="notes"] dl > div')
@@ -129,7 +141,7 @@ test("small phones keep pictures and text apart in every scene", async ({ page, 
   test.skip(!isMobile, "Desktop places them side by side");
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/?quality=medium");
-  await expect(stage(page)).toHaveAttribute("data-stage", "ready", { timeout: 20_000 });
+  await startStory(page);
 
   for (const [scene, time] of [
     ["quality", 1.78],

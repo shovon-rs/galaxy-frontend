@@ -4,11 +4,17 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
+type BackgroundVideoProps = {
+  /** The files are public/video/{name}-wide.mp4 and {name}-tall.mp4. */
+  name: "golden-ripples" | "falling-drop";
+  className?: string;
+};
+
 /**
  * Plays over the still picture behind it. Without it, the picture simply stays:
  * for reduced motion, data saving, or a phone that refuses to play.
  */
-export function HeroVideo({ className }: { className?: string }) {
+export function BackgroundVideo({ name, className }: BackgroundVideoProps) {
   const t = useTranslations("Home");
   const video = useRef<HTMLVideoElement>(null);
   const stoppedByVisitor = useRef(false);
@@ -21,13 +27,16 @@ export function HeroVideo({ className }: { className?: string }) {
     if (!element || reduced || connection?.saveData) return;
 
     const tall = matchMedia("(max-aspect-ratio: 1/1)").matches;
-    element.src = `/video/golden-ripples-${tall ? "tall" : "wide"}.mp4`;
+    const source = `/video/${name}-${tall ? "tall" : "wide"}.mp4`;
     element.muted = true; // browsers only start silent videos by themselves
 
-    // Play only while it can be seen.
+    // Download and play only while it can be seen.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) element.pause();
-      else if (!stoppedByVisitor.current) element.play().catch(() => {});
+      else if (!stoppedByVisitor.current) {
+        if (!element.src) element.src = source;
+        element.play().catch(() => {});
+      }
     });
     observer.observe(element);
 
@@ -38,7 +47,7 @@ export function HeroVideo({ className }: { className?: string }) {
       element.load();
       setState("off");
     };
-  }, []);
+  }, [name]);
 
   const toggle = () => {
     const element = video.current;
@@ -53,6 +62,7 @@ export function HeroVideo({ className }: { className?: string }) {
       <video
         ref={video}
         aria-hidden="true"
+        data-shown={state === "off" ? undefined : ""}
         tabIndex={-1}
         muted
         loop

@@ -137,6 +137,41 @@
   }
 }
 
+/* Content rises gently as it scrolls into view. Browsers without this feature just show it. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@utility reveal-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: reveal-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+
+@keyframes reveal-zoom {
+  from {
+    opacity: 0.2;
+    transform: scale(0.82);
+  }
+}
+
 @utility section-space {
   padding-block: 6rem;
 

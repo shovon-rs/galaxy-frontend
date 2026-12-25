@@ -60,8 +60,8 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
         for (const element of document.querySelectorAll<HTMLElement>(
           "main *, header *, footer *",
         )) {
-          // The story pictures have empty, faded margins that may pass the edge.
-          const ignored = ".sr-only, dialog, svg, [data-still]";
+          // These pictures have empty or faded margins that may pass the edge.
+          const ignored = ".sr-only, dialog, svg, [data-still], [data-bleed]";
           if (!element.checkVisibility() || element.closest(ignored)) continue;
           const box = element.getBoundingClientRect();
           if (box.width && (box.right > screen + 1 || box.left < -1))

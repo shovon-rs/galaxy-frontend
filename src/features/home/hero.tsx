@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/button";
 import poster from "../../../public/images/golden-ripples-poster.webp";
-import { HeroVideo } from "./hero-video";
+import { BackgroundVideo } from "./background-video";
 
 // The brightest ripples are on the right, away from the text on wide screens.
 const pictureStyle =
@@ -22,7 +22,7 @@ export function Hero() {
         sizes="(max-aspect-ratio: 1/1) 75svh, 100vw"
         className={pictureStyle}
       />
-      <HeroVideo className={pictureStyle} />
+      <BackgroundVideo name="golden-ripples" className={pictureStyle} />
       {/* Darkens the picture under the text, so the words stay readable on every frame. */}
       <div
         aria-hidden="true"
@@ -34,6 +34,7 @@ export function Hero() {
       />
       <div className="page-margins relative flex w-full flex-col justify-end pt-16 pb-16 wide:justify-center wide:pb-0">
         <h1 className="max-w-[9em] text-display">{t("title")}</h1>
+        <p className="mt-5 max-w-[42ch] text-title-3 text-balance wide:mt-6">{t("subtitle")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
           <ButtonLink href="/shop">{t("shop")}</ButtonLink>
           <ButtonLink

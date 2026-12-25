@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { LogoMark, Wordmark } from "@/components/logo";
 import { footerNavigation } from "@/config/navigation";
 import { site } from "@/config/site";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +12,8 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="page-margins grid gap-12 py-16 lg:grid-cols-[1fr_2fr] lg:py-24">
         <div>
-          <p className="text-title-2">{site.name}</p>
+          <LogoMark className="h-16 w-16" />
+          <p className="mt-5 text-title-2">{site.name}</p>
           <p className="mt-2 text-gold-bright">{t("tagline")}</p>
         </div>
         <nav aria-label={t("navigation")} className="grid grid-cols-2 gap-10 sm:grid-cols-4">
@@ -33,6 +35,9 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
+      </div>
+      <div className="page-margins pb-10 lg:pb-14">
+        <Wordmark className="w-full text-line" />
       </div>
     </footer>
   );

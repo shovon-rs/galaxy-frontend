@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { LogoMark, Wordmark } from "@/components/logo";
 import { mainNavigation } from "@/config/navigation";
 import { CartLink } from "@/features/cart";
 import { Link } from "@/i18n/navigation";
@@ -19,9 +20,10 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={t("home")}
-          className="inline-flex min-h-11 items-center text-body font-normal tracking-[0.26em] uppercase"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
         >
-          Galaxy
+          <LogoMark className="h-8 w-8 max-[22rem]:hidden" />
+          <Wordmark className="h-3 w-auto md:h-3.5" />
         </Link>
 
         <HeaderLinks>
