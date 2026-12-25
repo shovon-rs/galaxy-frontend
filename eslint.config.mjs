@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // Three.js stays inside src/three, so shop pages never download it.
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/three/**"],
+    rules: {
+      "no-restricted-imports": ["error", { patterns: ["three", "three/*", "@react-three/*"] }],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

@@ -1,0 +1,49 @@
+import type { ComponentProps } from "react";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/cn";
+
+type Variant = "main" | "secondary" | "text";
+
+const base =
+  "inline-flex min-h-12 items-center justify-center gap-2 font-medium transition-colors duration-150 disabled:cursor-not-allowed";
+
+const variants: Record<Variant, string> = {
+  main: "rounded-full bg-amber px-7 text-surface hover:bg-amber-dark active:bg-amber-dark disabled:bg-line disabled:text-muted",
+  secondary:
+    "rounded-full border border-control px-7 hover:border-ink active:bg-line disabled:border-line disabled:text-muted",
+  text: "text-amber underline decoration-1 underline-offset-4 hover:text-amber-dark disabled:text-muted",
+};
+
+type ButtonProps = ComponentProps<"button"> & {
+  variant?: Variant;
+  /** Text shown while work is in progress. The button cannot be pressed meanwhile. */
+  loadingText?: string;
+};
+
+export function Button({
+  variant = "main",
+  loadingText,
+  className,
+  children,
+  disabled,
+  type = "button",
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || Boolean(loadingText)}
+      aria-busy={loadingText ? true : undefined}
+      className={cn(base, variants[variant], className)}
+      {...props}
+    >
+      {loadingText ?? children}
+    </button>
+  );
+}
+
+type ButtonLinkProps = ComponentProps<typeof Link> & { variant?: Variant };
+
+export function ButtonLink({ variant = "main", className, ...props }: ButtonLinkProps) {
+  return <Link className={cn(base, variants[variant], className)} {...props} />;
+}

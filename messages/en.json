@@ -1,0 +1,62 @@
+{
+  "Meta": {
+    "title": "Galaxy Perfume | Perfume oils from Dubai",
+    "description": "Premium perfume oils from Dubai. Discover how each scent unfolds and find the one that feels like you."
+  },
+  "Pages": {
+    "shop": "Shop",
+    "scent-finder": "Scent finder",
+    "about": "About",
+    "how-to-use": "How to use",
+    "delivery-returns": "Delivery and returns",
+    "faq": "Questions",
+    "contact": "Contact",
+    "wholesale": "Wholesale"
+  },
+  "Header": {
+    "skip": "Skip to content",
+    "mainNavigation": "Main",
+    "home": "Galaxy Perfume, home",
+    "cart": "Cart",
+    "cartCount": "Cart, {count, plural, one {# item} other {# items}}",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "Footer": {
+    "navigation": "Footer",
+    "tagline": "Perfume oils from Dubai.",
+    "explore": "Explore",
+    "help": "Help",
+    "company": "Company"
+  },
+  "Home": {
+    "title": "Perfume oil, from Dubai",
+    "intro": "It begins with one drop.",
+    "shop": "Shop the oils",
+    "finder": "Find your scent",
+    "unfoldTitle": "A scent unfolds",
+    "unfoldIntro": "Perfume changes as it settles on the skin. You meet it in three parts.",
+    "topTitle": "Top",
+    "topText": "The first impression. Bright and brief.",
+    "heartTitle": "Heart",
+    "heartText": "The character of the scent, once it settles.",
+    "baseTitle": "Base",
+    "baseText": "What stays closest to the skin, and stays longest."
+  },
+  "Cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "emptyHint": "Not sure where to begin? The scent finder can help.",
+    "shop": "Shop the oils",
+    "finder": "Find your scent"
+  },
+  "Upcoming": {
+    "text": "This page is being prepared.",
+    "home": "Back to home"
+  },
+  "NotFound": {
+    "title": "We could not find that page",
+    "text": "The address may have changed. The shop is a good place to start again.",
+    "shop": "Go to the shop"
+  }
+}
