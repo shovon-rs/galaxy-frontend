@@ -55,7 +55,7 @@ function CartRow({ line }: { line: CartLine }) {
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-title-3">
             {product ? (
-              <Link href={`/shop/${product.slug}`} className="hover:text-amber">
+              <Link href={`/shop/${product.slug}`} className="hover:text-gold">
                 {product.name}
               </Link>
             ) : (

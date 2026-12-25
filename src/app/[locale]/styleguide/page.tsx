@@ -13,9 +13,8 @@ const colours = [
   ["muted", "bg-muted"],
   ["line", "bg-line"],
   ["control", "bg-control"],
-  ["amber", "bg-amber"],
-  ["amber-dark", "bg-amber-dark"],
-  ["amber-light", "bg-amber-light"],
+  ["gold", "bg-gold"],
+  ["gold-bright", "bg-gold-bright"],
   ["error", "bg-error"],
   ["success", "bg-success"],
 ] as const;

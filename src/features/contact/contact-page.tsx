@@ -3,7 +3,7 @@ import { contact } from "@/config/contact";
 import type { Enquiry } from "@/data/schemas/order";
 import { ContactForm } from "./contact-form";
 
-const linkStyle = "inline-flex min-h-11 items-center text-amber underline underline-offset-4";
+const linkStyle = "inline-flex min-h-11 items-center text-gold underline underline-offset-4";
 
 export function ContactPage({ kind }: { kind: Enquiry["kind"] }) {
   const t = useTranslations("Contact");
@@ -31,7 +31,7 @@ export function ContactPage({ kind }: { kind: Enquiry["kind"] }) {
           )}
         </ul>
         {!hasContact && (
-          <p className="mt-6 border-s-2 border-amber ps-4 text-small">{t("notSet")}</p>
+          <p className="mt-6 border-s-2 border-gold ps-4 text-small">{t("notSet")}</p>
         )}
       </header>
       <div className="mt-12 lg:col-span-6 lg:col-start-7 lg:mt-0">

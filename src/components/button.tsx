@@ -8,10 +8,10 @@ const base =
   "inline-flex min-h-12 items-center justify-center gap-2 font-medium transition-colors duration-150 disabled:cursor-not-allowed";
 
 const variants: Record<Variant, string> = {
-  main: "rounded-full bg-amber px-7 text-surface hover:bg-amber-dark active:bg-amber-dark disabled:bg-line disabled:text-muted",
+  main: "rounded-full bg-gold px-7 text-canvas hover:bg-gold-bright active:bg-gold-bright disabled:bg-line disabled:text-muted",
   secondary:
     "rounded-full border border-control px-7 hover:border-ink active:bg-line disabled:border-line disabled:text-muted",
-  text: "text-amber underline decoration-1 underline-offset-4 hover:text-amber-dark disabled:text-muted",
+  text: "text-gold underline decoration-1 underline-offset-4 hover:text-gold-bright disabled:text-muted",
 };
 
 type ButtonProps = ComponentProps<"button"> & {

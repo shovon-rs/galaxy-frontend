@@ -18,7 +18,7 @@ export default async function ShopPage() {
     <div className="page-margins pt-10 pb-24 lg:pt-16 lg:pb-40">
       <h1 className="mb-8 text-title-1 lg:mb-12">{t("title")}</h1>
       {products.some((product) => product.isPlaceholder) && (
-        <p className="mb-8 border-s-2 border-amber ps-4 text-small">{words("sample")}</p>
+        <p className="mb-8 border-s-2 border-gold ps-4 text-small">{words("sample")}</p>
       )}
       {/* The plain list is in the page's HTML, so search engines see every oil. */}
       <Suspense fallback={<ProductGrid products={products} feature />}>

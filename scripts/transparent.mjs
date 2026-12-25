@@ -1,6 +1,6 @@
 import sharp from "sharp";
 
-const background = [243, 244, 244];
+const background = [11, 8, 6];
 
 /** Makes pixels that match the page transparent, so no edge shows around a picture. */
 export async function withoutBackground(photo, width, height) {

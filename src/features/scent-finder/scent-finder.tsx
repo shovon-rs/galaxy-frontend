@@ -96,7 +96,7 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
                 setAnswers({ ...answers, [key]: option });
                 go(step + 1);
               }}
-              className="flex min-h-16 w-full items-center text-start text-title-3 transition-[color,padding] duration-150 hover:ps-3 hover:text-amber aria-pressed:font-medium aria-pressed:text-amber"
+              className="flex min-h-16 w-full items-center text-start text-title-3 transition-[color,padding] duration-150 hover:ps-3 hover:text-gold aria-pressed:font-medium aria-pressed:text-gold"
             >
               {t(`options.${key}.${option}` as Parameters<typeof t>[0])}
             </button>

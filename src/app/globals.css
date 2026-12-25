@@ -17,28 +17,30 @@
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
-  --color-canvas: #f3f4f4;
-  --color-surface: #ffffff;
-  --color-ink: #101314;
-  --color-muted: #566063;
-  --color-line: #d9ddde;
-  --color-control: #7c878a;
-  --color-amber: #9a5216;
-  --color-amber-dark: #7c4010;
-  --color-amber-light: #e0a066;
-  --color-error: #a32020;
-  --color-success: #1f6b45;
+  --color-canvas: #0b0806;
+  --color-surface: #17110c;
+  --color-ink: #f4ece0;
+  --color-muted: #b5a795;
+  --color-line: #2e241b;
+  --color-control: #857360;
+  --color-gold: #d9a962;
+  --color-gold-bright: #f0cc94;
+  --color-error: #f29a86;
+  --color-success: #9bcfa4;
 
   /* Phone size at 390px, desktop size at 1280px */
   --text-display: clamp(2.75rem, 1.146rem + 5.843vw, 6rem);
   --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 300;
   --text-title-1: clamp(2.125rem, 1.446rem + 2.472vw, 3.5rem);
   --text-title-1--line-height: 1.1;
-  --text-title-1--letter-spacing: -0.02em;
+  --text-title-1--letter-spacing: -0.025em;
+  --text-title-1--font-weight: 300;
   --text-title-2: clamp(1.625rem, 1.317rem + 1.124vw, 2.25rem);
   --text-title-2--line-height: 1.2;
-  --text-title-2--letter-spacing: -0.01em;
+  --text-title-2--letter-spacing: -0.015em;
+  --text-title-2--font-weight: 400;
   --text-title-3: clamp(1.25rem, 1.188rem + 0.225vw, 1.375rem);
   --text-title-3--line-height: 1.3;
   --text-body: clamp(1.0625rem, 1.032rem + 0.112vw, 1.125rem);
@@ -57,6 +59,7 @@
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
+    color-scheme: dark; /* dark menus, scroll bars and form controls */
     -webkit-text-size-adjust: 100%;
   }
 
@@ -80,10 +83,6 @@
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
-  }
-
-  .on-dark :focus-visible {
-    outline-color: var(--color-canvas);
   }
 
   /* Arabic letters join, so they must never be spaced apart or squeezed. */
@@ -116,6 +115,24 @@
 
   @media (width >= 64rem) {
     padding-inline: 4rem;
+  }
+}
+
+/* Clear at the top of a page, so the opening video runs behind it. Dark glass after scrolling. */
+@utility header-backdrop {
+  background: color-mix(in srgb, var(--color-canvas) 72%, transparent);
+  backdrop-filter: blur(24px);
+
+  @supports (animation-timeline: scroll()) {
+    animation: header-backdrop linear both;
+    animation-timeline: scroll();
+    animation-range: 0 8rem;
+  }
+}
+
+@keyframes header-backdrop {
+  from {
+    opacity: 0;
   }
 }
 

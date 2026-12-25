@@ -1,6 +1,6 @@
 import { DoubleSide, ShaderMaterial } from "three";
 
-/** Polished steel: it is mostly what it reflects, here a bright studio with dark side panels. */
+/** Polished gold: it is mostly what it reflects, here a dark studio with bright side panels. */
 export function createMetalMaterial(): ShaderMaterial {
   return new ShaderMaterial({
     side: DoubleSide,
@@ -30,7 +30,9 @@ export function createMetalMaterial(): ShaderMaterial {
         tone = mix(tone, 0.07, panel(r.x, 0.74, 0.08, 0.2));
         tone = mix(tone, 0.8, panel(r.x, 0.97, 0.02, 0.06));
         tone = mix(tone, 0.72, smoothstep(0.75, 0.98, n.y));
-        gl_FragColor = vec4(vec3(0.97, 1.0, 1.0) * tone, 1.0);
+        // Gold colours its reflections; only the brightest ones turn pale.
+        vec3 gold = mix(vec3(0.72, 0.36, 0.09), vec3(1.0, 0.76, 0.42), smoothstep(0.3, 1.0, tone));
+        gl_FragColor = vec4(gold * tone * tone * 0.95, 1.0);
         #include <colorspace_fragment>
       }
     `,

@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { CylinderGeometry, LatheGeometry, PlaneGeometry, type Group } from "three";
 import { bottleProfile, capProfile, cavityProfile } from "../objects/profiles";
 import { createGlassSurface, createRefraction } from "../shaders/glass";
-import { createGroundMaterial } from "../shaders/ground";
+import { createGroundMaterial, createHaloMaterial } from "../shaders/ground";
 import { createMetalMaterial } from "../shaders/metal";
 import { createOilMaterial } from "../shaders/oil";
 import { CAVITY_BOTTOM, FULL_LEVEL } from "./choreography";
@@ -15,6 +15,7 @@ export function createBottleParts(segments: number, colour?: string) {
       cap: new LatheGeometry(capProfile(), segments),
       rod: new CylinderGeometry(0.028, 0.028, 1.75, 20).translate(0, 1.2, 0),
       ground: new PlaneGeometry(3.4, 3.4),
+      halo: new PlaneGeometry(3.6, 4.2),
     },
     material: {
       bottleOil: createOilMaterial({ depth: FULL_LEVEL - CAVITY_BOTTOM, colour }),
@@ -22,6 +23,7 @@ export function createBottleParts(segments: number, colour?: string) {
       refraction: createRefraction(),
       metal: createMetalMaterial(),
       shadow: createGroundMaterial(colour),
+      halo: createHaloMaterial(),
     },
   };
 }
@@ -39,6 +41,12 @@ type BottleProps = {
 export function Bottle({ parts: { geometry, material }, refract, bodyRef, capRef }: BottleProps) {
   return (
     <>
+      <mesh
+        geometry={geometry.halo}
+        material={material.halo}
+        position={[0, 1.25, -0.9]}
+        renderOrder={-1}
+      />
       <mesh
         geometry={geometry.ground}
         material={material.shadow}

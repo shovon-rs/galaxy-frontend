@@ -10,13 +10,13 @@ import "../globals.css";
 
 const latin = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500"],
   variable: "--font-latin",
 });
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500"],
+  weight: ["300", "400", "500"],
   variable: "--font-arabic",
   adjustFontFallback: false,
   preload: false, // only fetched when Arabic text is on the page
@@ -40,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#f3f4f4" };
+export const viewport: Viewport = { themeColor: "#0b0806" };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;

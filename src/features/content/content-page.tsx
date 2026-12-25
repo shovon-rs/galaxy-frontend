@@ -19,7 +19,7 @@ export function ContentPage({ name, questions }: ContentPageProps) {
           <h1 className="text-title-1">{title}</h1>
           <p className="mt-5 max-w-[36ch] text-title-3 text-muted">{intro}</p>
           {draftPages.includes(name) && (
-            <p className="mt-6 border-s-2 border-amber ps-4 text-small">{t("draft")}</p>
+            <p className="mt-6 border-s-2 border-gold ps-4 text-small">{t("draft")}</p>
           )}
         </header>
         <div className="mt-12 border-b border-line lg:col-span-6 lg:col-start-7 lg:mt-0">

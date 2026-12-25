@@ -51,7 +51,7 @@ export function PurchasePanel({ variants, children }: PurchasePanelProps) {
       <span className={message === "added" ? "text-success" : undefined}>
         {message === "added" ? t("added") : t("cartLimit", { max: MAX_QUANTITY })}
       </span>{" "}
-      <Link href="/cart" className="font-medium text-amber underline underline-offset-4">
+      <Link href="/cart" className="font-medium text-gold underline underline-offset-4">
         {t("viewCart")}
       </Link>
     </>

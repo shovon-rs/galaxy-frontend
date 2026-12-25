@@ -134,7 +134,7 @@ export function BottleViewer({ colour, children }: BottleViewerProps) {
                 value={Math.round(tilt)}
                 aria-valuetext={t("degrees", { degrees: Math.round(tilt) })}
                 onChange={(event) => setTilt(event.currentTarget.valueAsNumber)}
-                className="h-11 w-40 accent-amber"
+                className="h-11 w-40 accent-gold"
               />
             </label>
             <div className="flex flex-wrap justify-center gap-x-5">

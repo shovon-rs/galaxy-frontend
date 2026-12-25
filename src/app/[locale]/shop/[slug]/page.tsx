@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: Props) {
           <h1 className="text-title-1">{product.name}</h1>
           <p className="mt-3 text-title-3 text-muted">{product.summary}</p>
           {product.isPlaceholder && (
-            <p className="mt-5 border-s-2 border-amber ps-4 text-small">{t("sample")}</p>
+            <p className="mt-5 border-s-2 border-gold ps-4 text-small">{t("sample")}</p>
           )}
           <PurchasePanel variants={product.variants}>
             <ProductDetails product={product} />

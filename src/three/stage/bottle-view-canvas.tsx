@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { MathUtils, type Group } from "three";
 import { Bottle, createBottleParts } from "../scenes/bottle";
 import { CLOSED_HEIGHT, FULL_LEVEL } from "../scenes/choreography";
+import { BACKGROUND } from "./background";
 import { FrameMonitor } from "./frame-monitor";
 import type { Quality } from "./quality";
 
@@ -127,7 +128,7 @@ export default function BottleViewCanvas(props: BottleViewProps) {
         gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
       }}
     >
-      <color attach="background" args={["#f3f4f4"]} />
+      <color attach="background" args={[BACKGROUND]} />
       <View {...props} />
     </Canvas>
   );

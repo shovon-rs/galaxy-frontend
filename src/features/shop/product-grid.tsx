@@ -11,21 +11,21 @@ function OudFeature() {
   const t = useTranslations("Shop");
   return (
     <li className="col-span-full my-6 lg:my-12">
-      <div className="on-dark grid items-center overflow-hidden bg-ink text-canvas sm:grid-cols-2">
+      <div className="grid items-center overflow-hidden bg-surface text-ink sm:grid-cols-2">
         <div className="p-8 lg:p-16">
           <h2 className="text-title-1">{t("featureTitle")}</h2>
-          <p className="mt-4 mb-6 max-w-[32ch] text-line">{t("featureText")}</p>
+          <p className="mt-4 mb-6 max-w-[32ch] text-muted">{t("featureText")}</p>
           <ButtonLink
             href="/shop?family=oud"
             variant="text"
-            className="text-amber-light hover:text-canvas"
+            className="text-gold-bright hover:text-ink"
           >
             {t("featureLink")}
           </ButtonLink>
         </div>
         <div className="h-full bg-canvas">
           <Image
-            src="/images/oils/night-oud.webp"
+            src="/images/bottles/night-oud.webp"
             alt=""
             width={1200}
             height={1500}

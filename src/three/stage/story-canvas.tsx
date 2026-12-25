@@ -5,6 +5,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { createProgress } from "@/motion/progress";
 import { startStoryScroll } from "@/motion/story-scroll";
 import { StoryScene } from "../scenes/story-scene";
+import { BACKGROUND } from "./background";
 import type { Quality } from "./quality";
 
 type StoryCanvasProps = {
@@ -33,7 +34,7 @@ export default function StoryCanvas({ story, quality, onReady, onSlow, onLost }:
         gl.domElement.addEventListener("webglcontextlost", onLost, { once: true });
       }}
     >
-      <color attach="background" args={["#f3f4f4"]} />
+      <color attach="background" args={[BACKGROUND]} />
       <StoryScene
         story={story}
         progress={progress}

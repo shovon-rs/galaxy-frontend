@@ -192,7 +192,7 @@ export const localProducts: Product[] = samples.map(
         priceMinor: prices[i] * 100,
         available: !unavailable.includes(sizeMl),
       })),
-      images: [{ src: `/images/oils/${slug}.webp`, alt: `Glass bottle of ${sample.name}` }],
+      images: [{ src: `/images/bottles/${slug}.webp`, alt: `Glass bottle of ${sample.name}` }],
       isPlaceholder: true,
     };
   },

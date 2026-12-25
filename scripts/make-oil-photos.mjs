@@ -10,7 +10,7 @@ const oils = [...source.matchAll(/name: "([^"]+)"[\s\S]*?liquidColor: "#([0-9a-f
   ([, name, colour]) => ({ slug: name.toLowerCase().replaceAll(" ", "-"), colour }),
 );
 
-mkdirSync("public/images/oils", { recursive: true });
+mkdirSync("public/images/bottles", { recursive: true });
 const browser = await chromium.launch({
   channel: "chrome",
   args: process.platform === "win32" ? ["--use-angle=d3d11", "--ignore-gpu-blocklist"] : [],
@@ -25,7 +25,7 @@ for (const { slug, colour } of oils) {
   const picture = await withoutBackground(await page.screenshot(), 1200, 1500);
   const { size } = await picture
     .webp({ quality: 88, smartSubsample: true })
-    .toFile(`public/images/oils/${slug}.webp`);
+    .toFile(`public/images/bottles/${slug}.webp`);
   console.log(slug, `${Math.round(size / 1024)} KB`);
 }
 await browser.close();

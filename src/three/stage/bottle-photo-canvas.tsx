@@ -5,6 +5,7 @@ import { useEffect, useMemo } from "react";
 import { MathUtils } from "three";
 import { Bottle, createBottleParts } from "../scenes/bottle";
 import { CLOSED_HEIGHT, FULL_LEVEL } from "../scenes/choreography";
+import { BACKGROUND } from "./background";
 
 function Photo({ colour, onReady }: { colour: string; onReady: () => void }) {
   const parts = useMemo(() => {
@@ -37,7 +38,7 @@ function Photo({ colour, onReady }: { colour: string; onReady: () => void }) {
 export default function BottlePhotoCanvas(props: { colour: string; onReady: () => void }) {
   return (
     <Canvas flat frameloop="demand" dpr={2} camera={{ fov: 24, near: 0.1, far: 60 }}>
-      <color attach="background" args={["#f3f4f4"]} />
+      <color attach="background" args={[BACKGROUND]} />
       <Photo {...props} />
     </Canvas>
   );

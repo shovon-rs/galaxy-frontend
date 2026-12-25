@@ -14,7 +14,9 @@ export function createGlobeSurface(): ShaderMaterial {
       void main() {
         vec3 n = normalize(vNormal);
         float light = smoothstep(-0.7, 1.0, dot(n, normalize(vec3(-0.45, 0.55, 0.7))));
-        vec3 colour = mix(vec3(0.6, 0.64, 0.65), vec3(0.96, 0.97, 0.97), light);
+        vec3 colour = mix(vec3(0.004, 0.003, 0.002), vec3(0.018, 0.011, 0.006), light);
+        // A thin edge of warm light separates the globe from the dark page.
+        colour += vec3(0.42, 0.25, 0.1) * pow(1.0 - clamp(n.z, 0.0, 1.0), 3.5) * (0.25 + light);
         gl_FragColor = vec4(colour, 1.0);
         #include <colorspace_fragment>
       }
@@ -27,7 +29,7 @@ export function createDotMaterial(): ShaderMaterial {
   return new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uPixels: { value: 1000 }, uInk: { value: new Color("#3c474a") } },
+    uniforms: { uPixels: { value: 1000 }, uInk: { value: new Color("#d8c4a6") } },
     vertexShader: /* glsl */ `
       uniform float uPixels; // drawing height in real pixels
       varying float vFacing;
@@ -55,7 +57,7 @@ export function createDotMaterial(): ShaderMaterial {
 /** A line that draws itself from its start to its end. */
 export function createRouteMaterial(): ShaderMaterial {
   return new ShaderMaterial({
-    uniforms: { uDrawn: { value: 0 }, uColour: { value: new Color("#9a5216") } },
+    uniforms: { uDrawn: { value: 0 }, uColour: { value: new Color("#d9a962") } },
     vertexShader: /* glsl */ `
       varying float vAlong;
       void main() {

@@ -6,19 +6,20 @@ import { HeaderLinks } from "./header-links";
 import { MobileMenu } from "./mobile-menu";
 
 const linkStyle =
-  "inline-flex min-h-11 items-center hover:text-amber transition-colors duration-150";
+  "inline-flex min-h-11 items-center hover:text-gold transition-colors duration-150";
 
 export function SiteHeader() {
   const t = useTranslations("Header");
   const pages = useTranslations("Pages");
 
   return (
-    <header className="sticky top-0 z-40 bg-canvas">
+    <header className="sticky top-0 z-40">
+      <div aria-hidden="true" className="header-backdrop absolute inset-0 -z-10" />
       <div className="page-margins flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
           aria-label={t("home")}
-          className="inline-flex min-h-11 items-center text-title-3 font-medium tracking-tight"
+          className="inline-flex min-h-11 items-center text-body font-normal tracking-[0.26em] uppercase"
         >
           Galaxy
         </Link>

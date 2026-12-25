@@ -51,7 +51,7 @@ export function HandoffPanel({ title, reference, text, links, onEdit }: HandoffP
             href={links.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(linkStyle, "bg-amber text-surface hover:bg-amber-dark")}
+            className={cn(linkStyle, "bg-gold text-canvas hover:bg-gold-bright")}
           >
             {t("whatsapp")}
           </a>

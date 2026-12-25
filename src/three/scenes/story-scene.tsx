@@ -65,7 +65,7 @@ function createParts(quality: Quality) {
       globe: createGlobeSurface(),
       dots: createDotMaterial(),
       route: createRouteMaterial(),
-      marker: new MeshBasicMaterial({ color: "#9a5216" }),
+      marker: new MeshBasicMaterial({ color: "#f0cc94" }),
     },
     globe,
   };

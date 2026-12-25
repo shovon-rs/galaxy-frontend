@@ -116,6 +116,13 @@ export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): Shade
           colour = mix(colour, uGlow * vec3(1.12, 0.96, 0.8), 0.6 * rim);
 
           if (uDepth > 0.0) {
+            // Clear oil in a dark room: deep at the edges and the top, lit from low on the right.
+            float core = smoothstep(0.1, 1.0, facing);
+            float lit = smoothstep(-0.75, 0.6, n.x) * mix(0.55, 1.0, below);
+            colour = pow(colour, vec3(1.4)) * 1.3;
+            colour *= mix(0.1, 1.0, core) * mix(0.3, 1.12, lit);
+            colour += uGlow * 0.5 * pow(1.0 - facing, 3.0) * smoothstep(0.2, 0.9, n.x) * below;
+
             // The oil climbs the glass slightly: a dark line with a bright one under it.
             float line = uLevel + wave - vLocal.y;
             colour = mix(colour, uDeep, 0.55 * smoothstep(0.022, 0.004, line));

@@ -66,7 +66,7 @@ export function HeroVideo({ className }: { className?: string }) {
         <button
           type="button"
           onClick={toggle}
-          className="absolute end-5 bottom-4 z-10 min-h-11 rounded-full bg-[#050403]/75 px-4 text-small text-canvas underline-offset-4 hover:underline md:end-8 lg:end-20"
+          className="absolute end-5 bottom-4 z-10 min-h-11 rounded-full bg-canvas/75 px-4 text-small text-ink underline-offset-4 hover:underline md:end-8 lg:end-20"
         >
           {state === "playing" ? t("pauseVideo") : t("playVideo")}
         </button>

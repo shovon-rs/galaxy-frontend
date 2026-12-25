@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/button";
 import bottleImage from "../../../public/images/bottle-still.webp";
 import globeImage from "../../../public/images/globe-still.webp";
+import ripplesImage from "../../../public/images/golden-ripples-poster.webp";
 import notesImage from "../../../public/images/notes-still.webp";
 import sizesImage from "../../../public/images/sizes-still.webp";
 import { Scene } from "./scene";
@@ -99,10 +101,25 @@ export function GlobeScene() {
 export function ClosingSection() {
   const t = useTranslations("Home");
   return (
-    <section className="bg-surface">
+    <section className="relative isolate overflow-hidden">
+      <Image
+        src={ripplesImage}
+        alt=""
+        sizes="(max-aspect-ratio: 1/1) 130vw, 100vw"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_50%] wide:object-center"
+      />
+      {/* Joins the picture to the dark page above and below, and keeps the text readable. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-canvas/70 bg-linear-to-b from-canvas via-transparent to-canvas wide:bg-canvas/45"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-linear-to-r from-canvas/90 to-transparent to-75% rtl:bg-linear-to-l"
+      />
       <div className="page-margins section-space">
         <h2 className="max-w-[12em] text-title-1">{t("closingTitle")}</h2>
-        <p className={textStyle}>{t("closingText")}</p>
+        <p className="mt-4 max-w-[34ch] wide:mt-5 wide:text-title-3">{t("closingText")}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
           <ButtonLink href="/scent-finder">{t("finder")}</ButtonLink>
           <ButtonLink href="/shop" variant="text">

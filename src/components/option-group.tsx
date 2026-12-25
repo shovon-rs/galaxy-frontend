@@ -23,7 +23,7 @@ export function OptionGroup({ legend, name, options, defaultValue, onChange }: O
             key={option.value}
             className={cn(
               "relative inline-flex min-h-12 min-w-20 items-center justify-center rounded-sm border border-control px-4 transition-colors duration-150",
-              "has-checked:border-amber has-checked:font-medium has-checked:ring-1 has-checked:ring-amber",
+              "has-checked:border-gold has-checked:font-medium has-checked:ring-1 has-checked:ring-gold",
               "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink",
               option.unavailable
                 ? "cursor-not-allowed border-line text-muted line-through"

@@ -47,7 +47,7 @@ export function CartLink({ className }: { className?: string }) {
         data-lenis-prevent
         // A click on the dimmed page lands on the dialog itself.
         onClick={(event) => event.target === event.currentTarget && dialog.current?.close()}
-        className="ms-auto me-0 my-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-canvas text-ink shadow-2xl transition-transform duration-300 backdrop:bg-ink/40 sm:w-110 ltr:starting:open:translate-x-full rtl:starting:open:-translate-x-full"
+        className="ms-auto me-0 my-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain border-s border-line bg-canvas text-ink transition-transform duration-300 backdrop:bg-canvas/75 sm:w-110 ltr:starting:open:translate-x-full rtl:starting:open:-translate-x-full"
       >
         <div className="min-h-full px-5 pb-10 sm:px-8">
           <div className="flex h-16 items-center justify-between">
