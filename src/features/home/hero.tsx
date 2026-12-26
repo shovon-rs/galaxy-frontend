@@ -1,49 +1,70 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/button";
-import poster from "../../../public/images/golden-ripples-poster.webp";
+import posterTall from "../../../public/images/perfume-oils-tall-poster.webp";
+import posterWide from "../../../public/images/perfume-oils-wide-poster.webp";
 import { BackgroundVideo } from "@/components/background-video";
 
-// The brightest ripples are on the right, away from the text on wide screens.
-const pictureStyle =
-  "absolute inset-0 h-full w-full object-cover object-[72%_50%] wide:object-center";
+// This section follows the shape of the screen, like the video files do: the bottle is on the
+// right on wide screens, and above the text on tall ones. See "hero-film" in globals.css.
+const pictureStyle = "hero-film absolute object-cover";
 
-/** The first screen. The 3D story follows it. */
+/** The first screen: the oils themselves, so visitors see at once what is sold. */
 export function Hero() {
   const t = useTranslations("Home");
+  const { props: wide } = getImageProps({ src: posterWide, alt: "", sizes: "max(100vw, 178svh)" });
+  const { props: tall } = getImageProps({
+    src: posterTall,
+    alt: "",
+    sizes: "min(100vw, 50svh)",
+    loading: "eager",
+    fetchPriority: "high",
+  });
 
   return (
-    <section data-hero className="relative z-10 -mt-16 flex min-h-svh overflow-hidden">
-      <Image
-        src={poster}
-        alt=""
-        loading="eager"
-        fetchPriority="high"
-        sizes="(max-aspect-ratio: 1/1) 75svh, 100vw"
-        className={pictureStyle}
-      />
-      <BackgroundVideo name="golden-ripples" className={pictureStyle} />
+    <section
+      data-hero
+      className="group/hero relative z-10 -mt-16 flex min-h-svh flex-col overflow-hidden"
+    >
+      <div className="landscape:absolute landscape:inset-0 portrait:relative portrait:min-h-56 portrait:flex-1">
+        <div className="absolute inset-0 [container-type:size]">
+          <picture>
+            <source media="(orientation: landscape)" srcSet={wide.srcSet} sizes={wide.sizes} />
+            {/* Hidden once the video covers it, or it would show through the faded sides. */}
+            <img
+              {...tall}
+              alt=""
+              className={`${pictureStyle} transition-opacity delay-500 duration-300 group-has-[video[data-shown]]/hero:opacity-0`}
+            />
+          </picture>
+          <BackgroundVideo name="perfume-oils" className={pictureStyle} />
+        </div>
+      </div>
       {/* Darkens the picture under the text, so the words stay readable on every frame. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-t from-canvas from-15% via-canvas/75 via-45% to-canvas/10 to-80% wide:bg-linear-to-r wide:from-canvas/90 wide:from-10% wide:via-canvas/70 wide:via-40% wide:to-canvas/5 wide:rtl:bg-linear-to-l"
+        className="absolute inset-0 bg-linear-to-r from-canvas/85 from-20% via-canvas/45 via-45% to-transparent to-62% portrait:hidden"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-canvas/85 via-canvas/55 to-transparent"
+        className="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-canvas/85 to-transparent flat:from-canvas flat:via-canvas/75"
       />
-      <div className="page-margins relative flex w-full flex-col justify-end pt-16 pb-16 wide:justify-center wide:pb-0">
-        <h1 className="max-w-[9em] text-display">{t("title")}</h1>
-        <p className="mt-5 max-w-[42ch] text-title-3 text-balance wide:mt-6">{t("subtitle")}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
-          <ButtonLink href="/shop">{t("shop")}</ButtonLink>
-          <ButtonLink
-            href="/scent-finder"
-            variant="text"
-            className="text-ink hover:text-gold-bright"
-          >
-            {t("finder")}
-          </ButtonLink>
+      <div className="page-margins relative flex w-full flex-col pb-10 md:pb-16 landscape:flex-1 landscape:justify-center landscape:pt-16 landscape:pb-0 flat:pb-4">
+        <div className="landscape:max-w-[46%]">
+          <h1 className="max-w-[9em] text-display flat:text-title-1">{t("title")}</h1>
+          <p className="mt-4 max-w-[34ch] text-title-3 text-pretty landscape:mt-6 flat:mt-3">
+            {t("subtitle")}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 landscape:mt-8 flat:mt-5">
+            <ButtonLink href="/shop">{t("shop")}</ButtonLink>
+            <ButtonLink
+              href="/scent-finder"
+              variant="text"
+              className="text-ink hover:text-gold-bright"
+            >
+              {t("finder")}
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

@@ -25,7 +25,7 @@ export function ProductCard({
 }: ProductCardProps) {
   const t = useTranslations("Product");
   const locale = useLocale();
-  const { name, notes } = product;
+  const { name, notes, arrival } = product;
   const variant = startingVariant(product);
 
   return (
@@ -45,6 +45,11 @@ export function ProductCard({
           )}
         />
       </div>
+      {arrival && variant.available && (
+        <p className="absolute start-3 top-3 rounded-full bg-gold px-3 py-1 text-small font-medium text-canvas">
+          {t(`arrival.${arrival}`)}
+        </p>
+      )}
       <div className="flex flex-1 flex-col p-3 pt-4 @2xs:p-5">
         <Heading className="text-title-3 font-medium">{name}</Heading>
         <p className="mt-1 text-small text-muted">

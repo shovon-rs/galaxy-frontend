@@ -29,6 +29,23 @@ test("the opening video plays silently, pauses on request and stops off screen",
   expect(await isPaused()).toBe(true);
 });
 
+for (const [width, height] of [
+  [320, 568],
+  [390, 664],
+  [768, 1024],
+]) {
+  test(`the whole bottle stands above the title at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/?quality=static");
+    const picture = (await page.locator("[data-hero] img").boundingBox())!;
+    const title = (await page.locator("[data-hero] h1").boundingBox())!;
+    expect(picture.width).toBeGreaterThan(150);
+    // In the tall film, the Galaxy bottle ends 54.5% of the way down.
+    expect(picture.y + picture.height * 0.545).toBeLessThanOrEqual(title.y);
+  });
+}
+
 test("reduced motion shows a still picture and never downloads the video", async ({ page }) => {
   const videos: string[] = [];
   page.on("request", (request) => request.url().endsWith(".mp4") && videos.push(request.url()));
@@ -65,7 +82,7 @@ test("the drop video is downloaded only when it is reached, and can be paused", 
 
 test("a scent family opens the shop with that family chosen", async ({ page }) => {
   await page.goto("/?quality=static");
-  await page.getByRole("link", { name: /^Oud/ }).click();
+  await page.getByRole("link", { name: /^Oud Smoke/ }).click();
   await expect(page).toHaveURL("/shop?family=oud");
   await expect(page.getByRole("heading", { name: "Night Oud" })).toBeVisible();
 });

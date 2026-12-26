@@ -1,8 +1,12 @@
-export { BestPicks } from "./best-picks";
+export { BackInStock } from "./back-in-stock";
+export { Categories } from "./categories";
 export { Families } from "./families";
+export { Films } from "./films";
 export { Hero } from "./hero";
 export { HomeStory } from "./home-story";
+export { NewFragrance } from "./new-fragrance";
 export { Ordering } from "./ordering";
+export { Reviews } from "./reviews";
 export { Ritual } from "./ritual";
 export { ClosingSection } from "./scenes";
-export { Spotlight } from "./spotlight";
+export { WhyUs } from "./why-us";

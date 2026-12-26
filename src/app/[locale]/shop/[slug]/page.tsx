@@ -10,6 +10,7 @@ import {
   findSimilar,
   ProductDetails,
   productStructuredData,
+  Promises,
   PurchasePanel,
 } from "@/features/product";
 import { ProductCard } from "@/features/shop";
@@ -82,7 +83,11 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </article>
 
-      <section className="mt-24 lg:mt-40">
+      <div className="mt-12 lg:mt-24">
+        <Promises />
+      </div>
+
+      <section className="mt-24 lg:mt-32">
         <h2 className="mb-10 text-title-1 lg:mb-14">{t("similar")}</h2>
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {similar.map((other) => (

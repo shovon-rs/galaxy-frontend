@@ -104,6 +104,38 @@
   }
 }
 
+/* The opening film, inside a size container. On tall screens it is as wide as fits, so the whole
+   bottle stands above the text; when that is narrower than the screen, its sides fade out. */
+@utility hero-film {
+  @media (orientation: landscape) {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: 82% 60%;
+  }
+  /* Phones on their side: higher, so the dropper is not behind the menu. */
+  @media (orientation: landscape) and (height < 32rem) {
+    object-position: 82% 0;
+  }
+  @media (orientation: portrait) {
+    --film: min(100cqw, 78cqh);
+    --fade: clamp(0px, 100cqw - var(--film), 12cqw);
+    top: 0;
+    left: calc(50% - var(--film) / 2);
+    width: var(--film);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 900 / 1950;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black var(--fade),
+      black calc(100% - var(--fade)),
+      transparent
+    );
+  }
+}
+
 @utility page-margins {
   width: 100%;
   max-width: calc(1280px + 8rem);

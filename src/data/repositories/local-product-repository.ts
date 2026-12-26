@@ -7,10 +7,10 @@ const products = productListSchema.parse(localProducts);
 
 function summarise(product: Product): ProductSummary {
   const { id, code, slug, name, family, audience, moods, notes, strength } = product;
-  const { variants, images, featured, isPlaceholder } = product;
+  const { variants, images, featured, arrival, isPlaceholder } = product;
   return {
     ...{ id, code, slug, name, family, audience, moods, notes, strength },
-    ...{ variants, images, featured, isPlaceholder },
+    ...{ variants, images, featured, arrival, isPlaceholder },
   };
 }
 

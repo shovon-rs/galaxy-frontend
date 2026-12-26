@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 type BackgroundVideoProps = {
-  /** The files are public/video/{name}-wide.mp4 and {name}-tall.mp4. */
-  name: "golden-ripples" | "falling-drop";
+  /** The files are public/video/{name}-wide.mp4 and {name}-tall.mp4. A "film-" has one file. */
+  name: "perfume-oils" | "dubai" | "falling-drop" | `film-${string}`;
   className?: string;
 };
 
@@ -27,7 +27,8 @@ export function BackgroundVideo({ name, className }: BackgroundVideoProps) {
     if (!element || reduced || connection?.saveData) return;
 
     const tall = matchMedia("(max-aspect-ratio: 1/1)").matches;
-    const source = `/video/${name}-${tall ? "tall" : "wide"}.mp4`;
+    const shape = name.startsWith("film-") ? "" : tall ? "-tall" : "-wide";
+    const source = `/video/${name}${shape}.mp4`;
     element.muted = true; // browsers only start silent videos by themselves
 
     // Download and play only while it can be seen.
