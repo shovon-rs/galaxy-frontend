@@ -16,6 +16,10 @@ type OptionGroupProps = {
   onChange?: (value: string) => void;
 };
 
+// One line that slides sideways when it is too long. The padding leaves room for focus outlines.
+const PILL_ROW =
+  "relative -mx-5 flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] md:-mx-8 md:px-8 lg:-mx-1 lg:px-1";
+
 /** Native radio buttons drawn as tiles or pills. */
 export function OptionGroup({
   legend,
@@ -30,7 +34,7 @@ export function OptionGroup({
   return (
     <fieldset className="min-w-0">
       <legend className={tiles ? "mb-3 text-small text-muted" : "sr-only"}>{legend}</legend>
-      <div className={tiles ? "grid grid-cols-3 gap-2.5" : "flex flex-wrap gap-2"}>
+      <div className={tiles ? "grid grid-cols-3 gap-2.5" : PILL_ROW}>
         {options.map((option) => (
           <label
             key={option.value}
@@ -39,7 +43,7 @@ export function OptionGroup({
               "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink",
               tiles
                 ? "flex min-h-20 flex-col justify-center rounded-2xl border-control bg-surface px-2 has-checked:border-gold has-checked:bg-gold/10 has-checked:shadow-[inset_0_0_0_1px] has-checked:shadow-gold"
-                : "inline-flex min-h-11 items-center rounded-full border-control px-5 has-checked:border-gold has-checked:bg-gold has-checked:font-medium has-checked:text-canvas",
+                : "inline-flex min-h-11 items-center shrink-0 rounded-full border-control px-5 whitespace-nowrap has-checked:border-gold has-checked:bg-gold has-checked:font-medium has-checked:text-canvas",
               option.unavailable
                 ? "cursor-not-allowed text-muted line-through"
                 : "cursor-pointer hover:border-ink",

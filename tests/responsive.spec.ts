@@ -57,6 +57,15 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
         const found: string[] = [];
         const screen = document.documentElement.clientWidth;
         if (document.documentElement.scrollWidth > screen) found.push("the page scrolls sideways");
+        // A row that slides sideways may be longer than the screen, if the row itself fits.
+        const slides = (element: HTMLElement) => {
+          for (let row = element.parentElement; row; row = row.parentElement) {
+            const box = row.getBoundingClientRect();
+            const canSlide = /auto|scroll/.test(getComputedStyle(row).overflowX);
+            if (canSlide && box.left >= -1 && box.right <= screen + 1) return true;
+          }
+          return false;
+        };
         for (const element of document.querySelectorAll<HTMLElement>(
           "main *, header *, footer *",
         )) {
@@ -64,7 +73,7 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
           const ignored = ".sr-only, dialog, svg, [data-still], [data-bleed]";
           if (!element.checkVisibility() || element.closest(ignored)) continue;
           const box = element.getBoundingClientRect();
-          if (box.width && (box.right > screen + 1 || box.left < -1))
+          if (box.width && (box.right > screen + 1 || box.left < -1) && !slides(element))
             found.push(`off the screen: ${element.outerHTML.slice(0, 90)}`);
           // Links inside a sentence or a card title are exempt, as in WCAG 2.2.
           const isControl = element.matches(

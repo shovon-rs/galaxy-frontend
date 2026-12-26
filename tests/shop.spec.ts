@@ -150,3 +150,27 @@ test("a product card adds the size it shows and stays on the page", async ({ pag
   await card.getByRole("link", { name: /^Learn more/ }).click();
   await expect(page).toHaveURL("/shop/smoked-rose");
 });
+
+test("oils show on the first screen, and the scent families stay in reach", async ({ page }) => {
+  await page.goto("/shop");
+  await expect(page.getByRole("article").first()).toBeInViewport({ ratio: 0.25 });
+
+  await page.getByRole("article").nth(9).scrollIntoViewIfNeeded();
+  const family = page.locator("label", { hasText: /^Floral$/ });
+  await expect(family).toBeInViewport({ ratio: 1 });
+  await family.click();
+  await expect(page.getByRole("article")).toHaveCount(2);
+  await expect(page.getByRole("article").first().getByRole("heading")).toBeInViewport({ ratio: 1 });
+});
+
+test("phones open the other filters with a button", async ({ page, isMobile }) => {
+  await page.goto("/shop");
+  const menu = page.getByLabel("Good for");
+  if (isMobile) {
+    await expect(menu).toBeHidden();
+    await page.getByRole("button", { name: "Filters" }).click();
+  }
+  await menu.selectOption({ label: "Winter" });
+  await expect(page).toHaveURL("/shop?mood=winter");
+  await expectAccessible(page);
+});

@@ -14,16 +14,19 @@ type PageHeaderProps = {
   picture?: "ripples" | "drop";
   /** Plays the video of the picture over it. */
   video?: boolean;
+  /** Lower, for a page whose content should show on the first screen. */
+  compact?: boolean;
   children?: ReactNode;
 };
 
 /** The opening of a page: a large title, with or without a picture that fades into the page. */
-export function PageHeader({ title, intro, picture, video, children }: PageHeaderProps) {
+export function PageHeader({ title, intro, picture, video, compact, children }: PageHeaderProps) {
   return (
     <header
       className={cn(
         "relative isolate -mt-16 flex overflow-clip pt-16",
-        picture ? "min-h-[62svh] items-end lg:min-h-[68svh]" : "items-end",
+        "items-end",
+        picture && !compact && "min-h-[62svh] lg:min-h-[68svh]",
       )}
     >
       {picture && (
@@ -55,10 +58,23 @@ export function PageHeader({ title, intro, picture, video, children }: PageHeade
         </div>
       )}
       <div
-        className={cn("page-margins relative pb-12 lg:pb-16", picture ? "pt-24" : "pt-14 lg:pt-24")}
+        className={cn(
+          "page-margins relative",
+          compact ? "pt-10 pb-8 lg:pt-14 lg:pb-10" : "pb-12 lg:pb-16",
+          !compact && (picture ? "pt-24" : "pt-14 lg:pt-24"),
+        )}
       >
         <h1 className="max-w-[12em] text-display text-balance">{title}</h1>
-        {intro && <p className="mt-5 max-w-[42ch] text-title-3 text-pretty lg:mt-7">{intro}</p>}
+        {intro && (
+          <p
+            className={cn(
+              "text-title-3 text-pretty",
+              compact ? "mt-3 max-w-[64ch] lg:mt-5" : "mt-5 max-w-[42ch] lg:mt-7",
+            )}
+          >
+            {intro}
+          </p>
+        )}
         {children}
       </div>
     </header>
