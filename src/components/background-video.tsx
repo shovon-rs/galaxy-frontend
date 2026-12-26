@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 
 type BackgroundVideoProps = {
   /** The files are public/video/{name}-wide.mp4 and {name}-tall.mp4. A "film-" has one file. */
-  name: "perfume-oils" | "golden-ripples" | "falling-drop" | `film-${string}`;
+  name: "perfume-oils" | "dubai" | "falling-drop" | `film-${string}`;
   className?: string;
 };
 

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { BackgroundVideo } from "@/components/background-video";
 import { Link } from "@/i18n/navigation";
-import { SlidingRow } from "./sliding-row";
+import { SlidingRow } from "@/components/sliding-row";
 
 const films = [
   { name: "oil", href: "/how-to-use" },

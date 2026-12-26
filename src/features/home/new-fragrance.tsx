@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/button";
 import type { Product, ProductSummary } from "@/data/schemas/product";
 import { lowestPrice, ProductCard } from "@/features/shop";
 import { formatPrice } from "@/lib/money";
-import { SectionHeading } from "./section-heading";
+import { SectionHeading } from "@/components/section-heading";
 
 const layers = ["top", "heart", "base"] as const;
 
@@ -36,7 +36,7 @@ export function NewFragrance({ newest, others }: NewFragranceProps) {
             />
           </div>
           <p className="absolute start-3 top-3 rounded-full bg-gold px-3 py-1 text-small font-medium text-canvas">
-            {t("newBadge")}
+            {shop("arrival.new")}
           </p>
           <div className="flex flex-col justify-center p-5 sm:w-1/2 sm:p-7 lg:w-[44%] lg:p-6">
             <h3 className="text-title-1">{name}</h3>
@@ -58,7 +58,7 @@ export function NewFragrance({ newest, others }: NewFragranceProps) {
           </div>
         </article>
         {others.map((product) => (
-          <ProductCard key={product.id} product={product} headingLevel="h3" badge={t("newBadge")} />
+          <ProductCard key={product.id} product={product} headingLevel="h3" />
         ))}
       </div>
       {newest.isPlaceholder && <p className="mt-6 text-small text-muted">{shop("sample")}</p>}

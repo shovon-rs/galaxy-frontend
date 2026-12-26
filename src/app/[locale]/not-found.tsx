@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header";
 export default function NotFound() {
   const t = useTranslations("NotFound");
   return (
-    <PageHeader title={t("title")} intro={t("text")} picture="ripples">
+    <PageHeader title={t("title")} intro={t("text")} picture="orange">
       <ButtonLink href="/shop" className="mt-8">
         {t("shop")}
       </ButtonLink>

@@ -100,9 +100,7 @@
       "wholesale": "Wholesale"
     },
     "backTitle": "Top scents, back in stock",
-    "backBadge": "Back in stock",
     "newTitle": "Meet your new fragrance",
-    "newBadge": "New",
     "newLink": "Discover {name}",
     "whyTitle": "Why people and perfume businesses choose us",
     "whyText": "Rich oil, small sizes and a real person behind every order.",
@@ -149,7 +147,8 @@
     "continue": "Continue shopping",
     "unavailable": "This item is no longer available. It is not included in the total.",
     "each": "{price} each",
-    "checkout": "Continue to checkout"
+    "checkout": "Continue to checkout",
+    "more": "You may also like"
   },
   "NotFound": {
     "title": "We could not find that page",
@@ -215,7 +214,11 @@
     "deliveryTitle": "Delivery",
     "deliveryText": "Delivery cost and time are confirmed with your order.",
     "ingredientsTitle": "Ingredients",
-    "similar": "You may also like"
+    "similar": "You may also like",
+    "arrival": {
+      "new": "New",
+      "back": "Back in stock"
+    }
   },
   "Shop": {
     "title": "All oils",
@@ -319,8 +322,30 @@
     "ready": "Your message is ready to send",
     "whatsapp": "WhatsApp",
     "notSet": "Contact details are being confirmed and will appear here.",
-    "howTitle": "How it works",
-    "howText": "Write your message here and check it. Then send it to us yourself, from your own WhatsApp or email."
+    "howText": "Write your message here and check it. Then send it to us yourself, from your own WhatsApp or email.",
+    "formTitle": {
+      "contact": "Write to us",
+      "wholesale": "Tell us what you need"
+    },
+    "oils": "Oils to begin with",
+    "steps": {
+      "title": "How wholesale works",
+      "oneTitle": "Tell us what you need",
+      "oneText": "Which oils, how much, and where they should go.",
+      "twoTitle": "A person replies",
+      "twoText": "We confirm what is in stock, the price and the delivery cost.",
+      "threeTitle": "You decide",
+      "threeText": "Nothing is sent, and nothing is paid, until you agree."
+    },
+    "help": {
+      "title": "Quick answers",
+      "questionsTitle": "Questions and answers",
+      "questionsText": "Sizes, ordering, payment and care.",
+      "deliveryTitle": "Delivery and returns",
+      "deliveryText": "What happens after you order.",
+      "finderTitle": "Scent finder",
+      "finderText": "Four questions, and a few oils that suit you."
+    }
   },
   "Finder": {
     "title": "Scent finder",
@@ -393,7 +418,16 @@
   "ContentPage": {
     "draft": "Draft. This page has not been approved yet and may change.",
     "shop": "Shop the oils",
-    "contact": "Ask a question"
+    "contact": "Ask a question",
+    "wholesale": "Ask about wholesale",
+    "endTitle": "Ready to find your scent?",
+    "endText": "See every oil with its notes, strength and price, or ask us anything first.",
+    "topics": {
+      "basics": "About perfume oil",
+      "choosing": "Choosing a scent",
+      "ordering": "Ordering and delivery",
+      "care": "Skin and care"
+    }
   },
   "Content": {
     "about": {
@@ -476,43 +510,53 @@
       "sections": [
         {
           "title": "What is perfume oil?",
-          "text": "A concentrated scent in an oil, worn directly on the skin. You use it a little at a time."
+          "text": "A concentrated scent in an oil, worn directly on the skin. You use it a little at a time.",
+          "topic": "basics"
         },
         {
           "title": "How long does it last?",
-          "text": "It depends on the scent, your skin and the weather. Each product page shows whether an oil is light, moderate or strong."
+          "text": "It depends on the scent, your skin and the weather. Each product page shows whether an oil is light, moderate or strong.",
+          "topic": "basics"
         },
         {
           "title": "How do I choose without smelling it?",
-          "text": "Start from a scent you already love, or answer four questions in the scent finder. Then try the smallest size."
+          "text": "Start from a scent you already love, or answer four questions in the scent finder. Then try the smallest size.",
+          "topic": "choosing"
         },
         {
           "title": "Which size should I choose?",
-          "text": "If a scent is new to you, begin with the smallest size."
+          "text": "If a scent is new to you, begin with the smallest size.",
+          "topic": "choosing"
         },
         {
           "title": "How do I order?",
-          "text": "Add oils to your cart and fill in your details at checkout. The site writes your order as a message, and you send it to us."
+          "text": "Add oils to your cart and fill in your details at checkout. The site writes your order as a message, and you send it to us.",
+          "topic": "ordering"
         },
         {
           "title": "How do I pay?",
-          "text": "No payment is taken on this site. We agree payment with you when we confirm your order."
+          "text": "No payment is taken on this site. We agree payment with you when we confirm your order.",
+          "topic": "ordering"
         },
         {
           "title": "Can I change my order?",
-          "text": "Yes, until we confirm it. Reply to our message and tell us what to change."
+          "text": "Yes, until we confirm it. Reply to our message and tell us what to change.",
+          "topic": "ordering"
         },
         {
           "title": "Do you deliver to my country?",
-          "text": "Send us your country and city. We will confirm whether we can deliver, and what it costs."
+          "text": "Send us your country and city. We will confirm whether we can deliver, and what it costs.",
+          "topic": "ordering"
         },
         {
           "title": "I have sensitive skin. Can I use it?",
-          "text": "Check the ingredients with us first, and test a small area of skin. If you have a known allergy, ask your doctor."
+          "text": "Check the ingredients with us first, and test a small area of skin. If you have a known allergy, ask your doctor.",
+          "topic": "care"
         },
         {
           "title": "How should I store my oil?",
-          "text": "Keep the bottle closed and upright, away from heat and direct sunlight."
+          "text": "Keep the bottle closed and upright, away from heat and direct sunlight.",
+          "topic": "care"
         }
       ]
     },

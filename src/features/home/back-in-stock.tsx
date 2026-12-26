@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/button";
 import type { ProductSummary } from "@/data/schemas/product";
-import { ProductCard } from "@/features/shop";
-import { SlidingRow } from "./sliding-row";
+import { ProductRow } from "@/features/shop";
 
 /** Popular oils that can be bought again. */
 export function BackInStock({ products }: { products: ProductSummary[] }) {
@@ -10,16 +9,7 @@ export function BackInStock({ products }: { products: ProductSummary[] }) {
   if (!products.length) return null;
   return (
     <section className="page-margins py-14 lg:py-20">
-      <SlidingRow
-        title={t("backTitle")}
-        className="auto-cols-[min(72%,17rem)] lg:auto-cols-[calc((100%-4.5rem)/4)]"
-      >
-        {products.map((product) => (
-          <li key={product.id}>
-            <ProductCard product={product} headingLevel="h3" badge={t("backBadge")} />
-          </li>
-        ))}
-      </SlidingRow>
+      <ProductRow title={t("backTitle")} products={products} />
       <ButtonLink href="/shop" variant="text" className="mt-6">
         {t("picksAll")}
       </ButtonLink>

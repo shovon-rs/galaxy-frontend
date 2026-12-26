@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import type { Review } from "@/data/local/reviews";
-import { SlidingRow } from "./sliding-row";
+import { SlidingRow } from "@/components/sliding-row";
 
 /** Real customers' words. Examples are always marked, so nobody takes them for real reviews. */
 export function Reviews({ reviews }: { reviews: Review[] }) {
