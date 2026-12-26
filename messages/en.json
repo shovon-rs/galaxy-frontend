@@ -153,6 +153,8 @@
     "more": "One more",
     "add": "Add to cart",
     "added": "Added to your cart.",
+    "addedShort": "Added",
+    "learnMore": "Learn more",
     "viewCart": "View cart",
     "cartLimit": "You can order up to {max} of each size.",
     "notes": "Notes",

@@ -55,12 +55,7 @@ export function PageHeader({ title, intro, picture, video, children }: PageHeade
         </div>
       )}
       <div
-        className={cn(
-          // The empty space lets clicks through to the pause button of the video.
-          "page-margins pointer-events-none relative *:pointer-events-auto",
-          picture ? "pt-24" : "pt-14 lg:pt-24",
-          video ? "pb-20" : "pb-12 lg:pb-16",
-        )}
+        className={cn("page-margins relative pb-12 lg:pb-16", picture ? "pt-24" : "pt-14 lg:pt-24")}
       >
         <h1 className="max-w-[12em] text-display text-balance">{title}</h1>
         {intro && <p className="mt-5 max-w-[42ch] text-title-3 text-pretty lg:mt-7">{intro}</p>}

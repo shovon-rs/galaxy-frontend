@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: Props) {
 
       <section className="mt-24 lg:mt-40">
         <h2 className="mb-10 text-title-1 lg:mb-14">{t("similar")}</h2>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {similar.map((other) => (
             <li key={other.id} className="max-lg:last:hidden">
               <ProductCard product={other} headingLevel="h3" />

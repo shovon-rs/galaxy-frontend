@@ -13,7 +13,7 @@ export function BestPicks({ products }: { products: ProductSummary[] }) {
           {t("picksAll")}
         </ButtonLink>
       </div>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
         {products.map((product) => (
           <li key={product.id}>
             <ProductCard product={product} headingLevel="h3" />

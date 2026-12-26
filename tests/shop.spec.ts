@@ -27,7 +27,7 @@ test("a shopper can find an oil, add it, open the cart and prepare an order", as
 
   await page.locator("label", { hasText: "6 ml" }).click();
   await expect(page.getByRole("radio", { name: "6 ml" })).toBeChecked();
-  await page.getByRole("button", { name: "Add to cart" }).click();
+  await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   await page.getByRole("link", { name: "Cart, 1 item" }).click();
 
   const drawer = page.getByRole("dialog", { name: "Your cart" });
@@ -131,3 +131,22 @@ for (const path of ["/contact", "/wholesale"]) {
     await expect(page.locator("pre")).toContainText("Which oil is the lightest?");
   });
 }
+
+test("a product card adds the size it shows and stays on the page", async ({ page }) => {
+  await page.goto("/shop");
+  const card = page.getByRole("article").filter({ hasText: "Smoked Rose" });
+  const size = await card.getByText(/^\d+ ml$/).innerText();
+  await card.getByRole("button", { name: /^Add to cart/ }).click();
+  await expect(card.getByRole("status")).toHaveText(`Added to your cart. Smoked Rose, ${size}`);
+  await expect(page).toHaveURL("/shop");
+  await expect(card.getByRole("button", { name: /^Add to cart/ })).toBeVisible();
+
+  await page.getByRole("link", { name: /^Cart, 1 item/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Cart" });
+  await expect(drawer.getByRole("link", { name: "Smoked Rose" })).toBeVisible();
+  await expect(drawer.getByText(size, { exact: true })).toBeVisible();
+  await drawer.getByRole("button", { name: "Close" }).click();
+
+  await card.getByRole("link", { name: /^Learn more/ }).click();
+  await expect(page).toHaveURL("/shop/smoked-rose");
+});

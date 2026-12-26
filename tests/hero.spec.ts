@@ -1,4 +1,13 @@
+import type { Locator } from "@playwright/test";
 import { expect, test } from "./test";
+
+/** The button is only for keyboard users: it is invisible until it has the focus. */
+async function pauseByKeyboard(button: Locator) {
+  await expect(button).toHaveCSS("opacity", "0");
+  await button.scrollIntoViewIfNeeded();
+  await button.focus();
+  await button.press("Enter");
+}
 
 test("the opening video plays silently, pauses on request and stops off screen", async ({
   page,
@@ -15,7 +24,7 @@ test("the opening video plays silently, pauses on request and stops off screen",
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect.poll(isPaused).toBe(false);
 
-  await page.getByRole("button", { name: "Pause video" }).click();
+  await pauseByKeyboard(page.getByRole("button", { name: "Pause video" }));
   await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
   expect(await isPaused()).toBe(true);
 });
@@ -50,7 +59,7 @@ test("the drop video is downloaded only when it is reached, and can be paused", 
     has: page.getByRole("heading", { name: "One drop, on warm skin" }),
   });
   await section.scrollIntoViewIfNeeded();
-  await section.getByRole("button", { name: "Pause video" }).click();
+  await pauseByKeyboard(section.getByRole("button", { name: "Pause video" }));
   await expect(section.getByRole("button", { name: "Play video" })).toBeInViewport({ ratio: 1 });
 });
 
@@ -63,6 +72,6 @@ test("a scent family opens the shop with that family chosen", async ({ page }) =
 
 test("the video on the how to use page can be paused", async ({ page }) => {
   await page.goto("/how-to-use");
-  await page.getByRole("button", { name: "Pause video" }).click();
+  await pauseByKeyboard(page.getByRole("button", { name: "Pause video" }));
   await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
 });

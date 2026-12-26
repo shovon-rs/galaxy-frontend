@@ -72,11 +72,12 @@ export function BackgroundVideo({ name, className }: BackgroundVideoProps) {
         onPause={() => setState((current) => (current === "off" ? "off" : "paused"))}
         className={cn(className, "transition-opacity duration-600", state === "off" && "opacity-0")}
       />
+      {/* Hidden from view. It appears for keyboard users, who need a way to stop the movement. */}
       {state !== "off" && (
         <button
           type="button"
           onClick={toggle}
-          className="absolute end-5 bottom-4 z-10 min-h-11 rounded-full bg-canvas/75 px-4 text-small text-ink underline-offset-4 hover:underline md:end-8 lg:end-20"
+          className="pointer-events-none absolute end-5 bottom-4 z-10 min-h-11 rounded-full bg-canvas/75 px-4 text-small text-ink opacity-0 focus-visible:opacity-100 md:end-8 lg:end-20"
         >
           {state === "playing" ? t("pauseVideo") : t("playVideo")}
         </button>

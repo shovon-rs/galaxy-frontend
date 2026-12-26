@@ -41,22 +41,23 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
         <h2 ref={heading} tabIndex={-1} className="text-display outline-none">
           {t("results")}
         </h2>
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {matchOils(complete, products).map(({ product, reasons }) => (
             <li key={product.id}>
-              <ProductCard product={product} headingLevel="h3" />
-              <p className="mt-2 text-small text-muted">
-                {t("because")}{" "}
-                {reasons
-                  .map((reason) =>
-                    reason === "character"
-                      ? t(`reasons.character.${complete.character}`)
-                      : reason === "mood"
-                        ? t(`reasons.mood.${complete.mood}`)
-                        : t(`reasons.strength.${complete.strength}`),
-                  )
-                  .join(", ")}
-              </p>
+              <ProductCard product={product} headingLevel="h3">
+                <p className="mt-3 text-small text-muted">
+                  {t("because")}{" "}
+                  {reasons
+                    .map((reason) =>
+                      reason === "character"
+                        ? t(`reasons.character.${complete.character}`)
+                        : reason === "mood"
+                          ? t(`reasons.mood.${complete.mood}`)
+                          : t(`reasons.strength.${complete.strength}`),
+                    )
+                    .join(", ")}
+                </p>
+              </ProductCard>
             </li>
           ))}
         </ul>

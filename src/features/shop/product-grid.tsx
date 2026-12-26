@@ -46,7 +46,7 @@ export function ProductGrid({
   feature: boolean;
 }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
       {products.map((product, i) => (
         <Fragment key={product.id}>
           {feature && i === FEATURE_AFTER && <OudFeature />}

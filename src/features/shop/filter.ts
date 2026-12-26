@@ -1,5 +1,11 @@
 import Fuse from "fuse.js";
-import { audiences, moods, scentFamilies, type ProductSummary } from "@/data/schemas/product";
+import {
+  audiences,
+  moods,
+  scentFamilies,
+  type ProductSummary,
+  type ProductVariant,
+} from "@/data/schemas/product";
 
 export const sortOrders = ["featured", "price-up", "price-down", "name"] as const;
 export type SortOrder = (typeof sortOrders)[number];
@@ -41,10 +47,16 @@ export function isAvailable(product: ProductSummary): boolean {
   return product.variants.some((variant) => variant.available);
 }
 
-/** The lowest price a shopper can really pay, or the lowest listed one if nothing is in stock. */
-export function lowestPrice({ variants }: Pick<ProductSummary, "variants">): number {
+/** The cheapest size a shopper can really buy, or the cheapest listed one if none is in stock. */
+export function startingVariant({ variants }: Pick<ProductSummary, "variants">): ProductVariant {
   const inStock = variants.filter((variant) => variant.available);
-  return Math.min(...(inStock.length ? inStock : variants).map((variant) => variant.priceMinor));
+  return (inStock.length ? inStock : variants).reduce((cheapest, variant) =>
+    variant.priceMinor < cheapest.priceMinor ? variant : cheapest,
+  );
+}
+
+export function lowestPrice(product: Pick<ProductSummary, "variants">): number {
+  return startingVariant(product).priceMinor;
 }
 
 const compare: Record<SortOrder, (a: ProductSummary, b: ProductSummary) => number> = {
