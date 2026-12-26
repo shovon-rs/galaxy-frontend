@@ -54,12 +54,10 @@
     "globeText": "Sent by international courier. Delivery is confirmed with your order.",
     "closingTitle": "Not sure where to begin?",
     "closingText": "Answer a few questions and meet the oils that suit you.",
-    "picksTitle": "From the collection",
     "picksAll": "See all oils",
     "pauseVideo": "Pause video",
     "playVideo": "Play video",
     "subtitle": "Oud, amber, citrus, vanilla and more. Worn one drop at a time.",
-    "spotlightLink": "Discover {name}",
     "ritualTitle": "One drop, on warm skin",
     "ritualLink": "How to use perfume oil",
     "ritual": {
@@ -91,7 +89,52 @@
       "twoText": "The site writes it as a message, ready for you to send. No payment is taken here.",
       "threeTitle": "We confirm it with you",
       "threeText": "You agree the delivery cost, time and payment before anything is sent."
-    }
+    },
+    "next": "Next",
+    "previous": "Previous",
+    "categoriesTitle": "Shop by category",
+    "categories": {
+      "women": "For women",
+      "men": "For men",
+      "oud": "Oud",
+      "wholesale": "Wholesale"
+    },
+    "backTitle": "Top scents, back in stock",
+    "backBadge": "Back in stock",
+    "newTitle": "Meet your new fragrance",
+    "newBadge": "New",
+    "newLink": "Discover {name}",
+    "whyTitle": "Why people and perfume businesses choose us",
+    "whyText": "Rich oil, small sizes and a real person behind every order.",
+    "why": {
+      "smallTitle": "Start small",
+      "smallText": "Sizes begin at 3 ml, so you can get to know a scent first.",
+      "oilTitle": "Concentrated oil",
+      "oilText": "Rich perfume oil. A small amount is enough.",
+      "dubaiTitle": "Sent from Dubai",
+      "dubaiText": "By international courier. You agree the cost and time first.",
+      "businessTitle": "Ready for business",
+      "businessText": "Shops, hotels and resellers can ask us for larger quantities.",
+      "personTitle": "A person replies",
+      "personText": "We read and confirm every order ourselves.",
+      "paymentTitle": "Nothing to pay online",
+      "paymentText": "You agree everything with us before you pay."
+    },
+    "whyWholesale": "Ask about wholesale",
+    "whyAbout": "About us",
+    "filmsTitle": "Inside every drop",
+    "films": {
+      "oilTitle": "One drop at a time",
+      "oilText": "How to wear perfume oil",
+      "goldTitle": "Rich and golden",
+      "goldText": "See all the oils",
+      "desertTitle": "Warm as the desert",
+      "desertText": "Meet Desert Amber",
+      "dubaiTitle": "From Dubai",
+      "dubaiText": "Read about us"
+    },
+    "reviewsTitle": "What our customers say",
+    "reviewsExample": "Example"
   },
   "Cart": {
     "title": "Your cart",

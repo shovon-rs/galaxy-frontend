@@ -13,6 +13,8 @@ type ProductCardProps = {
   /** Loads the picture at once. Use it only for cards on the first screen. */
   priority?: boolean;
   headingLevel?: "h2" | "h3";
+  /** A short word over the picture, such as "New". */
+  badge?: string;
   /** A short remark under the price. */
   children?: ReactNode;
 };
@@ -21,6 +23,7 @@ export function ProductCard({
   product,
   priority,
   headingLevel: Heading = "h2",
+  badge,
   children,
 }: ProductCardProps) {
   const t = useTranslations("Product");
@@ -45,6 +48,11 @@ export function ProductCard({
           )}
         />
       </div>
+      {badge && (
+        <p className="absolute start-3 top-3 rounded-full bg-gold px-3 py-1 text-small font-medium text-canvas">
+          {badge}
+        </p>
+      )}
       <div className="flex flex-1 flex-col p-3 pt-4 @2xs:p-5">
         <Heading className="text-title-3 font-medium">{name}</Heading>
         <p className="mt-1 text-small text-muted">

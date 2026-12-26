@@ -40,6 +40,7 @@ export const productSchema = z.object({
   ingredients: z.string().optional(), // required for every product at launch
   images: z.array(z.object({ src: z.string().startsWith("/"), alt: z.string().min(1) })).min(1),
   featured: z.boolean(),
+  arrival: z.enum(["new", "back"]).optional(), // new in the shop, or back in stock
   isPlaceholder: z.boolean(), // must be false for every product at launch
 });
 
@@ -74,5 +75,6 @@ export type ProductSummary = Pick<
   | "variants"
   | "images"
   | "featured"
+  | "arrival"
   | "isPlaceholder"
 >;

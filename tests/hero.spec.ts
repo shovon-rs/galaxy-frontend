@@ -82,7 +82,7 @@ test("the drop video is downloaded only when it is reached, and can be paused", 
 
 test("a scent family opens the shop with that family chosen", async ({ page }) => {
   await page.goto("/?quality=static");
-  await page.getByRole("link", { name: /^Oud/ }).click();
+  await page.getByRole("link", { name: /^Oud Smoke/ }).click();
   await expect(page).toHaveURL("/shop?family=oud");
   await expect(page.getByRole("heading", { name: "Night Oud" })).toBeVisible();
 });

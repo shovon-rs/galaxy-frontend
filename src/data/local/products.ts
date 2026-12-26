@@ -29,6 +29,7 @@ const samples: Sample[] = [
     strength: "strong",
     notes: { top: ["Saffron", "Pink pepper"], heart: ["Rose"], base: ["Oud", "Patchouli"] },
     liquidColor: "#8e2f1c",
+    arrival: "back",
     prices: [55, 95, 170],
     featured: true,
   },
@@ -44,6 +45,7 @@ const samples: Sample[] = [
     strength: "moderate",
     notes: { top: ["Cardamom"], heart: ["Honey", "Labdanum"], base: ["Amber", "Vanilla"] },
     liquidColor: "#b5651d",
+    arrival: "back",
     prices: [45, 80, 145],
     featured: true,
   },
@@ -59,6 +61,7 @@ const samples: Sample[] = [
     strength: "light",
     notes: { top: ["Bitter orange", "Petitgrain"], heart: ["Neroli"], base: ["Light woods"] },
     liquidColor: "#d98a1f",
+    arrival: "new",
     prices: [40, 70, 125],
   },
   {
@@ -72,6 +75,7 @@ const samples: Sample[] = [
     strength: "strong",
     notes: { top: ["Black pepper"], heart: ["Leather", "Clove"], base: ["Oud", "Sandalwood"] },
     liquidColor: "#542410",
+    arrival: "back",
     prices: [75, 135, 245],
     featured: true,
   },
@@ -87,6 +91,7 @@ const samples: Sample[] = [
     strength: "moderate",
     notes: { top: ["Almond"], heart: ["Vanilla pod"], base: ["Tonka", "Guaiac wood"] },
     liquidColor: "#7c4413",
+    arrival: "back",
     prices: [45, 80, 145],
   },
   {
@@ -100,6 +105,7 @@ const samples: Sample[] = [
     strength: "light",
     notes: { top: ["Pear"], heart: ["Iris", "Violet"], base: ["Musk", "Cashmere wood"] },
     liquidColor: "#c79a6b",
+    arrival: "new",
     prices: [50, 90, 160],
   },
   {
@@ -128,6 +134,7 @@ const samples: Sample[] = [
     strength: "moderate",
     notes: { top: ["Nutmeg"], heart: ["Incense"], base: ["Sandalwood", "Amber"] },
     liquidColor: "#9a5216",
+    arrival: "new",
     prices: [60, 105, 190],
   },
 ];
