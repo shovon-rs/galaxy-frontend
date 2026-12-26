@@ -23,7 +23,10 @@
     "cart": "Cart",
     "cartCount": "Cart, {count, plural, one {# item} other {# items}}",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "shopHint": "See every oil",
+    "finderHint": "Four questions",
+    "more": "More pages"
   },
   "Footer": {
     "navigation": "Footer",

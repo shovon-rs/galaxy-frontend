@@ -15,7 +15,7 @@ const reasons = {
 export function WhyUs() {
   const t = useTranslations("Home");
   return (
-    <section className="page-margins py-14 lg:py-24">
+    <section className="page-margins pt-14 pb-4 lg:py-24">
       <div className="reveal mx-auto max-w-[46rem] text-center">
         <h2 className="text-title-1">{t("whyTitle")}</h2>
         <p className="mt-4 text-muted wide:text-title-3">{t("whyText")}</p>

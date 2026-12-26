@@ -114,4 +114,12 @@ test("the phone menu opens, closes with Escape and navigates", async ({ page, is
   await menu.getByRole("link", { name: "Contact" }).click();
   await expect(page).toHaveURL("/contact");
   await expect(menu).toBeHidden();
+
+  // The menu marks the open page, and its buttons lead to a filtered shop.
+  await open.click();
+  await expect(menu.getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
+  await expect(menu.getByRole("link")).toHaveCount(11);
+  await menu.getByRole("link", { name: "For women" }).click();
+  await expect(page).toHaveURL("/shop?for=women");
+  await expect(menu).toBeHidden();
 });
