@@ -29,6 +29,9 @@ export function startStoryScroll(story: HTMLElement, progress: Progress): () => 
   };
   const follow = () => progress.set(storyTime(scrollY, positions));
 
+  // GSAP refreshes a moment later. Without positions the story would jump to its end.
+  measure();
+
   const context = gsap.context(() => {
     ScrollTrigger.create({
       trigger: story,

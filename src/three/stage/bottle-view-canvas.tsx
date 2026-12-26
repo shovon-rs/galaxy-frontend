@@ -6,6 +6,7 @@ import { MathUtils, type Group } from "three";
 import { Bottle, createBottleParts } from "../scenes/bottle";
 import { CLOSED_HEIGHT, FULL_LEVEL } from "../scenes/choreography";
 import { BACKGROUND } from "./background";
+import { MEASURE_AT_ONCE } from "./measure";
 import { FrameMonitor } from "./frame-monitor";
 import type { Quality } from "./quality";
 
@@ -122,6 +123,7 @@ export default function BottleViewCanvas(props: BottleViewProps) {
     <Canvas
       flat
       frameloop="demand"
+      resize={MEASURE_AT_ONCE}
       dpr={[1, quality === "high" ? 2 : 1.5]}
       camera={{ fov: 24, near: 0.1, far: 60 }}
       onCreated={({ gl }) => {

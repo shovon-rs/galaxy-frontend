@@ -4,7 +4,13 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { detectQuality, lowerQuality, type Quality } from "./quality";
 
-const StoryCanvas = dynamic(() => import("./story-canvas"), { ssr: false });
+const loadCanvas = () => import("./story-canvas");
+const StoryCanvas = dynamic(loadCanvas, { ssr: false });
+
+const DOWNLOAD_DELAY = 2000;
+
+/** The first signs of a visitor. Most come before the page moves, which gives the 3D a head start. */
+const signs = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown", "scroll"] as const;
 
 /**
  * Wraps the story text and draws the 3D behind it. The text and still images
@@ -21,16 +27,23 @@ export function StoryStage({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // Starting the 3D is heavy work. Waiting for the first scroll keeps the opening screen smooth.
+    // Starting the 3D is heavy work, so the page opens first.
+    const stopWaiting = () => signs.forEach((sign) => removeEventListener(sign, begin));
     const begin = () => {
-      removeEventListener("scroll", begin);
+      stopWaiting();
       setQuality(detectQuality());
     };
     if (scrollY > 0) begin();
-    else addEventListener("scroll", begin, { passive: true });
+    else signs.forEach((sign) => addEventListener(sign, begin, { passive: true }));
+
+    // Phones give little warning before they scroll, so have the code here by then.
+    const download = setTimeout(() => {
+      if (detectQuality() !== "static") void loadCanvas();
+    }, DOWNLOAD_DELAY);
 
     return () => {
-      removeEventListener("scroll", begin);
+      clearTimeout(download);
+      stopWaiting();
       // Next.js hides the previous page instead of removing it, so free the graphics memory here.
       showStills();
     };

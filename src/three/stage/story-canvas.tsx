@@ -6,6 +6,7 @@ import { createProgress } from "@/motion/progress";
 import { startStoryScroll } from "@/motion/story-scroll";
 import { StoryScene } from "../scenes/story-scene";
 import { BACKGROUND } from "./background";
+import { MEASURE_AT_ONCE } from "./measure";
 import type { Quality } from "./quality";
 
 type StoryCanvasProps = {
@@ -27,6 +28,7 @@ export default function StoryCanvas({ story, quality, onReady, onSlow, onLost }:
     <Canvas
       flat
       frameloop="demand"
+      resize={MEASURE_AT_ONCE}
       dpr={[1, quality === "high" ? 2 : 1.5]}
       camera={{ fov: 24, near: 0.1, far: 60 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}

@@ -13,7 +13,7 @@ function watchFor3d(page: Page) {
   return seen;
 }
 
-/** The 3D starts with the first scroll. */
+/** The 3D starts with the first sign of a visitor, such as a scroll. */
 async function startStory(page: Page) {
   // Scrolls again if the page was not listening yet.
   await expect(async () => {
@@ -75,6 +75,25 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
   expect(full).toBeGreaterThan(0.15);
   expect(full).toBeGreaterThan(landed * 2);
   expect(errors).toEqual([]);
+});
+
+test("the 3D starts while the page keeps scrolling", async ({ page }) => {
+  await page.goto("/?quality=medium");
+  // Smooth scrolling never pauses, so the 3D must not wait for a pause.
+  const readyWhileScrolling = await page.evaluate(async () => {
+    const element = document.querySelector("div[data-stage]")!;
+    const end = performance.now() + 15_000;
+    let top = 0;
+    while (performance.now() < end) {
+      top = (top + 1) % 200;
+      scrollTo({ top, behavior: "instant" });
+      dispatchEvent(new Event("scroll"));
+      if (element.getAttribute("data-stage") === "ready") return true;
+      await new Promise((resolve) => setTimeout(resolve, 8));
+    }
+    return false;
+  });
+  expect(readyWhileScrolling).toBe(true);
 });
 
 test("reduced motion shows still images and never downloads the 3D", async ({ page }) => {
