@@ -30,8 +30,7 @@ export function ProductCard({
 
   return (
     <article className="group @container relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 hover:border-gold/50">
-      {/* The photos have the page's colour behind the bottle. */}
-      <div className="overflow-hidden bg-canvas">
+      <div className="overflow-hidden">
         <Image
           src={product.images[0].src}
           alt=""
@@ -39,9 +38,9 @@ export function ProductCard({
           height={1500}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
-          sizes="(min-width: 64rem) 30vw, 46vw"
+          sizes="(min-width: 64rem) 24vw, 46vw"
           className={cn(
-            "h-auto w-full mask-x-from-88% mask-x-to-100% transition-transform duration-600 ease-oil group-hover:scale-[1.03]",
+            "h-auto w-full transition-transform duration-600 ease-oil group-hover:scale-[1.03]",
             !variant.available && "opacity-55",
           )}
         />

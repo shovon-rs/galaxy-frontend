@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { LogoMark, Wordmark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { menuNavigation } from "@/config/navigation";
 import { Link } from "@/i18n/navigation";
 
@@ -35,10 +35,7 @@ export function MobileMenu({ className }: { className?: string }) {
       >
         <div className="page-margins pb-12">
           <div className="flex h-16 items-center justify-between">
-            <span className="flex items-center gap-2.5">
-              <LogoMark className="h-8 w-8" />
-              <Wordmark className="h-3 w-auto" />
-            </span>
+            <Logo look="short" className="h-8 w-auto max-[22rem]:h-6" />
             <button type="button" onClick={close} className="min-h-11">
               {t("close")}
             </button>

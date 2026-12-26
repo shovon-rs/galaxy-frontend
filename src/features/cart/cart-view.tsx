@@ -46,7 +46,7 @@ function CartRow({ line }: { line: CartLine }) {
           width={1200}
           height={1500}
           sizes="7rem"
-          className="h-auto w-full"
+          className="h-auto w-full rounded-xl"
         />
       ) : (
         <span />

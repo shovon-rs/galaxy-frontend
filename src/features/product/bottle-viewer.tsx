@@ -86,7 +86,7 @@ export function BottleViewer({ colour, children }: BottleViewerProps) {
 
   return (
     <div className="wide:sticky wide:top-20" data-viewer={status}>
-      <div className="relative mx-auto aspect-4/5 h-[46svh] max-w-full mask-x-from-88% mask-x-to-100% wide:h-[calc(100svh-14rem)] flat:h-[calc(100svh-9rem)]">
+      <div className="relative mx-auto aspect-4/5 h-[46svh] max-w-full overflow-hidden rounded-3xl border border-line wide:h-[calc(100svh-14rem)] flat:h-[calc(100svh-9rem)]">
         {children}
         {viewer && (
           <div

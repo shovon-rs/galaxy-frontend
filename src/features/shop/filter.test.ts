@@ -22,9 +22,9 @@ describe("shop filters", () => {
   });
 
   it("finds names, notes and codes, even with typing mistakes", () => {
-    expect(find("q=jasmin")[0]).toBe("Jasmine Hour");
+    expect(find("q=safron")[0]).toBe("Smoked Rose");
     expect(find("q=vanila")).toContain("Vanilla Husk");
-    expect(find("q=vetiver")).toEqual(["Cedar Rain"]);
+    expect(find("q=neroli")).toEqual(["Bitter Orange"]);
     expect(find("q=GP-0006")[0]).toBe("Night Oud");
     expect(find("q=zzzzzz")).toEqual([]);
   });

@@ -3,9 +3,9 @@ import { useMessages, useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/button";
 import { PageHeader, Remark } from "@/components/page-header";
 import { draftPages, type ContentPage as ContentName, type LegalPage } from "@/config/site";
-import bottleImage from "../../../public/images/bottle-still.webp";
-import notesImage from "../../../public/images/notes-still.webp";
-import sizesImage from "../../../public/images/sizes-still.webp";
+import amberImage from "../../../public/images/products/desert-amber.webp";
+import roseImage from "../../../public/images/products/smoked-rose.webp";
+import sandalImage from "../../../public/images/products/sandal-road.webp";
 
 type Section = { title: string; text: string };
 type Look = {
@@ -20,7 +20,7 @@ const looks: Partial<Record<ContentName | LegalPage, Look>> = {
   faq: { layout: "questions", picture: "ripples" },
 };
 
-const storyImages: StaticImageData[] = [bottleImage, notesImage, sizesImage];
+const storyImages: StaticImageData[] = [roseImage, sandalImage, amberImage];
 
 /** Large pictures beside the text, changing sides. Sections without a picture come last. */
 function Story({ sections }: { sections: Section[] }) {
@@ -40,15 +40,12 @@ function Story({ sections }: { sections: Section[] }) {
             key={section.title}
             className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 md:grid-cols-2 lg:gap-16"
           >
-            <div
-              data-bleed
-              className={`flex justify-center overflow-clip ${i % 2 ? "md:order-2" : ""}`}
-            >
+            <div className={i % 2 ? "md:order-2" : undefined}>
               <Image
                 src={image}
                 alt=""
                 sizes="(min-width: 48rem) 46vw, 92vw"
-                className="reveal-zoom h-[min(62svh,34rem)] w-auto max-w-full mask-x-from-85% mask-x-to-100% mask-y-from-86% mask-y-to-100% object-contain"
+                className="aspect-5/6 w-full rounded-3xl object-cover"
               />
             </div>
             {/* The first one is on screen at once, so it must not wait for scrolling to appear. */}

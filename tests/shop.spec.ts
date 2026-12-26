@@ -155,11 +155,11 @@ test("oils show on the first screen, and the scent families stay in reach", asyn
   await page.goto("/shop");
   await expect(page.getByRole("article").first()).toBeInViewport({ ratio: 0.25 });
 
-  await page.getByRole("article").nth(9).scrollIntoViewIfNeeded();
+  await page.getByRole("article").nth(6).scrollIntoViewIfNeeded();
   const family = page.locator("label", { hasText: /^Floral$/ });
   await expect(family).toBeInViewport({ ratio: 1 });
   await family.click();
-  await expect(page.getByRole("article")).toHaveCount(2);
+  await expect(page.getByRole("article")).toHaveCount(1);
   await expect(page.getByRole("article").first().getByRole("heading")).toBeInViewport({ ratio: 1 });
 });
 

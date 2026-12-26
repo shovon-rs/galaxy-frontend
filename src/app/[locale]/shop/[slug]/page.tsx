@@ -68,7 +68,7 @@ export default async function ProductPage({ params }: Props) {
               loading="eager"
               fetchPriority="high"
               sizes="(min-width: 64rem) 46vw, 80vw"
-              className="h-full w-full object-contain"
+              className="h-full w-full object-cover"
             />
           </BottleViewer>
         </div>

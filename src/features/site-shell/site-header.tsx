@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { LogoMark, Wordmark } from "@/components/logo";
+import { Logo } from "@/components/logo";
 import { mainNavigation } from "@/config/navigation";
 import { CartLink } from "@/features/cart";
 import { Link } from "@/i18n/navigation";
@@ -20,10 +20,10 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={t("home")}
-          className="inline-flex min-h-11 shrink-0 items-center gap-2.5"
+          className="inline-flex min-h-11 shrink-0 items-center"
         >
-          <LogoMark className="h-8 w-8 max-[22rem]:hidden" />
-          <Wordmark className="h-3 w-auto md:h-3.5" />
+          <Logo look="short" eager className="h-8 w-auto max-[22rem]:h-6 md:hidden" />
+          <Logo eager className="hidden h-10 w-auto md:block" />
         </Link>
 
         <HeaderLinks>

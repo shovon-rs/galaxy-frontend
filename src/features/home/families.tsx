@@ -40,7 +40,7 @@ export function Families({ products }: { products: ProductSummary[] }) {
                 width={1200}
                 height={1500}
                 sizes="(min-width: 64rem) 40vw, 5rem"
-                className="h-20 w-16 object-cover transition-opacity duration-600 ease-oil wide:pointer-events-none wide:absolute wide:end-0 wide:top-0 wide:h-full wide:w-[42%] wide:scale-120 wide:object-contain wide:opacity-0 wide:group-hover/item:opacity-100 wide:group-has-focus-visible/item:opacity-100 wide:group-first/item:group-not-has-[a:hover,a:focus-visible]/list:opacity-100"
+                className="my-2 h-20 w-16 rounded-lg object-cover transition-opacity duration-600 ease-oil wide:pointer-events-none wide:absolute wide:end-0 wide:top-0 wide:my-0 wide:h-full wide:w-[37%] wide:rounded-3xl wide:opacity-0 wide:group-hover/item:opacity-100 wide:group-has-focus-visible/item:opacity-100 wide:group-first/item:group-not-has-[a:hover,a:focus-visible]/list:opacity-100"
               />
             </Link>
           </li>

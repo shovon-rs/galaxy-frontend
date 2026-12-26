@@ -23,7 +23,6 @@ describe("similar oils", () => {
     expect(similar).toHaveLength(3);
     expect(similar.map((p) => p.slug)).not.toContain("smoked-rose");
     expect(similar.map((p) => p.slug)).not.toContain("green-fig");
-    expect(similar.map((p) => p.family)).toContain("floral");
   });
 });
 

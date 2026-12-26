@@ -15,18 +15,14 @@ export function Spotlight({ product }: { product: Product }) {
 
   return (
     <section className="page-margins grid grid-cols-[minmax(0,1fr)] items-center gap-6 overflow-x-clip pt-16 pb-24 wide:grid-cols-12 wide:gap-8 wide:py-24 flat:py-16">
-      {/* The photo has wide empty margins, so it is drawn larger than its space. */}
-      <div
-        data-bleed
-        className="flex h-[58svh] items-center justify-center wide:col-span-6 wide:h-[78svh]"
-      >
+      <div className="flex justify-center wide:col-span-6 wide:justify-start">
         <Image
           src={product.images[0].src}
           alt={product.images[0].alt}
           width={1200}
           height={1500}
-          sizes="(min-width: 64rem) 84svh, 58svh"
-          className="reveal-zoom h-[122%] w-auto max-w-none"
+          sizes="(min-width: 64rem) 44vw, 92vw"
+          className="reveal-zoom h-auto max-h-[82svh] w-auto max-w-full rounded-3xl"
         />
       </div>
       <div className="reveal wide:col-span-6">

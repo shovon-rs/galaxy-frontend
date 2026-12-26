@@ -125,7 +125,10 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
         )}
       </div>
       {/* A different oil beside each question. */}
-      <div aria-hidden="true" className="relative hidden aspect-4/5 lg:col-span-5 lg:block">
+      <div
+        aria-hidden="true"
+        className="relative hidden aspect-4/5 overflow-hidden rounded-3xl lg:col-span-5 lg:block"
+      >
         {questions.map((question, i) => {
           const product = products[(i * 2) % products.length];
           return (
@@ -137,7 +140,7 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
                 fill
                 sizes="(min-width: 64rem) 40vw, 1px"
                 className={cn(
-                  "object-contain transition-opacity duration-600 ease-oil",
+                  "object-cover transition-opacity duration-600 ease-oil",
                   i !== step && "opacity-0",
                 )}
               />

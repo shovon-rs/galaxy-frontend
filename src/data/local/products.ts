@@ -1,12 +1,14 @@
 import type { Product } from "../schemas/product";
 
 // SAMPLE PRODUCTS. Every name, scent, price and size here is invented to build the shop.
+// The photos are the client's own. Other brands were removed and the sample names put on the labels.
 // Replace them with the client's real list and set isPlaceholder to false.
 
 type Sample = Omit<
   Product,
   "id" | "code" | "slug" | "variants" | "images" | "featured" | "isPlaceholder"
 > & {
+  number: number;
   prices: [small: number, medium: number, large: number];
   featured?: boolean;
   unavailable?: number[];
@@ -16,6 +18,7 @@ const sizes = [3, 6, 12];
 
 const samples: Sample[] = [
   {
+    number: 1,
     name: "Smoked Rose",
     family: "floral",
     audience: "unisex",
@@ -30,19 +33,7 @@ const samples: Sample[] = [
     featured: true,
   },
   {
-    name: "Quiet Linen",
-    family: "musk",
-    audience: "unisex",
-    moods: ["daily", "office", "summer"],
-    summary: "Clean cotton and soft white musk.",
-    description:
-      "The calm of freshly washed sheets drying in the sun. It stays close to the skin and suits any day of the week.",
-    strength: "light",
-    notes: { top: ["Bergamot"], heart: ["Cotton flower", "Lily"], base: ["White musk"] },
-    liquidColor: "#dcb65a",
-    prices: [40, 70, 125],
-  },
-  {
+    number: 3,
     name: "Desert Amber",
     family: "amber",
     audience: "unisex",
@@ -57,19 +48,7 @@ const samples: Sample[] = [
     featured: true,
   },
   {
-    name: "Cedar Rain",
-    family: "woody",
-    audience: "men",
-    moods: ["daily", "office"],
-    summary: "Wet cedar after a storm.",
-    description:
-      "Cool air, green leaves and the clean dry scent of cedar. Fresh at first, then steady and woody.",
-    strength: "moderate",
-    notes: { top: ["Juniper", "Mint"], heart: ["Cedar"], base: ["Vetiver", "Moss"] },
-    liquidColor: "#a07a2c",
-    prices: [45, 80, 145],
-  },
-  {
+    number: 5,
     name: "Bitter Orange",
     family: "citrus",
     audience: "unisex",
@@ -83,6 +62,7 @@ const samples: Sample[] = [
     prices: [40, 70, 125],
   },
   {
+    number: 6,
     name: "Night Oud",
     family: "oud",
     audience: "men",
@@ -96,20 +76,7 @@ const samples: Sample[] = [
     featured: true,
   },
   {
-    name: "Salt Garden",
-    family: "fresh",
-    audience: "unisex",
-    moods: ["daily", "summer"],
-    summary: "Sea air drifting over herbs.",
-    description:
-      "Sea salt and warm stones, with sage and rosemary growing between them. Airy, clean and a little wild.",
-    strength: "light",
-    notes: { top: ["Sea salt", "Lemon"], heart: ["Sage", "Rosemary"], base: ["Driftwood"] },
-    liquidColor: "#cbb173",
-    prices: [40, 70, 125],
-    unavailable: [12],
-  },
-  {
+    number: 8,
     name: "Vanilla Husk",
     family: "gourmand",
     audience: "women",
@@ -123,20 +90,7 @@ const samples: Sample[] = [
     prices: [45, 80, 145],
   },
   {
-    name: "Jasmine Hour",
-    family: "floral",
-    audience: "women",
-    moods: ["evening", "special", "summer"],
-    summary: "Jasmine as it opens after dark.",
-    description:
-      "Creamy white flowers at the hour when they are strongest. Rich but never heavy, with a hint of green.",
-    strength: "moderate",
-    notes: { top: ["Green leaves"], heart: ["Jasmine", "Tuberose"], base: ["Sandalwood"] },
-    liquidColor: "#cf9430",
-    prices: [55, 95, 170],
-    featured: true,
-  },
-  {
+    number: 10,
     name: "Pale Iris",
     family: "musk",
     audience: "women",
@@ -149,6 +103,7 @@ const samples: Sample[] = [
     prices: [50, 90, 160],
   },
   {
+    number: 11,
     name: "Green Fig",
     family: "fresh",
     audience: "unisex",
@@ -163,6 +118,7 @@ const samples: Sample[] = [
     unavailable: [3, 6, 12],
   },
   {
+    number: 12,
     name: "Sandal Road",
     family: "woody",
     audience: "unisex",
@@ -177,12 +133,12 @@ const samples: Sample[] = [
 ];
 
 export const localProducts: Product[] = samples.map(
-  ({ prices, unavailable = [], featured = false, ...sample }, index) => {
-    const code = `GP-${String(index + 1).padStart(4, "0")}`;
+  ({ number, prices, unavailable = [], featured = false, ...sample }) => {
+    const code = `GP-${String(number).padStart(4, "0")}`;
     const slug = sample.name.toLowerCase().replaceAll(" ", "-");
     return {
       ...sample,
-      id: `sample-${index + 1}`,
+      id: `sample-${number}`,
       code,
       slug,
       featured,
@@ -192,7 +148,12 @@ export const localProducts: Product[] = samples.map(
         priceMinor: prices[i] * 100,
         available: !unavailable.includes(sizeMl),
       })),
-      images: [{ src: `/images/bottles/${slug}.webp`, alt: `Glass bottle of ${sample.name}` }],
+      images: [
+        {
+          src: `/images/products/${slug}.webp`,
+          alt: `Bottle of ${sample.name} with its ingredients`,
+        },
+      ],
       isPlaceholder: true,
     };
   },

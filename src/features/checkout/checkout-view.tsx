@@ -98,7 +98,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
                 width={1200}
                 height={1500}
                 sizes="4rem"
-                className="h-16 w-13 shrink-0 object-cover"
+                className="h-16 w-13 shrink-0 rounded-lg object-cover"
               />
               <span className="flex-1">
                 {product!.name}
