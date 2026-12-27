@@ -1,7 +1,7 @@
 import { Color, DoubleSide, ShaderMaterial, SRGBColorSpace, Vector3 } from "three";
 
 type OilOptions = {
-  /** Height of a full bottle, or 0 for the drop. */
+  /** Height of a full bottle, or 0 for one even tone. */
   depth?: number;
   /** An oil's own colour. Without it, the house amber is used. */
   colour?: string;
@@ -47,7 +47,7 @@ export function createOilMaterial({ depth = 0, colour }: OilOptions = {}): Shade
       uLean: { value: 0 }, // slope of the surface when the bottle leans
       uRipple: { value: 0 },
       uPhase: { value: 0 },
-      uDepth: { value: depth }, // height of a full bottle, or 0 for the drop
+      uDepth: { value: depth }, // height of a full bottle, or 0 for one even tone
       uLayers: { value: new Vector3() }, // top, heart and base notes
       uDeep: { value: tones.deep },
       uBody: { value: tones.body },

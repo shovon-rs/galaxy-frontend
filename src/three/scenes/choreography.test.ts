@@ -1,39 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { STORY_LENGTH } from "@/motion/story-layout";
-import { CAVITY_BOTTOM, FULL_LEVEL, GLOBE_Y, moments, storyFrame } from "./choreography";
+import { FULL_LEVEL, GLOBE_Y, START_LEVEL, storyFrame } from "./choreography";
 
 const steps = Array.from({ length: 601 }, (_, i) => storyFrame((i / 600) * STORY_LENGTH));
 
 describe("homepage story", () => {
-  it("starts with a whole drop, an empty bottle and nothing else", () => {
+  it("starts with a little oil in the bottle and nothing else", () => {
     const start = storyFrame(0);
-    expect(start).toMatchObject({ dropSize: 1, dropStretch: 1, level: CAVITY_BOTTOM });
-    expect(start).toMatchObject({ notes: [0, 0, 0], cap: 0, sizes: 0, routes: 0 });
+    expect(start).toMatchObject({
+      level: START_LEVEL,
+      notes: [0, 0, 0],
+      cap: 0,
+      sizes: 0,
+      routes: 0,
+    });
   });
 
-  it("only ever moves the drop down and the oil up", () => {
-    for (let i = 1; i < steps.length; i++) {
-      expect(steps[i].dropY).toBeLessThanOrEqual(steps[i - 1].dropY);
+  it("only ever moves the oil up, and fills the bottle before the text leaves", () => {
+    for (let i = 1; i < steps.length; i++)
       expect(steps[i].level).toBeGreaterThanOrEqual(steps[i - 1].level);
-    }
-  });
-
-  it("fills only after the drop lands, and before the text leaves", () => {
-    expect(storyFrame(moments.impact - 0.01).level).toBe(CAVITY_BOTTOM);
-    expect(storyFrame(1.8).level).toBeCloseTo(FULL_LEVEL);
-  });
-
-  it("keeps the falling drop near the middle of the view", () => {
-    for (const step of steps.filter((s) => s.dropSize > 0))
-      expect(Math.abs(step.dropY - step.focusY)).toBeLessThan(0.95);
+    expect(storyFrame(0.8).level).toBeCloseTo(FULL_LEVEL);
   });
 
   it("shows the notes in order, then blends the oil before the bottle closes", () => {
-    const [top, heart, base] = storyFrame(3).notes;
+    const [top, heart, base] = storyFrame(2).notes;
     expect(top).toBeGreaterThan(heart);
     expect(heart).toBeGreaterThan(base);
-    expect(storyFrame(3.6).layers).toEqual([1, 1, 1]);
-    expect(storyFrame(4.35)).toMatchObject({ layers: [0, 0, 0], cap: 1 });
+    expect(storyFrame(2.6).layers).toEqual([1, 1, 1]);
+    expect(storyFrame(3.35)).toMatchObject({ layers: [0, 0, 0], cap: 1 });
   });
 
   it("never jumps between two frames", () => {

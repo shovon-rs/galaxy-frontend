@@ -8,7 +8,7 @@ test("the homepage shows what is sold and why before the story", async ({ page }
     "Top scents, back in stock",
     "Meet your new fragrance",
     "Why people and perfume businesses choose us",
-    "It begins with one drop.",
+    "Rich, concentrated oil",
   ]);
 });
 

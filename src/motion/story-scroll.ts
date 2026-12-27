@@ -4,8 +4,6 @@ import Lenis from "lenis";
 import type { Progress } from "./progress";
 import { storyTime } from "./story-layout";
 
-const HEADER_HEIGHT = 64;
-
 /** Connects page scrolling to the story. Returns a function that undoes everything. */
 export function startStoryScroll(story: HTMLElement, progress: Progress): () => void {
   gsap.registerPlugin(ScrollTrigger);
@@ -19,13 +17,10 @@ export function startStoryScroll(story: HTMLElement, progress: Progress): () => 
 
   let positions: number[] = [];
   const measure = () => {
-    const top = story.getBoundingClientRect().top + scrollY - HEADER_HEIGHT;
+    const top = story.getBoundingClientRect().top + scrollY;
     const scenes = [...story.querySelectorAll<HTMLElement>("[data-scene]")];
-    positions = scenes.map((scene, i) => {
-      const start = scene.getBoundingClientRect().top + scrollY;
-      return i === 0 ? top : start;
-    });
-    positions.push(top + HEADER_HEIGHT + story.offsetHeight - innerHeight);
+    positions = scenes.map((scene) => scene.getBoundingClientRect().top + scrollY);
+    positions.push(top + story.offsetHeight - innerHeight);
   };
   const follow = () => progress.set(storyTime(scrollY, positions));
 

@@ -1,18 +1,10 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
-import {
-  LatheGeometry,
-  MathUtils,
-  MeshBasicMaterial,
-  type Group,
-  type Mesh,
-  type PerspectiveCamera,
-} from "three";
+import { MathUtils, MeshBasicMaterial, type Group, type PerspectiveCamera } from "three";
 import type { Progress } from "@/motion/progress";
 import { createGlobeGeometry } from "../objects/globe";
-import { BOTTLE_HEIGHT, DROP_HEIGHT, dropProfile } from "../objects/profiles";
+import { BOTTLE_HEIGHT } from "../objects/profiles";
 import { createDotMaterial, createGlobeSurface, createRouteMaterial } from "../shaders/globe";
-import { createOilMaterial } from "../shaders/oil";
 import { measureAnchors, type Anchors } from "../stage/anchors";
 import { FrameMonitor } from "../stage/frame-monitor";
 import type { Quality } from "../stage/quality";
@@ -30,7 +22,6 @@ const { damp, degToRad, lerp } = MathUtils;
 
 /** Height of the main object in each shot, matched to its still image. */
 const shotHeights: Record<ShotName, number> = {
-  drop: DROP_HEIGHT,
   bottle: BOTTLE_HEIGHT,
   notes: BOTTLE_HEIGHT,
   sizes: CLOSED_HEIGHT,
@@ -55,13 +46,9 @@ function createParts(quality: Quality) {
   const globe = createGlobeGeometry();
   const bottle = createBottleParts(segments);
   return {
-    geometry: {
-      ...bottle.geometry,
-      drop: new LatheGeometry(dropProfile(), segments),
-    },
+    geometry: bottle.geometry,
     material: {
       ...bottle.material,
-      dropOil: createOilMaterial(),
       globe: createGlobeSurface(),
       dots: createDotMaterial(),
       route: createRouteMaterial(),
@@ -83,7 +70,6 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
   const invalidate = useThree((state) => state.invalidate);
 
   const parts = useMemo(() => createParts(quality), [quality]);
-  const drop = useRef<Mesh>(null);
   const bottles = useRef<Group>(null);
   const small = useRef<Group>(null);
   const medium = useRef<Group>(null);
@@ -119,7 +105,7 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
 
   useFrame((state, delta) => {
     const places = anchors.current;
-    if (!places || !drop.current || !bottles.current || !small.current) return;
+    if (!places || !bottles.current || !small.current) return;
     if (!medium.current || !cap.current || !globe.current) return;
 
     // Follow the scroll with a little weight, like oil.
@@ -132,11 +118,6 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
     const frame = storyFrame(current);
     const { bottleOil, shadow, dots, route } = parts.material;
 
-    drop.current.visible = frame.dropSize > 0.01;
-    drop.current.position.y = frame.dropY;
-    const width = frame.dropSize / Math.sqrt(frame.dropStretch);
-    drop.current.scale.set(width, frame.dropSize * frame.dropStretch, width);
-
     bottleOil.uniforms.uLevel.value = frame.level;
     bottleOil.uniforms.uRipple.value = frame.ripple;
     bottleOil.uniforms.uPhase.value = current * 41;
@@ -144,7 +125,7 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
     shadow.uniforms.uFill.value = (frame.level - CAVITY_BOTTOM) / (FULL_LEVEL - CAVITY_BOTTOM);
 
     // The other sizes slide out from behind the first bottle.
-    bottles.current.visible = current < 5.7;
+    bottles.current.visible = current < 4.7;
     bottles.current.position.x = ROW_SHIFT * frame.sizes;
     for (const [group, place] of [
       [small.current, smallBottle],
@@ -157,7 +138,7 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
     cap.current.visible = frame.cap > 0;
     cap.current.position.y = 2.6 * (1 - frame.cap);
 
-    globe.current.visible = current > 4.85;
+    globe.current.visible = current > 3.85;
     globe.current.rotation.set(degToRad(16), degToRad(lerp(-5, -44, frame.routes)), 0);
     route.uniforms.uDrawn.value = frame.routes;
     dots.uniforms.uPixels.value = state.size.height * state.viewport.dpr;
@@ -195,7 +176,6 @@ export function StoryScene({ story, progress, quality, onReady, onSlow }: StoryS
 
   return (
     <>
-      <mesh ref={drop} geometry={parts.geometry.drop} material={parts.material.dropOil} />
       <group ref={bottles}>
         <Bottle parts={parts} refract={refract} capRef={cap} />
         <group ref={small}>

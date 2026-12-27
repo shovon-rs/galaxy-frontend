@@ -1,28 +1,5 @@
-import { CubicBezierCurve, Path, Vector2 } from "three";
+import { Path, Vector2 } from "three";
 import { CAVITY_BOTTOM } from "../scenes/choreography";
-
-export const DROP_RADIUS = 0.105;
-const DROP_SCALE = DROP_RADIUS / 98;
-export const DROP_HEIGHT = 318 * DROP_SCALE;
-
-/** The same outline as the still image in oil-drop.tsx, so the change from still to 3D is invisible. */
-export function dropProfile(): Vector2[] {
-  const middle = 165;
-  const side = new CubicBezierCurve(
-    new Vector2(0, 6),
-    new Vector2(6, 62),
-    new Vector2(98, 142),
-    new Vector2(98, 226),
-  ).getPoints(40);
-  const bottom = Array.from({ length: 28 }, (_, i) => {
-    const angle = ((i + 1) / 28) * (Math.PI / 2);
-    return new Vector2(98 * Math.cos(angle), 226 + 98 * Math.sin(angle));
-  });
-  // Lathe outlines run from the bottom up, so the surface faces outwards.
-  return [...side, ...bottom]
-    .map((p) => new Vector2(Math.max(0, p.x) * DROP_SCALE, (middle - p.y) * DROP_SCALE))
-    .reverse();
-}
 
 export const BOTTLE_HEIGHT = 2.1;
 
