@@ -13,7 +13,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
         className="auto-cols-[min(84%,24rem)] lg:auto-cols-[calc((100%-3rem)/3)]"
       >
         {reviews.map(({ id, text, name, detail, isPlaceholder }) => (
-          <li key={id}>
+          <li key={id} data-enter="card">
             <figure className="flex h-full flex-col rounded-3xl border border-line bg-surface p-6 lg:p-8">
               <div className="flex items-start justify-between gap-4">
                 <svg viewBox="0 0 32 24" aria-hidden="true" className="h-7 text-gold lg:h-8">

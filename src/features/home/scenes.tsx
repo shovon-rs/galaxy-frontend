@@ -103,6 +103,7 @@ export function ClosingSection() {
   return (
     <section className="relative isolate overflow-hidden">
       <Image
+        data-enter="fade"
         src={ripplesImage}
         alt=""
         sizes="(max-aspect-ratio: 1/1) 130vw, 100vw"
@@ -118,9 +119,13 @@ export function ClosingSection() {
         className="absolute inset-0 -z-10 bg-linear-to-r from-canvas/90 to-transparent to-75% rtl:bg-linear-to-l"
       />
       <div className="page-margins section-space">
-        <h2 className="max-w-[12em] text-title-1">{t("closingTitle")}</h2>
-        <p className="mt-4 max-w-[34ch] wide:mt-5 wide:text-title-3">{t("closingText")}</p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+        <h2 data-enter="title" className="max-w-[12em] text-title-1">
+          {t("closingTitle")}
+        </h2>
+        <p data-enter="rise" className="mt-4 max-w-[34ch] wide:mt-5 wide:text-title-3">
+          {t("closingText")}
+        </p>
+        <div data-enter="fade" className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
           <ButtonLink href="/scent-finder">{t("finder")}</ButtonLink>
           <ButtonLink href="/shop" variant="text">
             {t("shop")}

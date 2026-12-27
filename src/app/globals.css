@@ -169,6 +169,28 @@
   }
 }
 
+/* Parts of the homepage that have not come into view yet. See motion/entrances.tsx. */
+@media screen {
+  [data-waiting] {
+    opacity: 0;
+  }
+}
+
+/* The words of the opening screen arrive one after the other. Set --order to 0, 1, 2,
+   and --rise to 0rem for buttons, which must not move under a finger. */
+@utility opening {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: opening 1s var(--ease-oil) calc(var(--order, 0) * 140ms) both;
+  }
+}
+
+@keyframes opening {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 2rem));
+  }
+}
+
 /* Content rises gently as it scrolls into view. Browsers without this feature just show it. */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {

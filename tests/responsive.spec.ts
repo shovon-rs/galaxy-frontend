@@ -88,3 +88,32 @@ for (const [name, [width, height]] of Object.entries(sizes)) {
     }
   });
 }
+
+test("cart rows stay inside the page margins on a small phone", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Phones only");
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "galaxy-cart",
+      JSON.stringify({ state: { items: [{ variantId: "gp-0001-6ml", quantity: 2 }] }, version: 1 }),
+    ),
+  );
+  await page.goto("/cart");
+  for (const name of [/^Remove/, "Continue to checkout"]) {
+    const target = page
+      .getByRole("main")
+      .getByRole(name === "Continue to checkout" ? "link" : "button", { name });
+    const box = await target.first().boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(300.5);
+  }
+});
+
+test("scent notes are not cut off on a phone on its side", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Phones only");
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/shop/night-oud");
+  const cut = await page
+    .locator("dl dd")
+    .evaluateAll((items) => items.filter((item) => item.scrollWidth > item.clientWidth + 1).length);
+  expect(cut).toBe(0);
+});

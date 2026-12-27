@@ -11,7 +11,7 @@ export function ProductRow({ title, products }: { title: string; products: Produ
       className="auto-cols-[min(72%,17rem)] lg:auto-cols-[calc((100%-4.5rem)/4)]"
     >
       {products.map((product) => (
-        <li key={product.id}>
+        <li key={product.id} data-enter="fade">
           <ProductCard product={product} headingLevel="h3" />
         </li>
       ))}

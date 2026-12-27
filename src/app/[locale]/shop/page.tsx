@@ -22,7 +22,7 @@ export default async function ShopPage() {
     <>
       <PageHeader title={t("title")} intro={t("intro")} picture="orange" compact>
         {products.some((product) => product.isPlaceholder) && (
-          <Remark className="mt-4">{words("sample")}</Remark>
+          <Remark className="mt-7 md:mt-4">{words("sample")}</Remark>
         )}
       </PageHeader>
       {/* The plain list is in the page's HTML, so search engines see every oil. */}

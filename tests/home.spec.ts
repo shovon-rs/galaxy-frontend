@@ -63,3 +63,25 @@ test("reviews that are not real are marked as examples", async ({ page }) => {
   await expect(reviews).toHaveCount(3);
   await expect(reviews.getByText("Example", { exact: true })).toHaveCount(3);
 });
+
+test("the 3D does not cover the buttons above it", async ({ page }) => {
+  await page.goto("/?quality=medium");
+  const link = page.getByRole("main").getByRole("link", { name: "Ask about wholesale" });
+  // Shows the buttons together with the start of the 3D, which begins with this scroll.
+  await expect(async () => {
+    await link.evaluate((element) =>
+      scrollBy({ top: element.getBoundingClientRect().top - innerHeight / 3, behavior: "instant" }),
+    );
+    await expect(page.locator("div[data-stage]")).toHaveAttribute("data-stage", "ready");
+  }).toPass({ timeout: 20_000 });
+  // The canvas ignores the pointer, so compare where it can be seen with where the button ends.
+  const { button, canvas } = await link.evaluate((element) => {
+    const layer = document.querySelector("div[data-stage] > [aria-hidden]")!;
+    const clip = parseFloat(/inset\((\d+)/.exec(getComputedStyle(layer).clipPath)?.[1] ?? "0");
+    return {
+      button: element.getBoundingClientRect().bottom,
+      canvas: layer.getBoundingClientRect().top + clip,
+    };
+  });
+  expect(canvas).toBeGreaterThanOrEqual(button);
+});

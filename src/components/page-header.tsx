@@ -119,14 +119,17 @@ export function PageHeader({ title, intro, picture, compact, children }: PageHea
             <p
               className={cn(
                 "text-title-3 text-pretty",
-                compact ? "mt-3 max-w-[64ch] lg:mt-5" : "mt-5 max-w-[42ch] lg:mt-7",
+                compact
+                  ? "mt-3 max-w-[64ch] max-[22.4rem]:text-body lg:mt-5"
+                  : "mt-5 max-w-[42ch] lg:mt-7",
               )}
             >
               {intro}
             </p>
           )}
-          {children}
+          {!compact && children}
         </div>
+        {compact && children}
       </div>
     </header>
   );

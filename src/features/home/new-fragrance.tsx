@@ -25,9 +25,13 @@ export function NewFragrance({ newest, others }: NewFragranceProps) {
         </ButtonLink>
       </SectionHeading>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
-        <article className="relative col-span-2 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface sm:flex-row">
+        <article
+          data-enter="fade"
+          className="relative col-span-2 flex flex-col overflow-hidden rounded-3xl border border-line bg-surface sm:flex-row"
+        >
           <div className="relative aspect-[4/5] sm:aspect-auto sm:min-h-[26rem] sm:w-1/2 lg:w-[56%]">
             <Image
+              data-enter="picture"
               src={newest.images[0].src}
               alt={newest.images[0].alt}
               fill
@@ -43,7 +47,11 @@ export function NewFragrance({ newest, others }: NewFragranceProps) {
             <p className="mt-4 text-muted">{newest.description}</p>
             <dl className="mt-6 border-t border-line text-small">
               {layers.map((layer) => (
-                <div key={layer} className="grid grid-cols-[4rem_1fr] border-b border-line py-2.5">
+                <div
+                  key={layer}
+                  data-enter="rise"
+                  className="grid grid-cols-[4rem_1fr] border-b border-line py-2.5"
+                >
                   <dt className="text-muted">{t(`${layer}Title`)}</dt>
                   <dd>{notes[layer].join(", ")}</dd>
                 </div>
@@ -58,7 +66,9 @@ export function NewFragrance({ newest, others }: NewFragranceProps) {
           </div>
         </article>
         {others.map((product) => (
-          <ProductCard key={product.id} product={product} headingLevel="h3" />
+          <div key={product.id} data-enter="fade">
+            <ProductCard product={product} headingLevel="h3" />
+          </div>
         ))}
       </div>
       {newest.isPlaceholder && <p className="mt-6 text-small text-muted">{shop("sample")}</p>}

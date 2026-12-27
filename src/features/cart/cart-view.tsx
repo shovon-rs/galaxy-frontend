@@ -38,7 +38,7 @@ function CartRow({ line }: { line: CartLine }) {
   const size = variant?.sizeMl ?? 0;
 
   return (
-    <li className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-line py-6 sm:grid-cols-[7rem_1fr] sm:gap-8">
+    <li className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 border-t border-line py-6 min-[22.5rem]:grid-cols-[5.5rem_minmax(0,1fr)] min-[22.5rem]:gap-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8">
       {product ? (
         <Image
           src={product.images[0].src}
@@ -55,7 +55,10 @@ function CartRow({ line }: { line: CartLine }) {
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-title-3">
             {product ? (
-              <Link href={`/shop/${product.slug}`} className="hover:text-gold">
+              <Link
+                href={`/shop/${product.slug}`}
+                className="-my-2 inline-block py-2 hover:text-gold"
+              >
                 {product.name}
               </Link>
             ) : (
@@ -118,7 +121,12 @@ export function CartView({ products, compact }: CartViewProps) {
   const { lines, totalMinor } = resolveCart(items, products);
 
   return (
-    <div className={cn("grid gap-10", !compact && "lg:grid-cols-12 lg:gap-8")}>
+    <div
+      className={cn(
+        "grid grid-cols-[minmax(0,1fr)] gap-10",
+        !compact && "lg:grid-cols-12 lg:gap-8",
+      )}
+    >
       <ul className={cn("border-b border-line *:first:border-t-0", !compact && "lg:col-span-7")}>
         {lines.map((line) => (
           <CartRow key={line.variantId} line={line} />

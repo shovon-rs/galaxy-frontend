@@ -82,9 +82,13 @@ export function ShopBrowser({ products }: { products: ProductSummary[] }) {
             aria-expanded={open}
             aria-controls="shop-menus"
             onClick={() => setOpen(!open)}
-            className="flex min-h-16 items-center gap-2.5 rounded-2xl border border-control bg-surface px-5 transition-colors duration-300 aria-expanded:border-gold md:hidden"
+            className="flex min-h-16 items-center gap-2.5 rounded-2xl border border-control bg-surface px-3.5 min-[24rem]:px-5 transition-colors duration-300 aria-expanded:border-gold md:hidden"
           >
-            <svg viewBox="0 0 18 14" aria-hidden="true" className="h-3.5 w-4.5 text-gold">
+            <svg
+              viewBox="0 0 18 14"
+              aria-hidden="true"
+              className="h-3.5 w-4.5 text-gold max-[22.4rem]:hidden"
+            >
               <path d="M0 2h18M3 7h12M6 12h6" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
             {t("filters")}

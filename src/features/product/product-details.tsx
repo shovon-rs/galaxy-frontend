@@ -31,14 +31,16 @@ export function ProductDetails({ product }: { product: Product }) {
   return (
     <div className="mt-10 lg:mt-14">
       <Section title={t("notes")}>
-        <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-          {(["top", "heart", "base"] as const).map((layer) => (
-            <div key={layer} className="bg-surface p-5">
-              <dt className="text-small text-gold">{t(layer)}</dt>
-              <dd className="mt-1.5 sm:mt-6">{notes[layer].join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="@container">
+          <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line @md:grid-cols-3">
+            {(["top", "heart", "base"] as const).map((layer) => (
+              <div key={layer} className="bg-surface p-5">
+                <dt className="text-small text-gold">{t(layer)}</dt>
+                <dd className="mt-1.5 @md:mt-6">{notes[layer].join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Section>
       <Section title={t("details")}>
         <p className="mb-5 max-w-[60ch] text-title-3 text-muted">{product.description}</p>

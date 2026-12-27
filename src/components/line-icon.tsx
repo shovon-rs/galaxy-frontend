@@ -28,7 +28,8 @@ export function LineIcon({ name, className }: { name: LineIconName; className: s
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <path d={drawings[name]} />
+      {/* This length lets motion/entrances.tsx draw the line. */}
+      <path d={drawings[name]} pathLength="1" />
     </svg>
   );
 }

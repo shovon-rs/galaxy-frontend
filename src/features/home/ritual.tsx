@@ -17,6 +17,7 @@ export function Ritual() {
     <section className="relative overflow-clip wide:flex wide:min-h-[min(100svh,64rem)] wide:items-center">
       {/* On wide screens the picture moves aside, so the drop falls next to the text. */}
       <div
+        data-enter="fade"
         data-bleed
         className="group/picture relative aspect-square max-h-[70svh] w-full overflow-hidden wide:absolute wide:inset-y-0 wide:start-[22%] wide:w-[78%] wide:aspect-auto wide:max-h-none"
       >
@@ -31,18 +32,22 @@ export function Ritual() {
       </div>
       <div className="page-margins relative pt-4 pb-24 wide:py-32">
         <div className="wide:max-w-[27rem] flat:max-w-[22rem]">
-          <h2 className="reveal text-title-1">{t("ritualTitle")}</h2>
+          <h2 data-enter="title" className="text-title-1">
+            {t("ritualTitle")}
+          </h2>
           <ol className="mt-8 space-y-7 wide:mt-12 wide:space-y-9">
             {steps.map((step) => (
-              <li key={step} className="reveal">
+              <li key={step} data-enter="end">
                 <h3 className="text-title-3 font-medium">{t(`ritual.${step}Title`)}</h3>
                 <p className="mt-1 text-muted">{t(`ritual.${step}Text`)}</p>
               </li>
             ))}
           </ol>
-          <ButtonLink href="/how-to-use" variant="text" className="mt-8">
-            {t("ritualLink")}
-          </ButtonLink>
+          <div data-enter="fade">
+            <ButtonLink href="/how-to-use" variant="text" className="mt-8">
+              {t("ritualLink")}
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </section>

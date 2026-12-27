@@ -14,9 +14,13 @@ export function Families({ products }: { products: ProductSummary[] }) {
 
   return (
     <section className="page-margins section-space overflow-x-clip">
-      <div className="reveal max-w-[44rem]">
-        <h2 className="text-title-1">{t("familiesTitle")}</h2>
-        <p className="mt-4 text-muted wide:mt-5 wide:text-title-3">{t("familiesText")}</p>
+      <div className="max-w-[44rem]">
+        <h2 data-enter="title" className="text-title-1">
+          {t("familiesTitle")}
+        </h2>
+        <p data-enter="rise" className="mt-4 text-muted wide:mt-5 wide:text-title-3">
+          {t("familiesText")}
+        </p>
       </div>
       <ul className="group/list relative mt-10 border-t border-line wide:mt-16">
         {families.map(({ family, image }) => (
@@ -25,7 +29,8 @@ export function Families({ products }: { products: ProductSummary[] }) {
               href={`/shop?family=${family}`}
               className="grid min-h-20 grid-cols-[1fr_4rem] items-center gap-x-6 transition-colors duration-300 group-has-[a:hover]/list:text-muted hover:text-gold-bright! focus-visible:text-gold-bright wide:min-h-24 wide:grid-cols-[1fr_1fr] flat:min-h-16"
             >
-              <span className="py-3">
+              {/* Only the words move: the large picture is placed against the whole list. */}
+              <span data-enter="start" className="py-3">
                 <span className="block text-title-2 font-light wide:text-title-1">
                   {names(family)}
                 </span>
@@ -33,8 +38,11 @@ export function Families({ products }: { products: ProductSummary[] }) {
                   {t(`families.${family}`)}
                 </span>
               </span>
-              <span className="hidden text-muted wide:block">{t(`families.${family}`)}</span>
+              <span data-enter="end" className="hidden text-muted wide:block">
+                {t(`families.${family}`)}
+              </span>
               <Image
+                data-enter="fade"
                 src={image}
                 alt=""
                 width={1200}

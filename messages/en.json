@@ -23,7 +23,10 @@
     "cart": "Cart",
     "cartCount": "Cart, {count, plural, one {# item} other {# items}}",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "shopHint": "See every oil",
+    "finderHint": "Four questions",
+    "more": "More pages"
   },
   "Footer": {
     "navigation": "Footer",
@@ -223,7 +226,7 @@
   "Shop": {
     "title": "All oils",
     "description": "Perfume oils from Dubai. Search by scent, note or family.",
-    "search": "Search a scent or note",
+    "search": "Search the oils",
     "family": "Family",
     "audience": "For",
     "mood": "Good for",

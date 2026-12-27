@@ -16,7 +16,7 @@ export function DropScene() {
           data-still="drop"
           className="transition-opacity duration-600 group-data-[stage=ready]/story:opacity-0"
         >
-          <OilDrop className="h-[36svh] max-h-[34rem] w-auto wide:h-[62svh]" />
+          <OilDrop className="h-[46svh] max-h-[34rem] w-auto wide:h-[62svh]" />
         </div>
       </div>
       <div data-story-leave className="wide:order-1 wide:col-span-6">
