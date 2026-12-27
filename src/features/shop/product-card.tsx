@@ -32,6 +32,7 @@ export function ProductCard({
     <article className="group @container relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 hover:border-gold/50">
       <div className="overflow-hidden">
         <Image
+          data-enter="picture"
           src={product.images[0].src}
           alt=""
           width={1200}

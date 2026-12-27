@@ -87,7 +87,7 @@ export function SlidingRow({ title, className, children }: SlidingRowProps) {
         tabIndex={0}
         aria-label={title}
         className={cn(
-          "relative grid snap-x snap-mandatory grid-flow-col gap-3 overflow-x-auto [scrollbar-width:none] sm:gap-4 lg:gap-6 *:snap-start",
+          "relative grid snap-x snap-mandatory grid-flow-col gap-3 overflow-x-auto overflow-y-hidden [scrollbar-width:none] sm:gap-4 lg:gap-6 *:snap-start",
           className,
         )}
       >

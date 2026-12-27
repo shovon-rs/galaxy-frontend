@@ -25,6 +25,7 @@ export function Films() {
         {films.map(({ name, href }) => (
           <li
             key={name}
+            data-enter="card"
             className="relative isolate flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-3xl border border-line p-5 transition-colors duration-300 hover:border-gold/60 lg:p-6"
           >
             <Image

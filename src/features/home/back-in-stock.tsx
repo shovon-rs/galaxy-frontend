@@ -10,9 +10,11 @@ export function BackInStock({ products }: { products: ProductSummary[] }) {
   return (
     <section className="page-margins py-14 lg:py-20">
       <ProductRow title={t("backTitle")} products={products} />
-      <ButtonLink href="/shop" variant="text" className="mt-6">
-        {t("picksAll")}
-      </ButtonLink>
+      <div data-enter="fade">
+        <ButtonLink href="/shop" variant="text" className="mt-6">
+          {t("picksAll")}
+        </ButtonLink>
+      </div>
     </section>
   );
 }

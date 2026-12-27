@@ -15,6 +15,7 @@ import {
   Ritual,
   WhyUs,
 } from "@/features/home";
+import { Entrances } from "@/motion/entrances";
 
 const organization = JSON.stringify({
   "@context": "https://schema.org",
@@ -44,6 +45,7 @@ export default async function HomePage() {
       <Reviews reviews={reviews} />
       <Ordering />
       <ClosingSection />
+      <Entrances />
     </>
   );
 }

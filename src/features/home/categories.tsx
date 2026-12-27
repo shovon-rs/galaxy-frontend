@@ -18,12 +18,13 @@ export function Categories() {
       <SectionHeading title={t("categoriesTitle")} />
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6 flat:grid-cols-4">
         {categories.map(({ name, href, image }) => (
-          <li key={name}>
+          <li key={name} data-enter="card">
             <Link
               href={href}
               className="group relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-3xl border border-line p-4 transition-colors duration-300 hover:border-gold/60 sm:p-6"
             >
               <Image
+                data-enter="picture"
                 src={image}
                 alt=""
                 fill

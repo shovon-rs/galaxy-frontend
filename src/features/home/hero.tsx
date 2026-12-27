@@ -51,11 +51,11 @@ export function Hero() {
       />
       <div className="page-margins relative flex w-full flex-col pb-10 md:pb-16 landscape:flex-1 landscape:justify-center landscape:pt-16 landscape:pb-0 flat:pb-4">
         <div className="landscape:max-w-[46%]">
-          <h1 className="max-w-[9em] text-display flat:text-title-1">{t("title")}</h1>
-          <p className="mt-4 max-w-[34ch] text-title-3 text-pretty landscape:mt-6 flat:mt-3">
+          <h1 className="opening max-w-[9em] text-display flat:text-title-1">{t("title")}</h1>
+          <p className="opening mt-4 [--order:1] max-w-[34ch] text-title-3 text-pretty landscape:mt-6 flat:mt-3">
             {t("subtitle")}
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 landscape:mt-8 flat:mt-5">
+          <div className="opening mt-6 flex [--order:2] [--rise:0rem] flex-wrap items-center gap-x-7 gap-y-2 landscape:mt-8 flat:mt-5">
             <ButtonLink href="/shop">{t("shop")}</ButtonLink>
             <ButtonLink
               href="/scent-finder"
