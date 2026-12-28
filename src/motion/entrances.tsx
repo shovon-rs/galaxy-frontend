@@ -49,14 +49,15 @@ function play(element: HTMLElement, order: number) {
 
 /**
  * Lets every part marked with data-enter come in when it is scrolled into view.
- * Only parts below the screen are hidden first, and only here: without JavaScript, or with
- * reduced motion, the page is simply complete.
+ * Rendered on every page after its parts, and again after a list that is made in the browser.
+ * Each part plays only once. Only parts below the screen are hidden first, and only here: without
+ * JavaScript, or with reduced motion, the page is simply complete.
  */
 export function Entrances() {
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const waiting = [...document.querySelectorAll<HTMLElement>("main [data-enter]")].filter(
+    const waiting = [...document.querySelectorAll<HTMLElement>("[data-enter]")].filter(
       (element) => element.getBoundingClientRect().top > innerHeight,
     );
 

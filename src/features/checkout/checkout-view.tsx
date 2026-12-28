@@ -13,6 +13,7 @@ import { resolveCart, useCart } from "@/features/cart";
 import { focusField, invalidFields, readForm } from "@/lib/form";
 import { formatPrice } from "@/lib/money";
 import { useInBrowser } from "@/lib/use-in-browser";
+import { Entrances } from "@/motion/entrances";
 
 type ReadyOrder = Handoff & { reference: string; itemsKey: string };
 
@@ -86,7 +87,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
       <section
         aria-label={t("summary")}
-        className="lg:order-2 lg:col-span-4 lg:col-start-9 rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-24 lg:self-start lg:p-8"
+        className="opening [--order:1] [--rise:0rem] lg:order-2 lg:col-span-4 lg:col-start-9 rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-24 lg:self-start lg:p-8"
       >
         <h2 className="mb-4 text-title-2">{t("summary")}</h2>
         <ul className="border-y border-line py-3">
@@ -124,7 +125,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
         )}
       </section>
 
-      <div className="lg:order-1 lg:col-span-7">
+      <div className="opening [--rise:0rem] lg:order-1 lg:col-span-7">
         {current && (
           <>
             <HandoffPanel
@@ -177,7 +178,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
           <h2 className="mt-12 mb-5 text-title-2">{t("nextTitle")}</h2>
           <ol className="grid gap-6 sm:grid-cols-3">
             {[t("next1"), t("next2"), t("next3")].map((step, i) => (
-              <li key={step} className="border-t border-gold/50 pt-4 text-muted">
+              <li key={step} data-enter="rise" className="border-t border-gold/50 pt-4 text-muted">
                 <span aria-hidden="true" className="mb-2 block text-title-2 text-gold">
                   {i + 1}
                 </span>
@@ -196,6 +197,7 @@ export function CheckoutView({ products }: { products: ProductSummary[] }) {
           <p className="mt-4 max-w-[52ch] text-small text-muted">{t("privacy")}</p>
         </form>
       </div>
+      <Entrances />
     </div>
   );
 }

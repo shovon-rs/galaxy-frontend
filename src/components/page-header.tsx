@@ -9,6 +9,7 @@ import orangeImage from "../../public/images/scene-bitter-orange.webp";
 import irisImage from "../../public/images/scene-pale-iris.webp";
 import vanillaImage from "../../public/images/scene-vanilla-husk.webp";
 import { BackgroundVideo } from "./background-video";
+import { Entrances } from "@/motion/entrances";
 
 /** Pictures that fill the header, with a video over them. */
 const wide = {
@@ -68,7 +69,7 @@ function SidePicture({ name, compact }: { name: keyof typeof side; compact?: boo
         sizes="(min-width: 64rem) 121svh, 130vw"
         className={cn(
           // Starts under the menu, so the menu never covers the logo in a photo.
-          "absolute end-0 top-14 w-auto max-w-none mask-t-from-88% mask-t-to-100% mask-b-from-82% mask-b-to-100% md:h-[calc(100%-3.5rem)]",
+          "opening-picture absolute end-0 top-14 w-auto max-w-none mask-t-from-88% mask-t-to-100% mask-b-from-82% mask-b-to-100% md:h-[calc(100%-3.5rem)]",
           name === "globe" ? "p-4 md:me-[6%] md:pt-4 md:pb-10" : "mask-l-from-60% mask-l-to-100%",
           compact ? "h-[50vw]" : "h-68",
         )}
@@ -92,6 +93,7 @@ const isWide = (name: HeaderPicture): name is keyof typeof wide => name in wide;
 export function PageHeader({ title, intro, picture, compact, children }: PageHeaderProps) {
   const fills = picture && isWide(picture);
   const stands = picture && !isWide(picture);
+  const later = children && <div className="opening [--order:2] [--rise:0rem]">{children}</div>;
   return (
     <header
       className={cn(
@@ -114,11 +116,11 @@ export function PageHeader({ title, intro, picture, compact, children }: PageHea
       >
         {/* Stays clear of a bottle at the end of the header. */}
         <div className={cn(stands && "md:max-w-[56%]", stands && compact && "max-md:max-w-[58%]")}>
-          <h1 className="max-w-[12em] text-display text-balance">{title}</h1>
+          <h1 className="opening max-w-[12em] text-display text-balance">{title}</h1>
           {intro && (
             <p
               className={cn(
-                "text-title-3 text-pretty",
+                "opening text-title-3 text-pretty [--order:1]",
                 compact
                   ? "mt-3 max-w-[64ch] max-[22.4rem]:text-body lg:mt-5"
                   : "mt-5 max-w-[42ch] lg:mt-7",
@@ -127,10 +129,11 @@ export function PageHeader({ title, intro, picture, compact, children }: PageHea
               {intro}
             </p>
           )}
-          {!compact && children}
+          {!compact && later}
         </div>
-        {compact && children}
+        {compact && later}
       </div>
+      <Entrances />
     </header>
   );
 }

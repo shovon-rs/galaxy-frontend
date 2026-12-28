@@ -35,7 +35,7 @@ export function SiteFooter() {
           ))}
         </nav>
       </div>
-      <div className="page-margins pb-10 lg:pb-14">
+      <div data-enter="fade" className="page-margins pb-10 lg:pb-14">
         <Logo look="name" className="h-auto w-full opacity-12" />
       </div>
     </footer>

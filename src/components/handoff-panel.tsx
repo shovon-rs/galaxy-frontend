@@ -32,7 +32,7 @@ export function HandoffPanel({ title, reference, text, links, onEdit }: HandoffP
     );
 
   return (
-    <section>
+    <section className="opening [--rise:0rem]">
       <h2 ref={heading} tabIndex={-1} className="text-title-1 outline-none">
         {title}
       </h2>

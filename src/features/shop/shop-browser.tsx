@@ -18,6 +18,7 @@ import {
 } from "./filter";
 import { cn } from "@/lib/cn";
 import { ProductGrid } from "./product-grid";
+import { Entrances } from "@/motion/entrances";
 
 const sortLabels = {
   featured: "sortFeatured",
@@ -177,6 +178,7 @@ export function ShopBrowser({ products }: { products: ProductSummary[] }) {
           </div>
         )}
       </div>
+      <Entrances />
     </>
   );
 }

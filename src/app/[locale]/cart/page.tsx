@@ -16,7 +16,7 @@ export default async function CartPage() {
   const others = products.filter((product) => !product.featured && isAvailable(product));
   return (
     <div className="page-margins pt-10 pb-24 lg:pt-16 lg:pb-40">
-      <h1 className="mb-10 text-display lg:mb-14">{t("title")}</h1>
+      <h1 className="opening mb-10 text-display lg:mb-14">{t("title")}</h1>
       <CartView products={products} />
       <section className="mt-20 lg:mt-32">
         <Suggestions title={t("more")} products={[...popular, ...others]} />

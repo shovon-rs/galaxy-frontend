@@ -12,7 +12,10 @@ const FEATURE_AFTER = 4;
 function OudFeature() {
   const t = useTranslations("Shop");
   return (
-    <li className="relative isolate col-span-full my-3 items-center overflow-hidden rounded-3xl border border-line bg-canvas sm:flex sm:min-h-80 lg:my-6 lg:min-h-120">
+    <li
+      data-enter="fade"
+      className="relative isolate col-span-full my-3 items-center overflow-hidden rounded-3xl border border-line bg-canvas sm:flex sm:min-h-80 lg:my-6 lg:min-h-120"
+    >
       <Image
         src={oudScene}
         alt=""
@@ -42,7 +45,7 @@ export function ProductGrid({
       {products.map((product, i) => (
         <Fragment key={product.id}>
           {feature && i === FEATURE_AFTER && <OudFeature />}
-          <li>
+          <li data-enter="fade">
             <ProductCard product={product} priority={i < 4} />
           </li>
         </Fragment>

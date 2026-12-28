@@ -127,14 +127,19 @@ export function CartView({ products, compact }: CartViewProps) {
         !compact && "lg:grid-cols-12 lg:gap-8",
       )}
     >
-      <ul className={cn("border-b border-line *:first:border-t-0", !compact && "lg:col-span-7")}>
+      <ul
+        className={cn(
+          "opening [--rise:0rem] border-b border-line *:first:border-t-0",
+          !compact && "lg:col-span-7",
+        )}
+      >
         {lines.map((line) => (
           <CartRow key={line.variantId} line={line} />
         ))}
       </ul>
       <div
         className={cn(
-          "rounded-3xl border border-line bg-surface p-6",
+          "opening rounded-3xl border border-line bg-surface p-6 [--order:1] [--rise:0rem]",
           !compact && "lg:sticky lg:top-24 lg:col-span-4 lg:col-start-9 lg:self-start lg:p-8",
         )}
       >

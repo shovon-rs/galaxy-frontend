@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button, ButtonLink } from "@/components/button";
 import { moods, strengths, type ProductSummary } from "@/data/schemas/product";
 import { cn } from "@/lib/cn";
@@ -38,12 +38,16 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
     const complete = answers as Answers;
     return (
       <section>
-        <h2 ref={heading} tabIndex={-1} className="text-display outline-none">
+        <h2 ref={heading} tabIndex={-1} className="opening text-display outline-none">
           {t("results")}
         </h2>
         <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
-          {matchOils(complete, products).map(({ product, reasons }) => (
-            <li key={product.id}>
+          {matchOils(complete, products).map(({ product, reasons }, i) => (
+            <li
+              key={product.id}
+              className="opening [--rise:0rem]"
+              style={{ "--order": i + 1 } as CSSProperties}
+            >
               <ProductCard product={product} headingLevel="h3">
                 <p className="mt-3 text-small text-muted">
                   {t("because")}{" "}
@@ -98,12 +102,22 @@ export function ScentFinder({ products }: { products: ProductSummary[] }) {
         <p className="text-small text-muted">
           {t("progress", { step: step + 1, total: questions.length })}
         </p>
-        <h2 ref={heading} tabIndex={-1} className="mt-3 text-display text-balance outline-none">
+        {/* New for each question, so it comes in again. */}
+        <h2
+          key={key}
+          ref={heading}
+          tabIndex={-1}
+          className="opening mt-3 text-display text-balance outline-none"
+        >
           {t(`questions.${key}`)}
         </h2>
-        <ul className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 lg:mt-12">
-          {options.map((option) => (
-            <li key={option}>
+        <ul key={`${key}-options`} className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-2 lg:mt-12">
+          {options.map((option, i) => (
+            <li
+              key={option}
+              className="opening [--rise:0rem]"
+              style={{ "--order": 1 + i / 2 } as CSSProperties}
+            >
               <button
                 type="button"
                 aria-pressed={answers[key] === option}

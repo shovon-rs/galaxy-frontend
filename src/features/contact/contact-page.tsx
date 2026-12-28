@@ -20,14 +20,19 @@ function HelpLinks() {
   const t = useTranslations("Contact.help");
   return (
     <section className="mt-20 lg:mt-32">
-      <h2 className="text-title-1">{t("title")}</h2>
+      <h2 data-enter="title" className="text-title-1">
+        {t("title")}
+      </h2>
       <ul className="mt-8 grid gap-3 sm:gap-4 md:grid-cols-3 lg:mt-12 lg:gap-6">
         {helpLinks.map(({ name, href, icon }) => (
           <li
             key={name}
+            data-enter="card"
             className="group relative flex items-start gap-5 rounded-3xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-gold/60 md:flex-col lg:p-8"
           >
-            <LineIcon name={icon} className="size-10 shrink-0 text-gold lg:size-12" />
+            <div data-enter="draw" className="shrink-0">
+              <LineIcon name={icon} className="size-10 text-gold lg:size-12" />
+            </div>
             <div>
               <h3 className="text-title-3 font-medium">
                 <Link
@@ -54,12 +59,19 @@ function WholesaleSteps() {
   const t = useTranslations("Contact.steps");
   return (
     <section className="mb-20 lg:mb-32">
-      <h2 className="text-title-1">{t("title")}</h2>
-      <ol className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3 lg:mt-12">
+      <h2 data-enter="title" className="text-title-1">
+        {t("title")}
+      </h2>
+      <ol
+        data-enter="fade"
+        className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-3 lg:mt-12"
+      >
         {steps.map((step) => (
           <li key={step} className="flex gap-5 bg-surface p-6 md:flex-col md:gap-6 lg:p-10">
-            <LineIcon name={stepIcons[step]} className="size-10 shrink-0 text-gold lg:size-13" />
-            <div>
+            <div data-enter="draw" className="shrink-0">
+              <LineIcon name={stepIcons[step]} className="size-10 text-gold lg:size-13" />
+            </div>
+            <div data-enter="rise">
               <h3 className="text-title-3 font-medium">{t(`${step}Title`)}</h3>
               <p className="mt-1.5 max-w-[36ch] text-muted">{t(`${step}Text`)}</p>
             </div>
@@ -84,7 +96,10 @@ export function ContactPage({ kind, children }: { kind: Enquiry["kind"]; childre
       />
       <div className="page-margins pt-8 pb-24 lg:pt-16 lg:pb-40">
         {forBusiness && <WholesaleSteps />}
-        <section className="grid gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-12 lg:p-14">
+        <section
+          data-enter="fade"
+          className="grid gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-8 lg:grid-cols-12 lg:p-14"
+        >
           <div className="lg:col-span-5 lg:pe-10">
             <h2 className="text-title-1">{t(`formTitle.${kind}`)}</h2>
             <p className="mt-4 max-w-[40ch] text-muted">{t("howText")}</p>
