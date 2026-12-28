@@ -35,7 +35,8 @@ function Story({ sections }: { sections: Section[] }) {
           return (
             <section
               key={section.title}
-              className="reveal rounded-3xl border border-line bg-surface p-6 sm:p-10 lg:p-16"
+              data-enter="fade"
+              className="rounded-3xl border border-line bg-surface p-6 sm:p-10 lg:p-16"
             >
               <h2 className="text-title-1">{section.title}</h2>
               <p className="mt-4 max-w-[52ch] text-title-3 text-muted">{section.text}</p>
@@ -49,18 +50,25 @@ function Story({ sections }: { sections: Section[] }) {
             key={section.title}
             className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 md:grid-cols-2 lg:gap-16"
           >
-            <div className={i % 2 ? "md:order-2" : undefined}>
+            <div
+              data-enter="card"
+              className={cn("overflow-hidden rounded-3xl", i % 2 === 1 && "md:order-2")}
+            >
               <Image
                 src={image}
+                data-enter="picture"
                 alt=""
                 sizes="(min-width: 48rem) 46vw, 92vw"
-                className="aspect-5/6 w-full rounded-3xl object-cover"
+                className="aspect-5/6 w-full object-cover"
               />
             </div>
-            {/* The first one is on screen at once, so it must not wait for scrolling to appear. */}
-            <div className={i > 0 ? "reveal" : undefined}>
-              <h2 className="text-title-1">{section.title}</h2>
-              <p className="mt-5 max-w-[44ch] text-title-3 text-muted">{section.text}</p>
+            <div>
+              <h2 data-enter="title" className="text-title-1">
+                {section.title}
+              </h2>
+              <p data-enter="rise" className="mt-5 max-w-[44ch] text-title-3 text-muted">
+                {section.text}
+              </p>
             </div>
           </section>
         );
@@ -76,6 +84,7 @@ function Steps({ sections }: { sections: Section[] }) {
       <div className="md:col-span-5">
         <Image
           src={dropperImage}
+          data-enter="fade"
           alt=""
           sizes="(min-width: 48rem) 40vw, 92vw"
           className="aspect-square w-full rounded-3xl object-cover md:sticky md:top-24 md:aspect-3/4 md:max-h-[calc(100svh-8rem)]"
@@ -85,6 +94,7 @@ function Steps({ sections }: { sections: Section[] }) {
         {sections.map((section, i) => (
           <li
             key={section.title}
+            data-enter="rise"
             className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-line py-8 first:border-t-0 md:first:pt-0 lg:grid-cols-[6rem_1fr] lg:py-12"
           >
             <span aria-hidden="true" className="text-title-1 text-gold tabular-nums">
@@ -110,13 +120,16 @@ function Questions({ sections }: { sections: Section[] }) {
     <div className="space-y-14 lg:space-y-20">
       {topics.map((topic) => (
         <section key={topic} className="grid gap-x-8 gap-y-4 lg:grid-cols-12">
-          <h2 className="text-title-2 text-gold lg:col-span-4 lg:pt-5">{t(`topics.${topic}`)}</h2>
+          <h2 data-enter="title" className="text-title-2 text-gold lg:col-span-4 lg:pt-5">
+            {t(`topics.${topic}`)}
+          </h2>
           <div className="border-b border-line lg:col-span-8">
             {sections
               .filter((section) => section.topic === topic)
               .map((section, i) => (
                 <details
                   key={section.title}
+                  data-enter="fade"
                   name="questions"
                   // The first answer shows that the others open too.
                   open={topic === topics[0] && i === 0}
@@ -151,13 +164,16 @@ function Cards({ sections }: { sections: Section[] }) {
       {sections.map((section, i) => (
         <section
           key={section.title}
+          data-enter="card"
           className={cn(
             "rounded-3xl border border-line bg-surface p-6 lg:p-8",
             i < 2 ? "lg:col-span-3" : "lg:col-span-2",
             i === sections.length - 1 && sections.length % 2 === 1 && "md:max-lg:col-span-2",
           )}
         >
-          <LineIcon name={cardIcons[i] ?? "question"} className="size-11 text-gold lg:size-13" />
+          <div data-enter="draw">
+            <LineIcon name={cardIcons[i] ?? "question"} className="size-11 text-gold lg:size-13" />
+          </div>
           <h2 className="mt-6 text-title-2">{section.title}</h2>
           <p className="mt-3 max-w-[52ch] text-muted">{section.text}</p>
         </section>
@@ -172,6 +188,7 @@ function Plain({ sections }: { sections: Section[] }) {
       {sections.map((section) => (
         <section
           key={section.title}
+          data-enter="rise"
           className="grid gap-x-8 gap-y-3 border-t border-line py-8 lg:grid-cols-12 lg:py-12"
         >
           <h2 className="text-title-2 lg:col-span-5">{section.title}</h2>

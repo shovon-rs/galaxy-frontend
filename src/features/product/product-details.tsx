@@ -4,7 +4,7 @@ import type { Product } from "@/data/schemas/product";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-line py-8">
+    <section data-enter="rise" className="border-t border-line py-8">
       <h2 className="mb-4 text-title-2">{title}</h2>
       {children}
     </section>

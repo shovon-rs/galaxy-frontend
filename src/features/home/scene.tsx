@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 import { sceneHeights, type SceneName } from "@/motion/story-layout";
 
 type SceneProps = {
-  name: Exclude<SceneName, "hero">;
+  name: SceneName;
   /** Name the 3D uses to find this picture. */
   still: string;
   image: StaticImageData;

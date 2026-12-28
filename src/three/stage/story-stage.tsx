@@ -59,12 +59,7 @@ export function StoryStage({ children }: { children: ReactNode }) {
       className="group/story relative isolate"
     >
       {active && (
-        <div
-          aria-hidden="true"
-          // Starts behind the menu, but shows nothing above the story: the canvas is not
-          // transparent and would cover the end of the section before it.
-          className="pointer-events-none absolute inset-x-0 -top-16 bottom-0 -z-10 [clip-path:inset(4rem_0_0)]"
-        >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="sticky top-0 h-svh opacity-0 transition-opacity duration-600 group-data-[stage=ready]/story:opacity-100">
             <StoryCanvas
               story={story}

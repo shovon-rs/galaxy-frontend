@@ -3,7 +3,8 @@ import { expect, test } from "./test";
 
 /** The button is only for keyboard users: it is invisible until it has the focus. */
 async function pauseByKeyboard(button: Locator) {
-  await expect(button).toHaveCSS("opacity", "0");
+  // It appears once the video plays, which takes Safari some seconds on a busy computer.
+  await expect(button).toHaveCSS("opacity", "0", { timeout: 15_000 });
   await button.scrollIntoViewIfNeeded();
   await button.focus();
   await button.press("Enter");

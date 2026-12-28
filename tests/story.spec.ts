@@ -27,15 +27,14 @@ async function startStory(page: Page) {
 async function scrollStoryTo(page: Page, time: number) {
   await stage(page).evaluate((element, to) => {
     const story = element as HTMLElement;
-    // The opening video comes first, and the header covers the top 64 pixels.
-    const start = story.offsetTop - 64;
-    const distance = story.offsetHeight + 64 - innerHeight;
-    scrollTo({ top: start + (distance * to) / 6, behavior: "instant" });
+    const start = story.offsetTop;
+    const distance = story.offsetHeight - innerHeight;
+    scrollTo({ top: start + (distance * to) / 5, behavior: "instant" });
   }, time);
   await page.waitForTimeout(1200);
 }
 
-test("the drop falls and fills the bottle while scrolling", async ({ page }) => {
+test("the bottle fills with oil while scrolling", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
@@ -45,7 +44,7 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
   await startStory(page);
   expect(code.loaded).toBe(true);
 
-  // Count amber pixels in the bottle: none before the drop lands, many when full.
+  // Count amber pixels in the bottle: few at the start, many when full.
   const amber = async () => {
     const box = await page.locator('[data-still="bottle"]').boundingBox();
     if (!box) throw new Error("The bottle has no position");
@@ -66,14 +65,14 @@ test("the drop falls and fills the bottle while scrolling", async ({ page }) => 
     }, image.toString("base64"));
   };
 
-  await scrollStoryTo(page, 1.02);
-  const landed = await amber();
-  await scrollStoryTo(page, 1.78);
-  await expect.poll(amber, { timeout: 10_000 }).toBeGreaterThan(landed * 2);
+  await scrollStoryTo(page, 0.02);
+  const first = await amber();
+  await scrollStoryTo(page, 0.78);
+  await expect.poll(amber, { timeout: 10_000 }).toBeGreaterThan(first * 2);
   const full = await amber();
   // The oil covers about 29% of this area; its dark edges and highlights are not counted.
   expect(full).toBeGreaterThan(0.15);
-  expect(full).toBeGreaterThan(landed * 2);
+  expect(full).toBeGreaterThan(first * 2);
   expect(errors).toEqual([]);
 });
 
@@ -122,7 +121,7 @@ test("still images return if the graphics chip drops the scene", async ({ page }
     canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
   });
   await expect(stage(page)).toHaveAttribute("data-stage", "still");
-  await expect(page.locator('[data-still="drop"]')).toHaveCSS("opacity", "1");
+  await expect(page.locator('[data-still="bottle"]')).toHaveCSS("opacity", "1");
 });
 
 test("leaving the homepage frees the 3D, and coming back restores it", async ({ page }) => {
@@ -146,11 +145,11 @@ test("scent layers appear in order and stay clear of the bottle", async ({ page 
       .locator('[data-scene="notes"] dl > div')
       .evaluateAll((rows) => rows.map((row) => Number(getComputedStyle(row).opacity)));
 
-  await scrollStoryTo(page, 2.82);
+  await scrollStoryTo(page, 1.82);
   await expect.poll(async () => (await opacity())[0], { timeout: 10_000 }).toBeGreaterThan(0.95);
   expect((await opacity())[2]).toBe(0);
 
-  await scrollStoryTo(page, 3.55);
+  await scrollStoryTo(page, 2.55);
   await expect
     .poll(async () => Math.min(...(await opacity())), { timeout: 10_000 })
     .toBeGreaterThan(0.95);
@@ -163,10 +162,10 @@ test("small phones keep pictures and text apart in every scene", async ({ page, 
   await startStory(page);
 
   for (const [scene, time] of [
-    ["quality", 1.78],
-    ["notes", 3.58],
-    ["sizes", 4.78],
-    ["globe", 6],
+    ["quality", 0.78],
+    ["notes", 2.58],
+    ["sizes", 3.78],
+    ["globe", 5],
   ] as const) {
     await scrollStoryTo(page, time);
     const picture = await page.locator(`[data-scene="${scene}"] [data-still]`).boundingBox();

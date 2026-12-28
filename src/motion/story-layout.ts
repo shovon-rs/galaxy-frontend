@@ -1,5 +1,5 @@
-/** Height of each homepage scene, in screens. The first screen of each is its entrance. */
-export const sceneHeights = { hero: 1, quality: 1.8, notes: 1.8, sizes: 1.2, globe: 1.2 } as const;
+/** Height of each homepage scene, in screens. */
+export const sceneHeights = { quality: 1.8, notes: 1.8, sizes: 1.2, globe: 1.2 } as const;
 
 export type SceneName = keyof typeof sceneHeights;
 

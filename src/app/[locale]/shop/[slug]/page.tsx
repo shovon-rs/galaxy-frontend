@@ -15,6 +15,7 @@ import {
 } from "@/features/product";
 import { ProductCard } from "@/features/shop";
 import { Link } from "@/i18n/navigation";
+import { Entrances } from "@/motion/entrances";
 
 type Props = PageProps<"/[locale]/shop/[slug]">;
 
@@ -69,13 +70,13 @@ export default async function ProductPage({ params }: Props) {
               loading="eager"
               fetchPriority="high"
               sizes="(min-width: 64rem) 46vw, 80vw"
-              className="h-full w-full object-cover"
+              className="opening-picture h-full w-full object-cover"
             />
           </BottleViewer>
         </div>
         <div className="wide:col-span-5 wide:col-start-8 wide:pt-16 flat:pt-0">
-          <h1 className="text-display flat:text-title-1">{product.name}</h1>
-          <p className="mt-4 text-title-3 text-muted">{product.summary}</p>
+          <h1 className="opening text-display flat:text-title-1">{product.name}</h1>
+          <p className="opening mt-4 text-title-3 text-muted [--order:1]">{product.summary}</p>
           {product.isPlaceholder && <Remark className="mt-5">{t("sample")}</Remark>}
           <PurchasePanel variants={product.variants}>
             <ProductDetails product={product} />
@@ -88,15 +89,18 @@ export default async function ProductPage({ params }: Props) {
       </div>
 
       <section className="mt-24 lg:mt-32">
-        <h2 className="mb-10 text-title-1 lg:mb-14">{t("similar")}</h2>
+        <h2 data-enter="title" className="mb-10 text-title-1 lg:mb-14">
+          {t("similar")}
+        </h2>
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6">
           {similar.map((other) => (
-            <li key={other.id} className="max-lg:last:hidden">
+            <li key={other.id} data-enter="fade" className="max-lg:last:hidden">
               <ProductCard product={other} headingLevel="h3" />
             </li>
           ))}
         </ul>
       </section>
+      <Entrances />
     </div>
   );
 }

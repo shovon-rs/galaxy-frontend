@@ -169,18 +169,18 @@
   }
 }
 
-/* Parts of the homepage that have not come into view yet. See motion/entrances.tsx. */
+/* Parts of a page that have not come into view yet. See motion/entrances.tsx. */
 @media screen {
   [data-waiting] {
     opacity: 0;
   }
 }
 
-/* The words of the opening screen arrive one after the other. Set --order to 0, 1, 2,
+/* The words at the top of a page arrive one after the other. Set --order to 0, 1, 2,
    and --rise to 0rem for buttons, which must not move under a finger. */
 @utility opening {
   @media (prefers-reduced-motion: no-preference) {
-    animation: opening 1s var(--ease-oil) calc(var(--order, 0) * 140ms) both;
+    animation: opening 1s var(--ease-oil) calc(var(--order, 0) * 140ms) backwards;
   }
 }
 
@@ -191,38 +191,38 @@
   }
 }
 
-/* Content rises gently as it scrolls into view. Browsers without this feature just show it. */
-@utility reveal {
+/* The picture beside or behind a page title settles into place, always below the menu. */
+@utility opening-picture {
+  transform-origin: top;
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
+    animation: opening-picture 1.6s var(--ease-oil);
   }
 }
 
-@utility reveal-zoom {
+@keyframes opening-picture {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* Answers slide open. Browsers that cannot do this open them at once. */
+@supports (interpolate-size: allow-keywords) {
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      animation: reveal-zoom linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 50%;
+    details {
+      interpolate-size: allow-keywords;
     }
-  }
-}
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(3rem);
-  }
-}
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 500ms var(--ease-oil),
+        content-visibility 500ms allow-discrete;
+    }
 
-@keyframes reveal-zoom {
-  from {
-    opacity: 0.2;
-    transform: scale(0.82);
+    details[open]::details-content {
+      block-size: auto;
+    }
   }
 }
 
